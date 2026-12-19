@@ -6,10 +6,9 @@
 
 <!-- .slide --> <!--向右翻页代码-->
 
-### [S.](https://shekelash.github.io/索引/archive-index.html)
+### [S.](https://shekelash.github.io/S)
 - 放飞自我的草稿箱
 - 词条小说《永生之地》，尚未开工
-- 发布方案由[Obsidian Webpage Export](https://docs.obsidianweb.net/)提供。
 <p></p>
 
 ### [Fic Note](https://ficnote.vercel.app/)
@@ -19,10 +18,10 @@
 <!-- .slide --> <!--向右翻页代码-->
 
 ### Obsidain自制工具
+- [边注板](https://github.com/shekelash/Obsidian-Margin-Pinboard/)：适用于单文件写作的侧边栏助手
+- [一键成站](https://github.com/shekelash/Obsidian-site-maker/)：支持Base索引快速导出静态网页
 - [布局切换器](https://github.com/shekelash/obsidian-layout-switcher)：保存切换工作区布局
-- [页边注](https://github.com/shekelash/obsidian-margin-notes)：侧边栏集中管理高亮、注释和脚注
 - [侧览](https://github.com/shekelash/obsidian-EdgeTOC)： 悬浮触发的侧览大纲
-- [笔记模板](https://github.com/shekelash/obsidian-functional-templates)：时间轴等功能性模板
 
 <!-- .slide vertical=true --> <!--向下翻页代码-->
 
