@@ -44,14 +44,16 @@ body.site{max-width:none;padding:0;display:flex;align-items:flex-start}
 .site nav summary::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2020a2%202%200%200%200%202-2V8a2%202%200%200%200-2-2h-7.9a2%202%200%200%201-1.69-.9L9.6%203.9A2%202%200%200%200%207.93%203H4a2%202%200%200%200-2%202v13a2%202%200%200%200%202%202Z%22%2F%3E%3C%2Fsvg%3E")}.site nav a::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%202H6a2%202%200%200%200-2%202v16a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V7Z%22%2F%3E%3Cpath%20d%3D%22M14%202v4a2%202%200%200%200%202%202h4%22%2F%3E%3Cpath%20d%3D%22M10%209H8%22%2F%3E%3Cpath%20d%3D%22M16%2013H8%22%2F%3E%3Cpath%20d%3D%22M16%2017H8%22%2F%3E%3C%2Fsvg%3E")}
 .site nav a{display:block;padding:2px 8px;border-radius:5px;color:inherit;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .site nav a.on{background:#8883}
-.site main{flex:1;min-width:0;max-width:40em;margin:0 auto;padding:32px clamp(16px,6vw,120px);line-height:1.95}
-.site main h1{border-bottom:1px solid #8884;padding-bottom:.3em}
+.site{--top:52px}
+.site main{flex:1;min-width:0;max-width:40em;margin:0 auto;padding:var(--top) clamp(16px,6vw,120px) 40px;line-height:1.95}
+.site main h1{border-bottom:1px solid #8884;padding-bottom:.3em;margin:0 0 .6em;line-height:1.3}
 .site nav input[type=search]{width:100%;box-sizing:border-box;margin-bottom:10px;padding:6px 10px;font:inherit;font-size:15px;color:inherit;background:transparent;border:1px solid #8886;border-radius:6px}
 #results a::before{display:none!important}#results .t{display:block}#results small{display:block;opacity:.7;font-size:13px;line-height:1.5}
 #results small.un{opacity:.5}#results mark{background:#2f7f7944;color:inherit;border-radius:2px}#results .none{opacity:.7;font-size:14px;padding:0 8px}
 #all .r{margin:0 0 18px}#all .r a.t{font-size:1.1em}#all .r small{display:block;opacity:.75;line-height:1.6}
 #all mark{background:#2f7f7955;color:inherit;border-radius:2px}#all small.un{opacity:.55}
 #results a.all{text-align:center;font-size:14px;opacity:.85;margin-top:6px;border-top:1px solid #8884;border-radius:0;padding-top:8px}
+.embed{border-left:3px solid #8886;padding-left:16px;margin:1em 0}.embed>:first-child{margin-top:0}
 .site nav .outline{margin-top:14px;padding-top:10px;border-top:1px solid #8884;font-size:15px}
 .site nav .outline a{display:block;padding:2px 8px;border-radius:0 5px 5px 0;color:inherit;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:1px solid transparent}
 .site nav .outline a:hover{background:#8882}.site nav .outline a.cur{background:#8883}
@@ -59,27 +61,34 @@ body.site{max-width:none;padding:0;display:flex;align-items:flex-start}
 .site nav .outline a.l1{margin-left:12px;border-left-color:#8886}.site nav .outline a.l2{margin-left:26px;border-left-color:#8886}
 .pn{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;margin-top:40px;padding-top:16px;border-top:1px solid #8884;font-size:15px}.pn a:last-child{text-align:right}
 @media (max-width:600px){.pn{grid-template-columns:1fr}.pn a:last-child{text-align:left}}
-.site nav .brand{text-align:center;font-size:17px;font-weight:700;margin-bottom:12px}.brand p{margin:0}
+.site nav .brand{text-align:center;margin-bottom:28px}
+.brand h1,.brand h2,.brand h3,.brand h4{font-weight:500;line-height:1.25;letter-spacing:.02em;margin:0;border:0;padding:0}
+.brand h1{font-size:36px;font-weight:700;line-height:1.2}.brand h2{font-size:28px;font-weight:700}.brand h3{font-size:22px}.brand h4{font-size:18px}
+.brand p{margin:4px 0 0;font-size:13px;opacity:.7;letter-spacing:.04em;font-weight:400;line-height:1.5}
+.brand.nohead p{font-size:28px;font-weight:700;opacity:1;margin:0;letter-spacing:.02em;line-height:1.2}
 @media (prefers-color-scheme:dark){a{color:#5fb3ac}.site nav{background:#262626}}
+@media (min-width:901px){
+.site nav{display:flex;flex-direction:column;overflow:hidden;padding:var(--top) 12px 18px}
+.site nav>*{flex:none}
+.site nav #navbody{display:flex;flex-direction:column;flex:1;min-height:0}
+.site nav .pages{flex:none;max-height:45vh;overflow:auto}
+.site nav .outline{flex:1;min-height:0;overflow:auto;position:relative}
+.site nav #results{flex:1;min-height:0;overflow:hidden}
+}
 @media (max-width:900px){body.site{flex-wrap:wrap}.site main{order:3;flex:none;width:100%;box-sizing:border-box;padding:16px}
 label[for=menu]{display:inline-block;margin:12px 0 0 16px;padding:4px 12px;border:1px solid #8886;border-radius:6px}
 .site nav{display:none;position:static;width:100%;height:auto;order:1}
 #menu:checked~nav{display:block}}
 </style></head><body class="site">
-<input type="checkbox" id="menu"><label for="menu">☰ 目录</label><nav><div class="brand"><h1 data-heading="S." dir="auto">S.</h1></div><input type="search" id="q" placeholder="搜索" autocomplete="off"><div id="navbody"><a href="notes/%E9%A1%B5%E8%BE%B9%E6%9D%BF%E6%B5%8B%E8%AF%95%E9%A1%B5.html" title="页边板测试页">页边板测试页</a><a class="on" href="index.html" title="Archive - Fic Drafts -">Archive - Fic Drafts -</a><a href="notes/%E7%B4%A2%E5%BC%95__bethayyim-index.html" title="Bet Hayyim - EnSof wiki -">Bet Hayyim - EnSof wiki -</a></div><div id="results" hidden></div></nav><main>
+<input type="checkbox" id="menu"><label for="menu">☰ 目录</label><nav><div class="brand"><h1 data-heading="S." dir="auto">S.</h1></div><input type="search" id="q" placeholder="搜索" autocomplete="off"><div id="navbody"><div class="pages"><a class="on" href="index.html" title="Archive - Fic Drafts -">Archive - Fic Drafts -</a><a href="notes/%E7%B4%A2%E5%BC%95__bethayyim-index.html" title="Bet Hayyim - EnSof wiki -">Bet Hayyim - EnSof wiki -</a></div></div><div id="results" hidden></div></nav><main>
 
 <h1>Archive - Fic Drafts -</h1>
 <br>
-<br>
-<br>
-<p dir="auto">放飞自我与黑历史并存的草稿箱。2000年至今的文差不多全收集了。<br>
-<br><br>
-<br><br>
-<br></p>
+<p dir="auto">放飞自我与黑历史并存的草稿箱。2000年至今的文差不多全收集了。</p>
 <br>
 <br>
 <br>
-<div class="bhx-slot" data-i="0"><h2>同人&amp;原创（37 篇）</h2><div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(min(800px,100%),1fr))">
+<div class="bhx-slot" data-i="0"><div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(min(800px,100%),1fr))">
 <div class="card"><a class="cover" href="notes/%E5%88%9B%E4%BD%9C__%E5%BF%98%E5%BF%A7.html" aria-label="忘忧"></a><span class="box"><b>忘忧</b><small>additionaltags</small><span>天地剑心,与君歌,齐焱/王权富贵,完结,E,AU,非自愿</span><small>description</small><span>相思最忧。</span></span></div>
 <div class="card"><a class="cover" href="notes/%E5%88%9B%E4%BD%9C__%E9%A1%BB%E8%87%BE%E8%B7%B3%E8%B7%83.html" aria-label="须臾跳跃"></a><span class="box"><b>须臾跳跃</b><small>additionaltags</small><span>Marvel,Steve Rogers/Tony Stark,完结,E,AU</span><small>description</small><span>无论是阿富汗的茫茫戈壁，敦刻尔克的烽火硝烟，还是纽约的千万人群。他们必然相遇。</span></span></div>
 <div class="card"><a class="cover" href="notes/%E5%88%9B%E4%BD%9C__%E5%85%AD%E5%AD%A3%E6%9D%82%E5%92%8F.html" aria-label="六季杂咏"></a><span class="box"><b>六季杂咏</b><small>additionaltags</small><span>长安二十四计,谢淮安中心,完结,E,Canon,主要角色死亡</span><small>description</small><span>很快，他们就要埋骨在一处了。</span></span></div>
@@ -135,7 +144,8 @@ document.querySelectorAll('[data-rand]').forEach(box => {
 (function(){var links=[].slice.call(document.querySelectorAll('.outline a'));if(!links.length)return;
 var heads=links.map(function(a){return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));});
 function upd(){var cur=-1;for(var i=0;i<heads.length;i++){if(heads[i]&&heads[i].getBoundingClientRect().top<=120)cur=i;}
-links.forEach(function(a,i){a.classList.toggle('cur',i===cur);});}
+links.forEach(function(a,i){a.classList.toggle('cur',i===cur);});
+if(cur>=0){var a=links[cur],c=a.parentNode;if(a.offsetTop<c.scrollTop)c.scrollTop=Math.max(0,a.offsetTop-8);else if(a.offsetTop+a.offsetHeight>c.scrollTop+c.clientHeight)c.scrollTop=a.offsetTop+a.offsetHeight-c.clientHeight+8;}}
 window.addEventListener('scroll',upd,{passive:true});upd();})();
 document.querySelectorAll('.outline a').forEach(a => a.addEventListener('click', () => { const m = document.getElementById('menu'); if (m) m.checked = false; }));
 </script>
@@ -183,7 +193,7 @@ items.forEach(function(a){box.appendChild(a);});
 function foot(){var n=out.length-items.length;if(n>0){more.textContent='还有 '+n+' 条，查看全部 →';if(!more.parentNode)box.appendChild(more);}else if(more.parentNode)box.removeChild(more);}
 foot();
 if(mobile){while(items.length>6){box.removeChild(items.pop());}foot();}
-else{while(items.length>1&&nav.scrollHeight>nav.clientHeight+1){box.removeChild(items.pop());foot();}}}
+else{while(items.length>1&&box.scrollHeight>box.clientHeight+1){box.removeChild(items.pop());foot();}}}
 q.addEventListener('keydown',function(e){if(e.key==='Enter'&&q.value.trim())location.href=P+'search.html?q='+encodeURIComponent(q.value.trim());});
 q.addEventListener('input',run);
 q.addEventListener('focus',function(){if(!window.__SEARCH)load();});
