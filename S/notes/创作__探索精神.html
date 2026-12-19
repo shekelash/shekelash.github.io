@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>探索精神 - S.</title>
+<style>
+:root{color-scheme:light dark}
+body{max-width:70em;margin:0 auto;padding:24px;font:16px/1.8 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.rand{border:1px solid #8884;border-radius:12px;padding:16px 20px;margin:16px 0}
+.rand-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.rand-head small{font-weight:400;font-size:13px;opacity:.6;margin-left:6px}
+.rand-head button{flex:none;font:inherit;font-size:13px;color:inherit;background:transparent;border:1px solid #8886;border-radius:999px;padding:3px 14px;cursor:pointer}
+.rand-head button:hover{background:#8882}
+.chips ul{list-style:none;margin:0;padding:0;line-height:2}
+.chips li{display:inline;padding:0}.chips li+li::before{content:"·";margin:0 10px;opacity:.5}
+.chips li a{white-space:nowrap;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:4px}
+.chips li a:hover{text-decoration-color:currentColor}
+a{color:#2f7f79;text-underline-offset:3px}img{max-width:100%;height:auto}
+pre{overflow:auto;padding:12px;border:1px solid #8886}
+table{display:block;overflow:auto;border-collapse:collapse}td,th{border:0;border-bottom:1px solid #8883;padding:6px 12px;text-align:left}
+th{border-bottom:1px solid #8886;font-weight:600}tr:nth-child(even) td{background:#8881}
+table.bhx{display:table;min-width:100%;overflow-wrap:normal}.scroll{overflow:auto}
+blockquote{margin-left:0;padding-left:16px;border-left:3px solid #8886}
+.cards{display:grid;gap:16px}.card{color:inherit;text-decoration:none}
+.box{display:block;height:100%;box-sizing:border-box;border:1px solid #8886;border-radius:8px;padding:16px}
+.card{position:relative}.cover{position:absolute;inset:0}.card a.prop{position:relative;z-index:1}.card:has(.cover:hover) .box{border-color:currentColor}.box b,.box small,.box span{display:block}.box small{opacity:.65;margin-top:8px}
+.callout{--c:rgb(0,110,220);margin:16px 0;padding:12px 16px;border-radius:6px;background:color-mix(in srgb,var(--c) 10%,transparent)}
+.callout[data-callout="note"],.callout[data-callout="info"],.callout[data-callout="todo"]{--c:rgb(0,110,220)}
+.callout[data-callout="abstract"],.callout[data-callout="summary"],.callout[data-callout="tldr"],.callout[data-callout="tip"],.callout[data-callout="hint"],.callout[data-callout="important"]{--c:rgb(0,170,170)}
+.callout[data-callout="success"],.callout[data-callout="check"],.callout[data-callout="done"]{--c:rgb(20,150,70)}
+.callout[data-callout="question"],.callout[data-callout="help"],.callout[data-callout="faq"],.callout[data-callout="warning"],.callout[data-callout="caution"],.callout[data-callout="attention"]{--c:rgb(220,120,0)}
+.callout[data-callout="failure"],.callout[data-callout="fail"],.callout[data-callout="missing"],.callout[data-callout="danger"],.callout[data-callout="error"],.callout[data-callout="bug"]{--c:rgb(220,50,60)}
+.callout[data-callout="example"]{--c:rgb(125,80,220)}
+.callout[data-callout="quote"],.callout[data-callout="cite"]{--c:rgb(130,130,130)}
+.callout-title{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--c)}
+summary.callout-title{cursor:pointer;list-style:none}summary.callout-title::-webkit-details-marker{display:none}
+summary.callout-title::after{content:"›";font-size:22px;line-height:1}details[open]>summary.callout-title::after{transform:rotate(90deg)}
+.callout-icon{display:flex}.callout-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#menu,label[for=menu]{display:none}
+body.site{max-width:none;padding:0;display:flex;align-items:flex-start}
+.site nav{width:300px;flex:none;box-sizing:border-box;position:sticky;top:0;height:100vh;overflow:auto;padding:18px 12px;background:#f3f3f3;font-size:16px;line-height:1.9}
+.site nav b{display:block;font-size:17px;margin-bottom:12px}.site nav summary{cursor:pointer;padding:2px 6px;border-radius:5px}.site nav summary:hover,.site nav a:hover{background:#8882}.site nav details>div{padding-left:16px}
+.site nav summary::before,.site nav a::before{content:"";display:inline-block;width:1em;height:1em;margin-right:7px;vertical-align:-2px;background:currentColor;opacity:.55;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.site nav summary::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2020a2%202%200%200%200%202-2V8a2%202%200%200%200-2-2h-7.9a2%202%200%200%201-1.69-.9L9.6%203.9A2%202%200%200%200%207.93%203H4a2%202%200%200%200-2%202v13a2%202%200%200%200%202%202Z%22%2F%3E%3C%2Fsvg%3E")}.site nav a::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%202H6a2%202%200%200%200-2%202v16a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V7Z%22%2F%3E%3Cpath%20d%3D%22M14%202v4a2%202%200%200%200%202%202h4%22%2F%3E%3Cpath%20d%3D%22M10%209H8%22%2F%3E%3Cpath%20d%3D%22M16%2013H8%22%2F%3E%3Cpath%20d%3D%22M16%2017H8%22%2F%3E%3C%2Fsvg%3E")}
+.site nav a{display:block;padding:2px 8px;border-radius:5px;color:inherit;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.site nav a.on{background:#8883}
+.site{--top:52px}
+.site main{flex:1;min-width:0;max-width:40em;margin:0 auto;padding:var(--top) clamp(16px,6vw,120px) 40px;line-height:1.95}
+.site main h1{border-bottom:1px solid #8884;padding-bottom:.3em;margin:0 0 .6em;line-height:1.3}
+.site nav input[type=search]{width:100%;box-sizing:border-box;margin-bottom:10px;padding:6px 10px;font:inherit;font-size:15px;color:inherit;background:transparent;border:1px solid #8886;border-radius:6px}
+#results a::before{display:none!important}#results .t{display:block}#results small{display:block;opacity:.7;font-size:13px;line-height:1.5}
+#results small.un{opacity:.5}#results mark{background:#2f7f7944;color:inherit;border-radius:2px}#results .none{opacity:.7;font-size:14px;padding:0 8px}
+#all .r{margin:0 0 18px}#all .r a.t{font-size:1.1em}#all .r small{display:block;opacity:.75;line-height:1.6}
+#all mark{background:#2f7f7955;color:inherit;border-radius:2px}#all small.un{opacity:.55}
+#results a.all{text-align:center;font-size:14px;opacity:.85;margin-top:6px;border-top:1px solid #8884;border-radius:0;padding-top:8px}
+.embed{border-left:3px solid #8886;padding-left:16px;margin:1em 0}.embed>:first-child{margin-top:0}
+.site nav .outline{margin-top:14px;padding-top:10px;border-top:1px solid #8884;font-size:15px}
+.site nav .outline a{display:block;padding:2px 8px;border-radius:0 5px 5px 0;color:inherit;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:1px solid transparent}
+.site nav .outline a:hover{background:#8882}.site nav .outline a.cur{background:#8883}
+.site nav .outline a::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%209h16%22%2F%3E%3Cpath%20d%3D%22M4%2015h16%22%2F%3E%3Cpath%20d%3D%22M10%203%208%2021%22%2F%3E%3Cpath%20d%3D%22M16%203l-2%2018%22%2F%3E%3C%2Fsvg%3E")}.site nav .outline a.l2::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%23000%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%223.5%22%2F%3E%3C%2Fsvg%3E")}
+.site nav .outline a.l1{margin-left:12px;border-left-color:#8886}.site nav .outline a.l2{margin-left:26px;border-left-color:#8886}
+.pn{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;margin-top:40px;padding-top:16px;border-top:1px solid #8884;font-size:15px}.pn a:last-child{text-align:right}
+@media (max-width:600px){.pn{grid-template-columns:1fr}.pn a:last-child{text-align:left}}
+.site nav .brand{text-align:center;margin-bottom:28px}
+.brand h1,.brand h2,.brand h3,.brand h4{font-weight:500;line-height:1.25;letter-spacing:.02em;margin:0;border:0;padding:0}
+.brand h1{font-size:36px;font-weight:700;line-height:1.2}.brand h2{font-size:28px;font-weight:700}.brand h3{font-size:22px}.brand h4{font-size:18px}
+.brand p{margin:4px 0 0;font-size:13px;opacity:.7;letter-spacing:.04em;font-weight:400;line-height:1.5}
+.brand.nohead p{font-size:28px;font-weight:700;opacity:1;margin:0;letter-spacing:.02em;line-height:1.2}
+@media (prefers-color-scheme:dark){a{color:#5fb3ac}.site nav{background:#262626}}
+@media (min-width:901px){
+.site nav{display:flex;flex-direction:column;overflow:hidden;padding:var(--top) 12px 18px}
+.site nav>*{flex:none}
+.site nav #navbody{display:flex;flex-direction:column;flex:1;min-height:0}
+.site nav .pages{flex:none;max-height:45vh;overflow:auto}
+.site nav .outline{flex:1;min-height:0;overflow:auto;position:relative}
+.site nav #results{flex:1;min-height:0;overflow:hidden}
+}
+@media (max-width:900px){body.site{flex-wrap:wrap}.site main{order:3;flex:none;width:100%;box-sizing:border-box;padding:16px}
+label[for=menu]{display:inline-block;margin:12px 0 0 16px;padding:4px 12px;border:1px solid #8886;border-radius:6px}
+.site nav{display:none;position:static;width:100%;height:auto;order:1}
+#menu:checked~nav{display:block}}
+</style></head><body class="site">
+<input type="checkbox" id="menu"><label for="menu">☰ 目录</label><nav><div class="brand"><h1 data-heading="S." dir="auto">S.</h1></div><input type="search" id="q" placeholder="搜索" autocomplete="off"><div id="navbody"><div class="pages"><a href="../index.html" title="Archive - Fic Drafts -">Archive - Fic Drafts -</a><a href="../notes/%E7%B4%A2%E5%BC%95__bethayyim-index.html" title="Bet Hayyim - EnSof wiki -">Bet Hayyim - EnSof wiki -</a></div></div><div id="results" hidden></div></nav><main><p><a href="javascript:history.back()">← 返回</a></p>
+
+<h1>探索精神</h1>
+<blockquote dir="auto">
+<p>Fandoms: Marvel<br>
+Relationships: Steve Rogers/Tony Stark<br>
+Additional Tags: 完结,E,Canon<br>
+Updated:  2017-03-13<br>
+Summary: 在探索自己身体的道路上，托尼走得有些太远了。<br>
+Notes: 灵感来源：<a href="http://archiveofourown.org/works/211249" class="external-link" rel="noopener nofollow" aria-label="http://archiveofourown.org/works/211249" data-tooltip-position="top" target="_blank">a hairy problem by dorcas_gustine</a></p>
+</blockquote>
+<br>
+<p dir="auto">众所周知，托尼·斯塔克不但是成功的商人，更是伟大的科学家，他有一颗广阔且不安分的探索之心，研究范围从机械手臂到戴森环不一而足。而最近，他忙起了发掘绝境的潜能极限。</p>
+<p dir="auto">最初，他只不过写了个小程序，用来固定住山羊胡样式，能每天节省出五分钟刮胡子时间。很快他又玩闹着在自己的头发上也试验了一回，从此再不担心遭遇造型师失手的惨剧。</p>
+<p dir="auto">欢欣鼓舞的托尼紧接着琢磨要给胸毛做做文章，但在一个鸡飞狗跳的夜晚后，他打算还是任其自由生长。</p>
+<p dir="auto">解决掉毛发问题，他开始着手改造自身健康状况：增加粒端酶活性，提升新陈代谢速率，刺激肌纤维。他也一度考虑通过提高血液中丙氨酸和亮氨酸浓度，产生稳定的辅脱氢酶，协助增强肝脏乙醇脱氢酶和乙醛脱氢酶产生能力，以便快速分解酒精；或者干脆用绝境改变神经元细胞膜的内外电位，正确释放快乐素，切断酒精依赖……但思虑再三，他还是决定坚持物理戒酒。</p>
+<p dir="auto">为了能更轻松地应付新闻发布会、慈善晚会这样的公共场合，他别出心裁地自制了套美容程序来管理仪容，控制眼内红血丝、皮肤炎症、松弛与皱纹。</p>
+<p dir="auto">修改16号染色体上rs17822931点位性状让他一劳永逸地解决了湿性耳垢与体臭问题；而在治愈自己轻微的乳糖不耐后，他爱上了品尝全世界各种乳酪及相关制品。</p>
+<p dir="auto">托尼不得不承认他有点儿乐在其中，以至于迫不及待要展开新一轮探索。</p>
+<p dir="auto">他决定改造双手。</p>
+<p dir="auto">一直以来他都对自己的双手挺满意，灵活，稳定，很适合车间里敲敲打打的手工活。但人类的技艺总有极限，他也不是常年磨练的专业工匠，高难度高细节的工作不得不交给贾维斯代劳。这让他多少有些遗憾。一双天赋异秉的手可以接细如童发的金属丝，打薄如蝉翼的装甲片，能给他增添多少制造的快乐？</p>
+<p dir="auto">说干就干。</p>
+<p dir="auto">只要修改大脑皮层下某些核团对脊髓运动神经元的调节系统的灵敏度，就能保证肌群具有高度协调性；再给双手皮下添加大量神经末梢，触觉自然变得更加敏锐。</p>
+<p dir="auto">不消几天他就发现，这双神之手不但在工作间所向披靡，在床上也颇有妙用。只需史蒂夫轻柔地吮吸，他的指节就麻痒颤抖，继而情欲高涨。而经过触觉强化的手指在寻找史蒂夫的前列腺时更是百发百中，手到擒来。</p>
+<p dir="auto">在尾椎处增加神经末梢是另一个美妙的小点子，这样史蒂夫一旦从背后拥抱他，便能更快唤起性渴望。经历过两次成功尝试，史塔克风格的激进脚步迈得更大了：托尼陆续给锁骨、腰窝、双髋、脚踝等多处小施变化，并授权绝境筛选相关神经信号并放大，让身体变得极其敏感……甚至过于敏感了。</p>
+<p dir="auto">“哦……史蒂夫。”</p>
+<p dir="auto">他咬着嘴唇心满意足地射进史蒂夫掌心里，但史蒂夫却还没硬起来，脸绷成了一块铁板。这可不是好现象，他一边平复呼吸，一边坐起身，伸手去抚开史蒂夫紧皱的眉心。</p>
+<p dir="auto">“没关系的。”他安慰道，“我们可以再试一次，夜晚还很漫长，别有压力。”</p>
+<p dir="auto">史蒂夫更严肃了。</p>
+<p dir="auto">“托尼……你是不是应该去看看医生。你的性高潮不太正常。”</p>
+<p dir="auto">托尼眨眨眼。“什么不正常？”</p>
+<p dir="auto">史蒂夫抿着嘴踌躇半响，托尼安静地等待着。</p>
+<p dir="auto">“时间很短，次数却变多了。刚才从我帮你撸到射精，你觉得你坚持了多久？”</p>
+<p dir="auto">“我没注意。”因为他一直被巨大的快感裹挟着沉沉浮浮，“三十分钟，我猜……？”</p>
+<p dir="auto">“三分钟。”</p>
+<p dir="auto">“操！”托尼跳起来。</p>
+<p dir="auto">“别激动，早泄没什么大不了的。”史蒂夫连忙安慰，捉住托尼的手腕。</p>
+<p dir="auto">“我才没有早泄！”</p>
+<p dir="auto">但手腕处的敏感带不合时宜地被激活，他呻吟一声跌回床上，老二似乎又蠢蠢欲动起来。</p>
+<p dir="auto">“而且你的不应期短得不像话！”史蒂夫从背后环住托尼，一只手往他腰窝处戳了两下，另一只手从腋窝绕到前方，重复揉搓着托尼的锁骨，“我现在用的力气和动作在普通情况下绝对不会被当作是爱抚，但你看，你的阴茎已经勃起了。”气息喷在颈侧耳畔的感觉实在太过刺激，引得托尼哼哼个不停，史蒂夫却不为所动。“半个月前我就发现异样了，那些原本只是增加情趣的敏感带现在可以直接给你带来性高潮。”</p>
+<p dir="auto">他低头咬住托尼的耳垂的瞬间托尼又射了。</p>
+<p dir="auto">“三分二十二秒。”他瞥了一眼壁钟，“这可不行，托尼，你必须去看医生，至少也该向汉克咨询。别担心，我会跟你一起去的。”</p>
+<p dir="auto">为了表达支持，他握了握托尼的手。</p>
+<p dir="auto">“不，没有医生。”托尼歪在床上喘气，坚决将手抽出来，免得出现新一轮三分钟高潮事件。“估计是神经信号的放大倍数出了点问题。”</p>
+<p dir="auto">“托尼？”史蒂夫摆出那种“你又干什么了”的表情抱臂俯视他。</p>
+<br>
+<p dir="auto">托尼第二天就移除了绝境筛选并放大性快感信号的功能，身体几处没有实际益处的神经末梢也恢复了原状。他痛定思痛，身体里有这么一个超前时代的科技，怎么能只浪费在滚床单上呢？</p>
+<p dir="auto">全面检查表明半个月的荒淫生活没对他造成什么身体损伤，绝境基础功能运行得很完美，并无任何需要修复之处。随后他开始专心致志地开发起脑潜能来。虽说现在科学昌明，但在大脑科学领域却进度缓慢，可以参考的资料寥寥无几，托尼只能自己摸索。</p>
+<p dir="auto">第一步，增加神经元轴突的突触数量，大幅提高电信号、化学信号与生物光子在神经纤维上的传递速度。</p>
+<p dir="auto">第二步，增加大脑毛细血管分布密度，便于输送更多葡萄糖。</p>
+<p dir="auto">大约一个月后，这些额外获得的能量似乎引起了托尼大脑一场小小的进化：根据检测，他活跃脑细胞的数量占总数的13.6%，比之前提升将近1%。</p>
+<p dir="auto">别小看区区一个百分点，这意味着他的大脑已经可以胜任复杂的双线程工作而互不干扰，比如：在加州开新品发布会的同时指导俄亥俄上空失速的天空母舰排除技术故障；在纽约迎击毁灭机器人的同时与华盛顿的国防部长视频谈判；或者在卧室里与史蒂夫欢爱的同时指挥工作室的装甲升级工程。</p>
+<p dir="auto">这并不是说跟史蒂夫做爱很无聊，只是他的大脑没法闲下来。</p>
+<p dir="auto">“托尼……”</p>
+<p dir="auto">啊。又来了，“你又干什么了”式皱眉。但史蒂夫并没有停下腰部送入退出的动作。</p>
+<p dir="auto">“我最近是不是让你不太满意？自从……自从上次三分钟……”</p>
+<p dir="auto">“不！”托尼立刻打断他以免听到那个尴尬的词汇，“为什么这么说？我感觉很好，性生活协调，而且不夸张。”他边说边从读取新金属参数的工作中分神，查看了最近一个月自己的生理参数，确保性唤醒、性高潮、不应期等各项指标一切正常。</p>
+<p dir="auto">“哦，当然，你跟以前一样棒。”史蒂夫立刻澄清，“不过我觉得你好像有点……心不在焉？”</p>
+<p dir="auto">“有吗？”托尼心虚地反问，暂时切断了与工作室的网络链接。</p>
+<p dir="auto">史蒂夫停下来了。“这很奇怪，你会对我的每个动作做出反应，我说的每一句话你也会回答，可有时候你的眼睛，好像没有在看任何东西，又好像在看什么特定的东西。”</p>
+<p dir="auto">托尼心中顿时警铃大作，但又不能坦白说嘿史蒂夫其实被你操的当口我现在正在给装甲挑选新合金呢。于是他选择了保守却有效的方法——绞紧肠道，抛出一个邀请的眼神：“真的？现在？你停下来就打算问这个？”</p>
+<p dir="auto">史蒂夫为难地咬了咬嘴唇，就在托尼以为自己色诱失败的时候，猛地扣住他的腰快速进出起来。涨热的阴茎塞满他的肠道，有条不紊地摩擦碾转过他的前列腺，将他迅速推向巅峰。但史蒂夫故意在此时停下，改而亲吻他的胸膛与乳头，不痛不痒地磨蹭十几分钟，待他的情潮略微消退，又开始新一轮冲刺。如此这般反反复复。</p>
+<p dir="auto">“快点，帮我……”</p>
+<p dir="auto">托尼哑着嗓子胡乱乞求，老二翘得发疼，希望自我慰藉的手被史蒂夫拍开后他就不再尝试，软着腰任由史蒂夫折腾，绝望地承受这无边无际的快乐与痛苦。他也不知过了多久，脑子里一片浆糊，只看见绝境的红色报警框层层叠叠往外跳。在最后三次坚决的深入后，史蒂夫终于射进他里面，带给他一个惊人的高潮。</p>
+<p dir="auto">托尼睁着眼，麻木地瞪着眼底最前方的警报框心想：哇，这个多巴胺浓度，快赶上嗑药了。</p>
+<p dir="auto">而史蒂夫并未像往常那样躺回他身边。他的阴茎还留在托尼屁股里，身体撑在他上方，怔怔地望着他，神情像是受了天大的委屈。想起自己高潮时还在考虑多巴胺，托尼愧疚地把史蒂夫往自己怀里拉。大个子男人顺势将头埋进托尼胸前，圈住他的腰，一晚上没说话，也不撒手。</p>
+<br>
+<p dir="auto">虽然安全逃过史蒂夫的质询，托尼却陷入深深的烦恼中。</p>
+<p dir="auto">一方面，既然他在休眠脑细胞开发方面初有成效，就不可能半途而废，搞不好十年后他能靠这成就拿诺贝尔呢。</p>
+<p dir="auto">另一方面，过于活跃的思维让他无法专心于单线程工作，虽然提升了将近一倍工作效率，在处理人际关系时却显得不尊重他人。何况还是跟男朋友相亲相爱的私密时刻，简直跟出轨似的有负罪感。</p>
+<p dir="auto">任何药物在临床试验初期总会有各种副作用，他这样安慰着自己，关起门来潜心研究，给绝境增加了一道人工阀门：在进行重要社交活动时降低前额叶皮质活性，限制思维过渡活跃。他冒着巨大风险，选择与娜塔莎讨论美甲话题作为第一次测试，成效斐然。</p>
+<p dir="auto">现在他只要考虑如何补偿史蒂夫，请求他原谅自己最近一个月的怠慢。</p>
+<p dir="auto">托尼迅速安排了烛光晚餐和宝玑机械手表，他们互相亲吻着，从跑车撞进电梯，又从电梯撞进卧室，七手八脚地剥除对方衣裤。</p>
+<p dir="auto">“老天，这是什么？！”</p>
+<p dir="auto">史蒂夫尖叫着，手里的内裤才刚拉到托尼胯下。</p>
+<p dir="auto">“惊喜？”托尼摊开双手做了个展示的动作。</p>
+<p dir="auto">“一根勃起时超过20厘米的老二！”</p>
+<p dir="auto">“你用这种口气说出来让我感觉自己是个傻瓜。”</p>
+<p dir="auto">“你对你老二做了什么？！”</p>
+<p dir="auto">“帮它二次发育了一下……？”</p>
+<p dir="auto">“发育来干什么？”</p>
+<p dir="auto">“干你。”</p>
+<p dir="auto">“为什么你觉得有大老二才能干我？”</p>
+<p dir="auto">“不然它还能干什么。”</p>
+<p dir="auto">对话进展到这里，两人已经完全冷静下来，托尼的大老二软下去，可怜兮兮地挂在两腿间，供人参观。</p>
+<p dir="auto">“先把裤子穿起来，坐下。”史蒂夫命令道。</p>
+<p dir="auto">托尼瘪着嘴照办了，看着史蒂夫坐到他身边，嘟哝道：“这是不是意味着今晚我们没有性生活了。”</p>
+<p dir="auto">史蒂夫深深吸了口气：“托尼，我不知道最近到底发生了什么。那些莫名其妙出现又消失的敏感带，莫名其妙出现又消失的早泄问题……”</p>
+<p dir="auto">“不是早泄！”托尼小声抗议。</p>
+<p dir="auto">“……莫名其妙出现又消失的注意力不集中，还有今天这个……这个……”他用手比划了个大约20cm的长度，“当初在一起的时候说好了的。我们从事着或许是世界上最危险的工作，随时可能分离，所以我们应该珍惜相处的每一分钟，无论发生什么都要主动告诉对方，不要把宝贵的时间浪费在猜测对方的想法上。记得吗？那么请你告诉我，究竟出什么事了？别担心，任何消息我都能承受。”</p>
+<p dir="auto">史蒂夫忧伤的目光让托尼心脏一阵紧缩。</p>
+<p dir="auto">“是绝境。”他叹了口气，坦白道，“我用绝境做了些针对身体的小探索。有些成功，有些，好吧，你也看到了。”</p>
+<p dir="auto">他把从山羊胡开始的诸多改造向史蒂夫和盘托出，只略去了复杂的科学语言那部分，说完便闭上眼等待暴风骤雨。谁料等来的却是史蒂夫如释重负的笑声。他笑得越来越夸张，跺脚捶床，前俯后仰，直教托尼心里发毛。</p>
+<p dir="auto">“哈哈哈哈居然是绝境？！哈哈哈，原来是绝境呀！哈哈哈哈哈哈哈哈哈哈哈哈！”</p>
+<p dir="auto">“你不生气？”</p>
+<p dir="auto">“不。哦，我是说，当然生气！哈哈哈！但是我们可以等一会说这个哈哈哈哈！这跟我想得完全不同，让我先高兴一会。”</p>
+<p dir="auto">所以史蒂夫很生气，但是他更高兴。托尼总结着，小心翼翼地问：</p>
+<p dir="auto">“那你原本觉得是什么原因呢？”</p>
+<p dir="auto">史蒂夫擦掉挤出眼角的泪水，抬起脸，望着他。“我以为你遇上了更好的人。”</p>
+<p dir="auto">“什么？！这怎么可能！！世界上哪里还有比你更好的人？不敢相信你觉得我出轨了？史蒂夫·罗杰斯，你居然觉得我出轨了？！！”</p>
+<p dir="auto">“嘘，嘘。”史蒂夫探身抱住他，将额头与他的相抵，“你要理解一个老人家的患得患失。你的性欲增加了，跟我一起却早泄——现在我知道那不是早泄了，做爱时心不在焉，事后还躲了我2天，听起来是不是很像我对你没有吸引力了？”</p>
+<p dir="auto">“因为我在为你……这个，这个！”托尼悲愤地指向老二。</p>
+<p dir="auto">“我听说出轨的丈夫总会出于愧疚之心给妻子送礼物，何况你今天还送我手表，你让我怎么面对这双份礼物。”</p>
+<p dir="auto">听起来似乎有些道理。托尼由着史蒂夫把他揽在怀里，双双倒进床单软绵绵地抱了一会，交换了好几次亲吻。他这会儿的前额叶皮质活性已经降到最低，整个人迷迷糊糊昏昏欲睡。然后他忽然想到了什么：</p>
+<p dir="auto">“今晚我们仍然有性生活的对吧？”</p>
+<p dir="auto">“关于这个嘛……我觉得还是等我们谈过你过分旺盛的探索精神以后再说吧。”</p>
+<div class="pn"><a href="../notes/%E5%88%9B%E4%BD%9C__%E5%BD%93%E6%88%91%E4%BB%AC%E5%9C%A8%E8%81%8A%E5%A4%A9%E7%9A%84%E6%97%B6%E5%80%99%E6%88%91%E4%BB%AC%E5%9C%A8%E8%81%8A%E4%BB%80%E4%B9%88.html">← 上一篇：当我们在聊天的时候我们在聊什么</a><a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">↑ 回到顶部</a><a href="../notes/%E5%88%9B%E4%BD%9C__He%2C%20Robot.html">下一篇：He, Robot →</a></div>
+</main>
+<script>
+document.querySelectorAll('[data-rand]').forEach(box => {
+  const items = [...box.querySelectorAll('.cards > .card, ul > li, tr.item')];
+  const draw = () => {
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    items.forEach((x, i) => { x.hidden = i >= Number(box.dataset.rand); x.parentNode.appendChild(x); });
+  };
+  box.querySelector('button').onclick = draw;
+  draw();
+});
+(function(){var links=[].slice.call(document.querySelectorAll('.outline a'));if(!links.length)return;
+var heads=links.map(function(a){return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));});
+function upd(){var cur=-1;for(var i=0;i<heads.length;i++){if(heads[i]&&heads[i].getBoundingClientRect().top<=120)cur=i;}
+links.forEach(function(a,i){a.classList.toggle('cur',i===cur);});
+if(cur>=0){var a=links[cur],c=a.parentNode;if(a.offsetTop<c.scrollTop)c.scrollTop=Math.max(0,a.offsetTop-8);else if(a.offsetTop+a.offsetHeight>c.scrollTop+c.clientHeight)c.scrollTop=a.offsetTop+a.offsetHeight-c.clientHeight+8;}}
+window.addEventListener('scroll',upd,{passive:true});upd();})();
+document.querySelectorAll('.outline a').forEach(a => a.addEventListener('click', () => { const m = document.getElementById('menu'); if (m) m.checked = false; }));
+</script>
+<script>const P = "../";
+(function(){
+var q=document.getElementById('q');if(!q)return;
+var body=document.getElementById('navbody'),box=document.getElementById('results'),loading=false;
+function load(){if(loading)return;loading=true;var s=document.createElement('script');s.src=P+'search-data.js';
+s.onload=function(){run();};s.onerror=function(){loading=false;box.textContent='搜索数据加载失败';};document.head.appendChild(s);}
+function mk(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function hl(parent,text,term){var i=text.toLowerCase().indexOf(term);
+if(i<0){parent.appendChild(document.createTextNode(text));return;}
+parent.appendChild(document.createTextNode(text.slice(0,i)));parent.appendChild(mk('mark',null,text.slice(i,i+term.length)));
+parent.appendChild(document.createTextNode(text.slice(i+term.length)));}
+function cut(text,term){var i=text.toLowerCase().indexOf(term);if(text.length<=44||i<0)return text.slice(0,60);
+var s=Math.max(0,i-12);return (s?'…':'')+text.slice(s,s+44)+(s+44<text.length?'…':'');}
+function find(e,t){var i;
+if(e.t.toLowerCase().indexOf(t)>=0)return['标题',e.t,0,t];
+for(i=0;i<e.a.length;i++)if(e.a[i].toLowerCase().indexOf(t)>=0)return['别名',e.a[i],1,t];
+for(i=0;i<e.p.length;i++)if(e.p[i][1].toLowerCase().indexOf(t)>=0)return['属性 '+e.p[i][0],e.p[i][1],2,t];
+for(i=0;i<e.o.length;i++)if(e.o[i][0].toLowerCase().indexOf(t)>=0)return['链接到',e.o[i][0],3,t,e.o[i][1]];
+for(i=0;i<e.b.length;i++)if(e.b[i][0].toLowerCase().indexOf(t)>=0)return['被链接',e.b[i][0],4,t,e.b[i][1]];
+return null;}
+function run(){
+var raw=q.value.trim().toLowerCase();
+if(!raw){box.hidden=true;body.hidden=false;return;}
+body.hidden=true;box.hidden=false;
+if(!window.__SEARCH){box.textContent='正在加载…';load();return;}
+var terms=raw.split(/\s+/),out=[];
+window.__SEARCH.forEach(function(e){var hits=[];
+for(var k=0;k<terms.length;k++){var h=find(e,terms[k]);if(!h)return;hits.push(h);}
+out.push({e:e,hit:hits[0],rank:Math.min.apply(null,hits.map(function(h){return h[2];}))});});
+out.sort(function(a,b){return a.rank-b.rank||a.e.t.localeCompare(b.e.t,'zh-CN');});
+box.textContent='';
+if(!out.length){box.appendChild(mk('p','none','没有找到结果'));return;}
+var nav=q.parentNode,mobile=window.matchMedia&&window.matchMedia('(max-width:900px)').matches;
+var items=out.slice(0,50).map(function(r){var a=mk('a');a.href=P+r.e.u;a.appendChild(mk('span','t'));
+if(r.hit[0]==='标题')hl(a.firstChild,r.e.t,r.hit[3]);else a.firstChild.textContent=r.e.t;
+if(r.hit[0]!=='标题'){var s=mk('small'),un=r.hit.length>4&&r.hit[4]===0;
+s.appendChild(document.createTextNode(r.hit[0]+'：'));hl(s,cut(r.hit[1],r.hit[3]),r.hit[3]);
+if(un){s.appendChild(document.createTextNode('（未导出）'));s.className='un';}a.appendChild(s);}
+return a;});
+var more=mk('a','all');more.href=P+'search.html?q='+encodeURIComponent(q.value.trim());
+items.forEach(function(a){box.appendChild(a);});
+function foot(){var n=out.length-items.length;if(n>0){more.textContent='还有 '+n+' 条，查看全部 →';if(!more.parentNode)box.appendChild(more);}else if(more.parentNode)box.removeChild(more);}
+foot();
+if(mobile){while(items.length>6){box.removeChild(items.pop());}foot();}
+else{while(items.length>1&&box.scrollHeight>box.clientHeight+1){box.removeChild(items.pop());foot();}}}
+q.addEventListener('keydown',function(e){if(e.key==='Enter'&&q.value.trim())location.href=P+'search.html?q='+encodeURIComponent(q.value.trim());});
+q.addEventListener('input',run);
+q.addEventListener('focus',function(){if(!window.__SEARCH)load();});
+q.addEventListener('keydown',function(e){if(e.key==='Escape'){q.value='';run();}});
+box.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a')){var m=document.getElementById('menu');if(m)m.checked=false;}});
+})();</script>
+</body></html>

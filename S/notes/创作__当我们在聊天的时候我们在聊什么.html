@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>当我们在聊天的时候我们在聊什么 - S.</title>
+<style>
+:root{color-scheme:light dark}
+body{max-width:70em;margin:0 auto;padding:24px;font:16px/1.8 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.rand{border:1px solid #8884;border-radius:12px;padding:16px 20px;margin:16px 0}
+.rand-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.rand-head small{font-weight:400;font-size:13px;opacity:.6;margin-left:6px}
+.rand-head button{flex:none;font:inherit;font-size:13px;color:inherit;background:transparent;border:1px solid #8886;border-radius:999px;padding:3px 14px;cursor:pointer}
+.rand-head button:hover{background:#8882}
+.chips ul{list-style:none;margin:0;padding:0;line-height:2}
+.chips li{display:inline;padding:0}.chips li+li::before{content:"·";margin:0 10px;opacity:.5}
+.chips li a{white-space:nowrap;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:4px}
+.chips li a:hover{text-decoration-color:currentColor}
+a{color:#2f7f79;text-underline-offset:3px}img{max-width:100%;height:auto}
+pre{overflow:auto;padding:12px;border:1px solid #8886}
+table{display:block;overflow:auto;border-collapse:collapse}td,th{border:0;border-bottom:1px solid #8883;padding:6px 12px;text-align:left}
+th{border-bottom:1px solid #8886;font-weight:600}tr:nth-child(even) td{background:#8881}
+table.bhx{display:table;min-width:100%;overflow-wrap:normal}.scroll{overflow:auto}
+blockquote{margin-left:0;padding-left:16px;border-left:3px solid #8886}
+.cards{display:grid;gap:16px}.card{color:inherit;text-decoration:none}
+.box{display:block;height:100%;box-sizing:border-box;border:1px solid #8886;border-radius:8px;padding:16px}
+.card{position:relative}.cover{position:absolute;inset:0}.card a.prop{position:relative;z-index:1}.card:has(.cover:hover) .box{border-color:currentColor}.box b,.box small,.box span{display:block}.box small{opacity:.65;margin-top:8px}
+.callout{--c:rgb(0,110,220);margin:16px 0;padding:12px 16px;border-radius:6px;background:color-mix(in srgb,var(--c) 10%,transparent)}
+.callout[data-callout="note"],.callout[data-callout="info"],.callout[data-callout="todo"]{--c:rgb(0,110,220)}
+.callout[data-callout="abstract"],.callout[data-callout="summary"],.callout[data-callout="tldr"],.callout[data-callout="tip"],.callout[data-callout="hint"],.callout[data-callout="important"]{--c:rgb(0,170,170)}
+.callout[data-callout="success"],.callout[data-callout="check"],.callout[data-callout="done"]{--c:rgb(20,150,70)}
+.callout[data-callout="question"],.callout[data-callout="help"],.callout[data-callout="faq"],.callout[data-callout="warning"],.callout[data-callout="caution"],.callout[data-callout="attention"]{--c:rgb(220,120,0)}
+.callout[data-callout="failure"],.callout[data-callout="fail"],.callout[data-callout="missing"],.callout[data-callout="danger"],.callout[data-callout="error"],.callout[data-callout="bug"]{--c:rgb(220,50,60)}
+.callout[data-callout="example"]{--c:rgb(125,80,220)}
+.callout[data-callout="quote"],.callout[data-callout="cite"]{--c:rgb(130,130,130)}
+.callout-title{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--c)}
+summary.callout-title{cursor:pointer;list-style:none}summary.callout-title::-webkit-details-marker{display:none}
+summary.callout-title::after{content:"›";font-size:22px;line-height:1}details[open]>summary.callout-title::after{transform:rotate(90deg)}
+.callout-icon{display:flex}.callout-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#menu,label[for=menu]{display:none}
+body.site{max-width:none;padding:0;display:flex;align-items:flex-start}
+.site nav{width:300px;flex:none;box-sizing:border-box;position:sticky;top:0;height:100vh;overflow:auto;padding:18px 12px;background:#f3f3f3;font-size:16px;line-height:1.9}
+.site nav b{display:block;font-size:17px;margin-bottom:12px}.site nav summary{cursor:pointer;padding:2px 6px;border-radius:5px}.site nav summary:hover,.site nav a:hover{background:#8882}.site nav details>div{padding-left:16px}
+.site nav summary::before,.site nav a::before{content:"";display:inline-block;width:1em;height:1em;margin-right:7px;vertical-align:-2px;background:currentColor;opacity:.55;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.site nav summary::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2020a2%202%200%200%200%202-2V8a2%202%200%200%200-2-2h-7.9a2%202%200%200%201-1.69-.9L9.6%203.9A2%202%200%200%200%207.93%203H4a2%202%200%200%200-2%202v13a2%202%200%200%200%202%202Z%22%2F%3E%3C%2Fsvg%3E")}.site nav a::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%202H6a2%202%200%200%200-2%202v16a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V7Z%22%2F%3E%3Cpath%20d%3D%22M14%202v4a2%202%200%200%200%202%202h4%22%2F%3E%3Cpath%20d%3D%22M10%209H8%22%2F%3E%3Cpath%20d%3D%22M16%2013H8%22%2F%3E%3Cpath%20d%3D%22M16%2017H8%22%2F%3E%3C%2Fsvg%3E")}
+.site nav a{display:block;padding:2px 8px;border-radius:5px;color:inherit;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.site nav a.on{background:#8883}
+.site{--top:52px}
+.site main{flex:1;min-width:0;max-width:40em;margin:0 auto;padding:var(--top) clamp(16px,6vw,120px) 40px;line-height:1.95}
+.site main h1{border-bottom:1px solid #8884;padding-bottom:.3em;margin:0 0 .6em;line-height:1.3}
+.site nav input[type=search]{width:100%;box-sizing:border-box;margin-bottom:10px;padding:6px 10px;font:inherit;font-size:15px;color:inherit;background:transparent;border:1px solid #8886;border-radius:6px}
+#results a::before{display:none!important}#results .t{display:block}#results small{display:block;opacity:.7;font-size:13px;line-height:1.5}
+#results small.un{opacity:.5}#results mark{background:#2f7f7944;color:inherit;border-radius:2px}#results .none{opacity:.7;font-size:14px;padding:0 8px}
+#all .r{margin:0 0 18px}#all .r a.t{font-size:1.1em}#all .r small{display:block;opacity:.75;line-height:1.6}
+#all mark{background:#2f7f7955;color:inherit;border-radius:2px}#all small.un{opacity:.55}
+#results a.all{text-align:center;font-size:14px;opacity:.85;margin-top:6px;border-top:1px solid #8884;border-radius:0;padding-top:8px}
+.embed{border-left:3px solid #8886;padding-left:16px;margin:1em 0}.embed>:first-child{margin-top:0}
+.site nav .outline{margin-top:14px;padding-top:10px;border-top:1px solid #8884;font-size:15px}
+.site nav .outline a{display:block;padding:2px 8px;border-radius:0 5px 5px 0;color:inherit;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:1px solid transparent}
+.site nav .outline a:hover{background:#8882}.site nav .outline a.cur{background:#8883}
+.site nav .outline a::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%209h16%22%2F%3E%3Cpath%20d%3D%22M4%2015h16%22%2F%3E%3Cpath%20d%3D%22M10%203%208%2021%22%2F%3E%3Cpath%20d%3D%22M16%203l-2%2018%22%2F%3E%3C%2Fsvg%3E")}.site nav .outline a.l2::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%23000%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%223.5%22%2F%3E%3C%2Fsvg%3E")}
+.site nav .outline a.l1{margin-left:12px;border-left-color:#8886}.site nav .outline a.l2{margin-left:26px;border-left-color:#8886}
+.pn{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;margin-top:40px;padding-top:16px;border-top:1px solid #8884;font-size:15px}.pn a:last-child{text-align:right}
+@media (max-width:600px){.pn{grid-template-columns:1fr}.pn a:last-child{text-align:left}}
+.site nav .brand{text-align:center;margin-bottom:28px}
+.brand h1,.brand h2,.brand h3,.brand h4{font-weight:500;line-height:1.25;letter-spacing:.02em;margin:0;border:0;padding:0}
+.brand h1{font-size:36px;font-weight:700;line-height:1.2}.brand h2{font-size:28px;font-weight:700}.brand h3{font-size:22px}.brand h4{font-size:18px}
+.brand p{margin:4px 0 0;font-size:13px;opacity:.7;letter-spacing:.04em;font-weight:400;line-height:1.5}
+.brand.nohead p{font-size:28px;font-weight:700;opacity:1;margin:0;letter-spacing:.02em;line-height:1.2}
+@media (prefers-color-scheme:dark){a{color:#5fb3ac}.site nav{background:#262626}}
+@media (min-width:901px){
+.site nav{display:flex;flex-direction:column;overflow:hidden;padding:var(--top) 12px 18px}
+.site nav>*{flex:none}
+.site nav #navbody{display:flex;flex-direction:column;flex:1;min-height:0}
+.site nav .pages{flex:none;max-height:45vh;overflow:auto}
+.site nav .outline{flex:1;min-height:0;overflow:auto;position:relative}
+.site nav #results{flex:1;min-height:0;overflow:hidden}
+}
+@media (max-width:900px){body.site{flex-wrap:wrap}.site main{order:3;flex:none;width:100%;box-sizing:border-box;padding:16px}
+label[for=menu]{display:inline-block;margin:12px 0 0 16px;padding:4px 12px;border:1px solid #8886;border-radius:6px}
+.site nav{display:none;position:static;width:100%;height:auto;order:1}
+#menu:checked~nav{display:block}}
+</style></head><body class="site">
+<input type="checkbox" id="menu"><label for="menu">☰ 目录</label><nav><div class="brand"><h1 data-heading="S." dir="auto">S.</h1></div><input type="search" id="q" placeholder="搜索" autocomplete="off"><div id="navbody"><div class="pages"><a href="../index.html" title="Archive - Fic Drafts -">Archive - Fic Drafts -</a><a href="../notes/%E7%B4%A2%E5%BC%95__bethayyim-index.html" title="Bet Hayyim - EnSof wiki -">Bet Hayyim - EnSof wiki -</a></div></div><div id="results" hidden></div></nav><main><p><a href="javascript:history.back()">← 返回</a></p>
+
+<h1>当我们在聊天的时候我们在聊什么</h1>
+<blockquote dir="auto">
+<p>Fandoms: Marvel<br>
+Relationships: Steve Rogers/Tony Stark<br>
+Additional Tags: 完结,E,AU<br>
+Updated: 2017-04-14<br>
+Summary: 你居然翻了我所有推特内容，有2万多条啊！你真是个变态。<br>
+Notes: 梗来自Reee，她看到一个研究：青少年为了吸引喜欢的人，会努力经营自己的社交账号。对不起，写出来是这么低水平的一篇傻白甜。</p>
+</blockquote>
+<br>
+<p dir="auto">“润滑剂？”</p>
+<p dir="auto">“买了。”</p>
+<p dir="auto">“安全套？”</p>
+<p dir="auto">“买了。”</p>
+<p dir="auto">“软鞭？”</p>
+<p dir="auto">“……什么？”</p>
+<p dir="auto">“束缚绳？”</p>
+<p dir="auto">“不，不要这个……。”</p>
+<p dir="auto">“所以软鞭可以？”</p>
+<p dir="auto">“我不是这个意思。”</p>
+<p dir="auto">“你真让我刮目相看呀罗杰斯！那口塞怎么样？跳蛋？按摩棒？飞机杯？”</p>
+<p dir="auto">“托尼！！！”</p>
+<p dir="auto">“哈哈你耳朵尖都红了。”</p>
+<p dir="auto">“因为我们现在在街上。”</p>
+<p dir="auto">“那有什么关系，同性恋婚姻在美国已经合法化一年了。我就算当街大喊要和你结婚也没人会非议，还会祝福我们！啊，美丽的姑娘，看到这位阿波罗似的金光闪闪的帅哥了吗，他是我男朋友，我们要结婚了！”</p>
+<p dir="auto">“哇噢！恭喜你们！”</p>
+<p dir="auto">“不，别听他瞎说，他有点醉了。天哪托尼！”</p>
+<p dir="auto">“别拉我，为什么拉我，我没醉，我今晚根本没喝酒，你只让我喝了一扎葡萄汁！”</p>
+<p dir="auto">“……所以，你们不结婚？”</p>
+<p dir="auto">“不会！”“会的。”</p>
+<p dir="auto">“呃，我是说，或许会的，但现在还没到这一步，我们才第一次约会。”</p>
+<p dir="auto">“哦～那祝你们度过浪漫的一晚。”</p>
+<p dir="auto">“谢谢，也祝你健康快乐。”</p>
+<br>
+<p dir="auto">“你刚才突然兴奋什么呢。”</p>
+<p dir="auto">“缓解紧张气氛？别骗我，你在超市买东西的时候明明连背都绷直了。”</p>
+<p dir="auto">“想要缓解紧张就不能用更平常的方法吗？比如问问我这个暑假有什么打算。”</p>
+<p dir="auto">“你这个暑假有什么打算？”</p>
+<p dir="auto">“我得到了一家CG艺术工作室的实习机会，应该会画两个月画吧。”</p>
+<p dir="auto">“哼嗯……”</p>
+<p dir="auto">“怎么啦？”</p>
+<p dir="auto">“我以为你会留在学校参加橄榄球队的特训呢，毕竟你在NCAA的表现也颇受好评。干嘛这样看我？”</p>
+<p dir="auto">“没什么，噗。”</p>
+<p dir="auto">“你笑什么啦，到底怎么了快告诉我。”</p>
+<p dir="auto">“其实是你在紧张吧？”</p>
+<p dir="auto">“我才不紧张！”</p>
+<p dir="auto">“好吧。”</p>
+<p dir="auto">“你还笑，你根本没相信我！”</p>
+<p dir="auto">“因为你是在紧张嘛。”</p>
+<p dir="auto">“没有没有。”</p>
+<p dir="auto">“你转过心理科学的推特怎么辨别他人的紧张情绪。还说‘我超好懂的，紧张的时候特别爱胡说八道，语速还特别快。’”</p>
+<p dir="auto">“……”</p>
+<p dir="auto">“嗯？怎么不说话啦？我也觉得你超好懂的。”</p>
+<p dir="auto">“啊啊啊你干嘛忽然凑过来在我耳朵旁边吹气说话，你是谁，史蒂夫呢？”</p>
+<p dir="auto">“史蒂夫正要把你带回他家呢。”</p>
+<p dir="auto">“到了？”</p>
+<p dir="auto">“到啦。小心，这里有级台阶。”</p>
+<p dir="auto">“哎哟！”</p>
+<p dir="auto">“而且楼道灯昨天刚坏……”</p>
+<p dir="auto">“你说太晚了。”</p>
+<p dir="auto">“没事吧？疼吗？”</p>
+<p dir="auto">“撞在你坚硬的胸肌上，简直要脑震荡了好吗？当然不疼啦。”</p>
+<p dir="auto">“要我背你上楼吗？”</p>
+<p dir="auto">“你吓坏我了。”</p>
+<p dir="auto">“刚才马路上的姑娘祝我们有个浪漫的夜晚，还记得吗？”</p>
+<p dir="auto">“看来我们对浪漫的定义很不一样。我觉得至少应该有火辣的舌头。”</p>
+<p dir="auto">“可你还是跳到我背上来了。并用上了火辣的舌头。”</p>
+<p dir="auto">“你家几楼？”</p>
+<p dir="auto">“5楼。不过可以坐电梯。”</p>
+<p dir="auto">叮。</p>
+<p dir="auto">“什么？说好的浪漫地把我背进你家呢？”</p>
+<p dir="auto">“我以为浪漫是指你用火辣的舌头舔我的耳朵，还用老二压在我尾椎上。”</p>
+<p dir="auto">……</p>
+<p dir="auto">“别蹭。”</p>
+<p dir="auto">“那就快点把我背进你家。”</p>
+<br>
+<p dir="auto">“沙发上？”</p>
+<p dir="auto">“地上都可以。啊？你去哪？”</p>
+<p dir="auto">“洗手。”</p>
+<p dir="auto">“快点。………………。快点快点快点快点快点，你总算回来了，我还以为老二已经硬了一个世纪。好的，你把润滑和套套都拿来了，快开始吧。等等，你又在干什么？”</p>
+<p dir="auto">“把润滑剂搓热些啊，不然你会冷吧？”</p>
+<p dir="auto">“是有点冷，但我从来没想过还能把它搓热。”</p>
+<p dir="auto">“从前没人为你这么做过吗？”</p>
+<p dir="auto">“……。没有。”</p>
+<p dir="auto">“哦，托尼。”</p>
+<p dir="auto">吮吸声。</p>
+<p dir="auto">“你又在傻笑了。”</p>
+<p dir="auto">“这是我们之间的初吻。”</p>
+<p dir="auto">“喜欢吗？”</p>
+<p dir="auto">“喜欢。你呢？”</p>
+<p dir="auto">“马马虎虎吧，比想象的好。啊！别突然进来。”</p>
+<p dir="auto">“好在哪里？”</p>
+<p dir="auto">“我以为你会像个毛头小伙那样鲁莽，因为你的推特看起来就是……哼……嗯……就是个十足的婚前守贞主义者。”</p>
+<p dir="auto">“还有呢？”</p>
+<p dir="auto">“从来不转阿黛尔的音乐视频，不抱怨学校考试，没有超级碗评论，穿老土的格子衬衫的性冷感，‘不，我们才第一次约会，只能拉拉手’，‘不，托尼！’。还是个吝啬鬼！啊，那里！</p>
+<p dir="auto">“这里？”</p>
+<p dir="auto">“是，对，不，别用指甲，我会……哈啊，啊，啊！”</p>
+<p dir="auto">一阵持续喘息后是气喘吁吁的沉默。</p>
+<p dir="auto">“你把我手指绞得有些疼。”</p>
+<p dir="auto">“等一下你老二会更疼。”</p>
+<p dir="auto">“这是性爱大师的自信吗？”</p>
+<p dir="auto">“哈哈哈你喜欢给人起这么中二的绰号。”</p>
+<p dir="auto">“明明是你自己起的嘛。”</p>
+<p dir="auto">“？？！没有！应该没有。……有吗……？”</p>
+<p dir="auto">“有呀，你以前转过一套漫威主题的按摩棒广告信息，还说‘性爱大师如我不需要这些奇淫巧技。’”</p>
+<p dir="auto">“那是我很久以前的推特了……”</p>
+<p dir="auto">“确切的说是前年9月。”</p>
+<p dir="auto">“那时候你还没有推特号呢！哦……！你翻了我所有推特内容！”</p>
+<p dir="auto">“别说得好像我是个变态，推特是让我了解你的重要途径呀，就像你通过推特了解我是个婚前守贞主意者似的。”</p>
+<p dir="auto">“你是？！”</p>
+<p dir="auto">“当然不是。顺便一提，我什么地方吝啬了？”</p>
+<p dir="auto">“嗯？”</p>
+<p dir="auto">“你刚才说我还是个吝啬鬼。我推特从不放个人生活相关的照片，你怎么看出我吝啬不吝啬？”</p>
+<p dir="auto">“你当然吝啬啦！你看看你自己，英俊潇洒、挺拔健壮的校橄榄球队明星四分卫，六块腹肌、金发碧眼的帅哥，推特里却没有脱掉上衣拉低裤头的境前自拍？这还不是吝啬吗？！”</p>
+<p dir="auto">“被这么夸有点开心。”</p>
+<p dir="auto">“平常没人这么夸你吗？”</p>
+<p dir="auto">“经常有，但这次是你夸我。现在让我进去？毕竟我们都还硬着。”</p>
+<p dir="auto">“性爱大师托尼·史塔克欢迎你。”</p>
+<br>
+<p dir="auto">“洗澡？”</p>
+<p dir="auto">“不要，现在就洗的话等下可能还要再洗一次。”</p>
+<p dir="auto">“只是可能吗？”</p>
+<p dir="auto">“或者直接洗上三小时。”</p>
+<p dir="auto">“或者去床上。”</p>
+<p dir="auto">“好主意，但我得休息一会。我只是个物理宅，没法跟四分卫比体力。”</p>
+<p dir="auto">“那我去给你拿杯喝的。”</p>
+<p dir="auto">“咖啡。”</p>
+<p dir="auto">“综合蔬果汁。”</p>
+<p dir="auto">“综合蔬果汁算什么喝的？”</p>
+<p dir="auto">“但咖啡绝对不行。”</p>
+<p dir="auto">“啊啊又来了你那张‘不，托尼！’脸。”</p>
+<p dir="auto">开关冰箱，冲水，整理以及料理机启动的声音。</p>
+<p dir="auto">“不行就是不行，喝咖啡会打乱我的计划。”</p>
+<p dir="auto">“什么计划？”</p>
+<p dir="auto">“今天的计划。”</p>
+<p dir="auto">“具体是什么计划？”</p>
+<p dir="auto">“……”</p>
+<p dir="auto">“嗯？到底什么计划，告诉我吧！正直高贵的史蒂夫·罗杰斯有什么不可告人的邪恶计划，你说不说说不说说不说说不说？”</p>
+<p dir="auto">“别闹了，我不怕痒。给。”</p>
+<p dir="auto">“恶……”</p>
+<p dir="auto">“喝掉，不然没有第二轮。”</p>
+<p dir="auto">“喝掉就告诉我关于今晚的淫荡计划？”</p>
+<p dir="auto">“喝光。”</p>
+<p dir="auto">“立刻马上！”咕咚咕咚，“喝完了，一滴不剩！什么计划？”</p>
+<p dir="auto">“你会笑我的。”</p>
+<p dir="auto">“让我听完再决定笑不笑，干脆一点，帅哥。”</p>
+<p dir="auto">“好吧。今晚我要先带你参观客厅，在沙发上做一次；再参观卧室，在床上做一次；最后参观浴室，洗澡清理的时候再做一次；你累得不行，在我怀里睡着了；明天我们还要依偎在一起醒来，互道早安。如果你喝了咖啡，后半段计划就没法执行了。”</p>
+<p dir="auto">“……”</p>
+<p dir="auto">“好了你尽管笑话我吧。”</p>
+<p dir="auto">“不，史蒂夫，哇，这真是，太暖了。”</p>
+<p dir="auto">“真的？”</p>
+<p dir="auto">“你还等什么，快来抱抱我。”</p>
+<p dir="auto">“谢谢你。”</p>
+<p dir="auto">“不客气。不过我想知道，要是忠实执行你计划的话，刚才就算我不喝绿草汁，也有第二轮吧？”</p>
+<br>
+<p dir="auto">“但我没料到第二轮是在厨房。啊……啊！慢点，太深了。这可破坏你的原计划了，在不去卧室我就要射在，啊，你家里料理台上了。嗯啊，啊啊！明天早上你还要在这煎蛋呢。你不会愿意把我的精液……哈啊，吃下去吧。哇噢，你又变大了，看来你不介意，是不是，说不定还挺喜欢，老天我又在胡言乱语了，你能不能让我闭嘴，要到了，你就……快帮我闭上嘴……哦……嗯！”</p>
+<p dir="auto">忽然安静了4秒钟。</p>
+<p dir="auto">“是的我并不介意把你的精液吃下去。甚至如果你不介意，等下我可以帮你吹一次。”</p>
+<br>
+<p dir="auto">“史蒂夫？”</p>
+<p dir="auto">“嗯？”</p>
+<p dir="auto">“虽然被你这个抱着很舒服，但再不进行下一个步骤我就要睡着了，不是说好了去床上吗？”</p>
+<p dir="auto">“你要睡着是因为你累了。而且我们已经在床上了。”</p>
+<p dir="auto">“我上床不是为了睡觉的。”</p>
+<p dir="auto">“不，我把你带上床就是想让你好好睡一觉。”</p>
+<p dir="auto">“你关于今晚的邪恶计划要怎么办，你半小时前还说可以帮我吹一次的！”</p>
+<p dir="auto">“反正第二轮开始已经偏离预定了，我们可以从睡觉这部分纠正回原轨道。”</p>
+<p dir="auto">“觉得有点不甘心。”</p>
+<p dir="auto">“因为我没带你‘参观浴室’？”</p>
+<p dir="auto">“也没有‘参观卧室’！”</p>
+<p dir="auto">“你现在就在卧室里呀，转转头就能参观了。”</p>
+<p dir="auto">“我不满足于转转头就能完成的参观，咦，这幅画，你在推上发过，我还转发了。你打印出来挂卧室里啦？”</p>
+<p dir="auto">“是呀，它叫绽放，这是我第一次尝试电脑创作，也是你第一次在推特上跟我互动，你还帮我找了分形艺术的论文记得吗。它还让我第一次在CG绘画课程上拿了A，对我别具意义。”</p>
+<p dir="auto">“放开一点，让我转个身，你真是个小火炉。我记得。我没什么艺术鉴赏能力，但这幅画，它不仅仅是艺术，也是科学。它由同一个元素无限嵌套而成，自相似，完美对称，又不呆板。让人相信在宇宙中，美就是美，和谐共通，不分类别。”</p>
+<p dir="auto">“就像平面设计最基础的黄金分割，巴赫的十二平均律曲集用数学原理创作而成。”</p>
+<p dir="auto">“以科学——特别是数学原理来创造艺术作品的例子数不胜数。”</p>
+<p dir="auto">“很幸运我接触到了这种艺术形式，不但参加了期末优秀作业展，还争取到了工作室的实习机会，不过我猜这些你都已经知道了吧。”</p>
+<p dir="auto">“嗯，我知道。……因为……它也对我别具意义。”</p>
+<p dir="auto">“真的？”</p>
+<p dir="auto">“在此之前你的推特，转过NASA的火星探测器、转过物理世界杂志的固态金属氢、转过自然闻的商用量子计算机，让我觉得你是个仰慕科学之美的人。而我是个正在探索科学之美的人。你是艺术系学生，我是物理系学生，你的课余时间在球场，我的课余时间在实验室。你帅气、善良、引人注目，我想跟你说说话，但是说什么呢，我只是你243个关注者其中之一。就算我们有一些共同关注的科学推广账号，可其实你只是看看标题，转发说句真有趣。”</p>
+<p dir="auto">“托尼……”</p>
+<p dir="auto">“听我说完，我并不是在控诉，相反你能转载固态金属氢、量子计算机之类的消息我很高兴，特别高兴，让我觉得自己从事的事业并不孤单。可必须承认，在这些课题上，我们其实聊不起来，而我就想跟你说说话，而比亚兹莱、爱国者队这些，我又一窍不通。我苦恼了好一阵子，直到你上传了那张分形艺术设计作，让我觉得终于有机会能帮得上忙了。”</p>
+<p dir="auto">“所以你帮我找了分形艺术的论文。”</p>
+<p dir="auto">“从那一刻起，你倾慕的美与我倾慕的美产生了联系，休戚相关。”</p>
+<p dir="auto">“这可真……浪漫啊。”</p>
+<p dir="auto">“宇宙的浪漫。”</p>
+<p dir="auto">“不，是你浪漫。宇宙就是宇宙。因为你浪漫，你心中的宇宙才浪漫。”</p>
+<p dir="auto">“而这个宇宙让我们相遇，就是浪漫。”</p>
+<p dir="auto">“那我们就长久相伴，让宇宙长久浪漫。”</p>
+<p dir="auto">“嗯。”</p>
+<br>
+<p dir="auto">“托尼？”</p>
+<p dir="auto">“嗯？”</p>
+<p dir="auto">“明早你想吃什么？”</p>
+<p dir="auto">“煎……”</p>
+<p dir="auto">“不，托尼！”</p>
+<br>
+<p dir="auto">“托尼，你醒着吗？”</p>
+<br>
+<p dir="auto">“托尼？</p>
+<p dir="auto">真的睡着了？</p>
+<p dir="auto">你头发真软。我就是这样喜欢你，想像现在这样用手指缠绕你棕色的头发，想像现在这样紧紧抱住你紧贴你的后背不留一丝缝隙，想像现在这样把头搁在你的肩膀上对你耳语，诉说我满腹爱意。</p>
+<p dir="auto">可惜有一点你搞错了。你不但是我243个关注者之一，也是我关注的57个账号之一。我总担心自己是个无趣的人，从来不转阿黛尔的音乐视频，不抱怨学校考试，没有超级碗评论，不放没有脱掉上衣拉低裤头的境前自拍。我总担心你不会喜欢我，觉得跟艺术生聊不起来。我想在社交网络上变成更好的人，更能吸引你的人。</p>
+<p dir="auto">如果不是因为恋慕你，我不会定阅NASA、物理世界、自然新闻；如果不是因为恋慕你，我不会注意固态金属氢、量子计算机；如果不是因为恋慕你，我可能一辈子不会进入分形艺术设计的领域，或者至少要10年后才会对这种艺术形式产生兴趣。</p>
+<p dir="auto">看看它，这幅画，好像一朵绝对对称、平衡、色彩斑斓的霓虹之花，我用恋慕浇灌，才最终令它绽放。</p>
+<p dir="auto">是不是有点意外，有点吓到你了？”</p>
+<p dir="auto">“你真的有点吓到我了。”</p>
+<p dir="auto">“？！什么？你，你，你没睡着？”</p>
+<p dir="auto">“本来睡着了，直到有人用老二戳我大腿。啊，好像它又软掉了，要我帮忙吗？”</p>
+<p dir="auto">“不不不，不用，你就，快点睡觉吧！”</p>
+<p dir="auto">“可我还是对你未完成的计划念念不忘呀。不如这样，就从床上那部分开始，从后面进来，你可以边做边用手指缠绕我的头发，紧贴我的后背，把头搁在我肩膀上耳语，告诉我里面有多紧多热多棒。”</p>
+<p dir="auto">“……你都听见了……”</p>
+<p dir="auto">“干嘛把脸捂起来，有什么可害羞的！这是我听过的最辣的床笫情话了！”</p>
+<p dir="auto">“这不是床笫情话。”</p>
+<p dir="auto">“在床上说的就是床笫情话。再多说点给我听听，是要我抬腿，还是扭腰，或者帮你撸？哎哟，你又搞突然袭击！不过你已经很清楚怎么让我闭嘴了对不对。对……对……我这就，闭上嘴……”</p>
+<br>
+<p dir="auto">“史蒂夫，我在想……”</p>
+<p dir="auto">“嗯？”</p>
+<p dir="auto">“你居然翻了我所有推特内容，有2万多条啊！你真是个变态。”</p>
+<p dir="auto">“快去睡觉，托尼。”</p>
+<div class="pn"><a href="../notes/%E5%88%9B%E4%BD%9C__Earth-26111%20Verse.html">← 上一篇：Earth-26111 Verse</a><a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">↑ 回到顶部</a><a href="../notes/%E5%88%9B%E4%BD%9C__%E6%8E%A2%E7%B4%A2%E7%B2%BE%E7%A5%9E.html">下一篇：探索精神 →</a></div>
+</main>
+<script>
+document.querySelectorAll('[data-rand]').forEach(box => {
+  const items = [...box.querySelectorAll('.cards > .card, ul > li, tr.item')];
+  const draw = () => {
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    items.forEach((x, i) => { x.hidden = i >= Number(box.dataset.rand); x.parentNode.appendChild(x); });
+  };
+  box.querySelector('button').onclick = draw;
+  draw();
+});
+(function(){var links=[].slice.call(document.querySelectorAll('.outline a'));if(!links.length)return;
+var heads=links.map(function(a){return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));});
+function upd(){var cur=-1;for(var i=0;i<heads.length;i++){if(heads[i]&&heads[i].getBoundingClientRect().top<=120)cur=i;}
+links.forEach(function(a,i){a.classList.toggle('cur',i===cur);});
+if(cur>=0){var a=links[cur],c=a.parentNode;if(a.offsetTop<c.scrollTop)c.scrollTop=Math.max(0,a.offsetTop-8);else if(a.offsetTop+a.offsetHeight>c.scrollTop+c.clientHeight)c.scrollTop=a.offsetTop+a.offsetHeight-c.clientHeight+8;}}
+window.addEventListener('scroll',upd,{passive:true});upd();})();
+document.querySelectorAll('.outline a').forEach(a => a.addEventListener('click', () => { const m = document.getElementById('menu'); if (m) m.checked = false; }));
+</script>
+<script>const P = "../";
+(function(){
+var q=document.getElementById('q');if(!q)return;
+var body=document.getElementById('navbody'),box=document.getElementById('results'),loading=false;
+function load(){if(loading)return;loading=true;var s=document.createElement('script');s.src=P+'search-data.js';
+s.onload=function(){run();};s.onerror=function(){loading=false;box.textContent='搜索数据加载失败';};document.head.appendChild(s);}
+function mk(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function hl(parent,text,term){var i=text.toLowerCase().indexOf(term);
+if(i<0){parent.appendChild(document.createTextNode(text));return;}
+parent.appendChild(document.createTextNode(text.slice(0,i)));parent.appendChild(mk('mark',null,text.slice(i,i+term.length)));
+parent.appendChild(document.createTextNode(text.slice(i+term.length)));}
+function cut(text,term){var i=text.toLowerCase().indexOf(term);if(text.length<=44||i<0)return text.slice(0,60);
+var s=Math.max(0,i-12);return (s?'…':'')+text.slice(s,s+44)+(s+44<text.length?'…':'');}
+function find(e,t){var i;
+if(e.t.toLowerCase().indexOf(t)>=0)return['标题',e.t,0,t];
+for(i=0;i<e.a.length;i++)if(e.a[i].toLowerCase().indexOf(t)>=0)return['别名',e.a[i],1,t];
+for(i=0;i<e.p.length;i++)if(e.p[i][1].toLowerCase().indexOf(t)>=0)return['属性 '+e.p[i][0],e.p[i][1],2,t];
+for(i=0;i<e.o.length;i++)if(e.o[i][0].toLowerCase().indexOf(t)>=0)return['链接到',e.o[i][0],3,t,e.o[i][1]];
+for(i=0;i<e.b.length;i++)if(e.b[i][0].toLowerCase().indexOf(t)>=0)return['被链接',e.b[i][0],4,t,e.b[i][1]];
+return null;}
+function run(){
+var raw=q.value.trim().toLowerCase();
+if(!raw){box.hidden=true;body.hidden=false;return;}
+body.hidden=true;box.hidden=false;
+if(!window.__SEARCH){box.textContent='正在加载…';load();return;}
+var terms=raw.split(/\s+/),out=[];
+window.__SEARCH.forEach(function(e){var hits=[];
+for(var k=0;k<terms.length;k++){var h=find(e,terms[k]);if(!h)return;hits.push(h);}
+out.push({e:e,hit:hits[0],rank:Math.min.apply(null,hits.map(function(h){return h[2];}))});});
+out.sort(function(a,b){return a.rank-b.rank||a.e.t.localeCompare(b.e.t,'zh-CN');});
+box.textContent='';
+if(!out.length){box.appendChild(mk('p','none','没有找到结果'));return;}
+var nav=q.parentNode,mobile=window.matchMedia&&window.matchMedia('(max-width:900px)').matches;
+var items=out.slice(0,50).map(function(r){var a=mk('a');a.href=P+r.e.u;a.appendChild(mk('span','t'));
+if(r.hit[0]==='标题')hl(a.firstChild,r.e.t,r.hit[3]);else a.firstChild.textContent=r.e.t;
+if(r.hit[0]!=='标题'){var s=mk('small'),un=r.hit.length>4&&r.hit[4]===0;
+s.appendChild(document.createTextNode(r.hit[0]+'：'));hl(s,cut(r.hit[1],r.hit[3]),r.hit[3]);
+if(un){s.appendChild(document.createTextNode('（未导出）'));s.className='un';}a.appendChild(s);}
+return a;});
+var more=mk('a','all');more.href=P+'search.html?q='+encodeURIComponent(q.value.trim());
+items.forEach(function(a){box.appendChild(a);});
+function foot(){var n=out.length-items.length;if(n>0){more.textContent='还有 '+n+' 条，查看全部 →';if(!more.parentNode)box.appendChild(more);}else if(more.parentNode)box.removeChild(more);}
+foot();
+if(mobile){while(items.length>6){box.removeChild(items.pop());}foot();}
+else{while(items.length>1&&box.scrollHeight>box.clientHeight+1){box.removeChild(items.pop());foot();}}}
+q.addEventListener('keydown',function(e){if(e.key==='Enter'&&q.value.trim())location.href=P+'search.html?q='+encodeURIComponent(q.value.trim());});
+q.addEventListener('input',run);
+q.addEventListener('focus',function(){if(!window.__SEARCH)load();});
+q.addEventListener('keydown',function(e){if(e.key==='Escape'){q.value='';run();}});
+box.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a')){var m=document.getElementById('menu');if(m)m.checked=false;}});
+})();</script>
+</body></html>

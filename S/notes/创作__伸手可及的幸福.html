@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>伸手可及的幸福 - S.</title>
+<style>
+:root{color-scheme:light dark}
+body{max-width:70em;margin:0 auto;padding:24px;font:16px/1.8 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.rand{border:1px solid #8884;border-radius:12px;padding:16px 20px;margin:16px 0}
+.rand-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.rand-head small{font-weight:400;font-size:13px;opacity:.6;margin-left:6px}
+.rand-head button{flex:none;font:inherit;font-size:13px;color:inherit;background:transparent;border:1px solid #8886;border-radius:999px;padding:3px 14px;cursor:pointer}
+.rand-head button:hover{background:#8882}
+.chips ul{list-style:none;margin:0;padding:0;line-height:2}
+.chips li{display:inline;padding:0}.chips li+li::before{content:"·";margin:0 10px;opacity:.5}
+.chips li a{white-space:nowrap;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:4px}
+.chips li a:hover{text-decoration-color:currentColor}
+a{color:#2f7f79;text-underline-offset:3px}img{max-width:100%;height:auto}
+pre{overflow:auto;padding:12px;border:1px solid #8886}
+table{display:block;overflow:auto;border-collapse:collapse}td,th{border:0;border-bottom:1px solid #8883;padding:6px 12px;text-align:left}
+th{border-bottom:1px solid #8886;font-weight:600}tr:nth-child(even) td{background:#8881}
+table.bhx{display:table;min-width:100%;overflow-wrap:normal}.scroll{overflow:auto}
+blockquote{margin-left:0;padding-left:16px;border-left:3px solid #8886}
+.cards{display:grid;gap:16px}.card{color:inherit;text-decoration:none}
+.box{display:block;height:100%;box-sizing:border-box;border:1px solid #8886;border-radius:8px;padding:16px}
+.card{position:relative}.cover{position:absolute;inset:0}.card a.prop{position:relative;z-index:1}.card:has(.cover:hover) .box{border-color:currentColor}.box b,.box small,.box span{display:block}.box small{opacity:.65;margin-top:8px}
+.callout{--c:rgb(0,110,220);margin:16px 0;padding:12px 16px;border-radius:6px;background:color-mix(in srgb,var(--c) 10%,transparent)}
+.callout[data-callout="note"],.callout[data-callout="info"],.callout[data-callout="todo"]{--c:rgb(0,110,220)}
+.callout[data-callout="abstract"],.callout[data-callout="summary"],.callout[data-callout="tldr"],.callout[data-callout="tip"],.callout[data-callout="hint"],.callout[data-callout="important"]{--c:rgb(0,170,170)}
+.callout[data-callout="success"],.callout[data-callout="check"],.callout[data-callout="done"]{--c:rgb(20,150,70)}
+.callout[data-callout="question"],.callout[data-callout="help"],.callout[data-callout="faq"],.callout[data-callout="warning"],.callout[data-callout="caution"],.callout[data-callout="attention"]{--c:rgb(220,120,0)}
+.callout[data-callout="failure"],.callout[data-callout="fail"],.callout[data-callout="missing"],.callout[data-callout="danger"],.callout[data-callout="error"],.callout[data-callout="bug"]{--c:rgb(220,50,60)}
+.callout[data-callout="example"]{--c:rgb(125,80,220)}
+.callout[data-callout="quote"],.callout[data-callout="cite"]{--c:rgb(130,130,130)}
+.callout-title{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--c)}
+summary.callout-title{cursor:pointer;list-style:none}summary.callout-title::-webkit-details-marker{display:none}
+summary.callout-title::after{content:"›";font-size:22px;line-height:1}details[open]>summary.callout-title::after{transform:rotate(90deg)}
+.callout-icon{display:flex}.callout-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#menu,label[for=menu]{display:none}
+body.site{max-width:none;padding:0;display:flex;align-items:flex-start}
+.site nav{width:300px;flex:none;box-sizing:border-box;position:sticky;top:0;height:100vh;overflow:auto;padding:18px 12px;background:#f3f3f3;font-size:16px;line-height:1.9}
+.site nav b{display:block;font-size:17px;margin-bottom:12px}.site nav summary{cursor:pointer;padding:2px 6px;border-radius:5px}.site nav summary:hover,.site nav a:hover{background:#8882}.site nav details>div{padding-left:16px}
+.site nav summary::before,.site nav a::before{content:"";display:inline-block;width:1em;height:1em;margin-right:7px;vertical-align:-2px;background:currentColor;opacity:.55;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.site nav summary::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2020a2%202%200%200%200%202-2V8a2%202%200%200%200-2-2h-7.9a2%202%200%200%201-1.69-.9L9.6%203.9A2%202%200%200%200%207.93%203H4a2%202%200%200%200-2%202v13a2%202%200%200%200%202%202Z%22%2F%3E%3C%2Fsvg%3E")}.site nav a::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%202H6a2%202%200%200%200-2%202v16a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V7Z%22%2F%3E%3Cpath%20d%3D%22M14%202v4a2%202%200%200%200%202%202h4%22%2F%3E%3Cpath%20d%3D%22M10%209H8%22%2F%3E%3Cpath%20d%3D%22M16%2013H8%22%2F%3E%3Cpath%20d%3D%22M16%2017H8%22%2F%3E%3C%2Fsvg%3E")}
+.site nav a{display:block;padding:2px 8px;border-radius:5px;color:inherit;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.site nav a.on{background:#8883}
+.site{--top:52px}
+.site main{flex:1;min-width:0;max-width:40em;margin:0 auto;padding:var(--top) clamp(16px,6vw,120px) 40px;line-height:1.95}
+.site main h1{border-bottom:1px solid #8884;padding-bottom:.3em;margin:0 0 .6em;line-height:1.3}
+.site nav input[type=search]{width:100%;box-sizing:border-box;margin-bottom:10px;padding:6px 10px;font:inherit;font-size:15px;color:inherit;background:transparent;border:1px solid #8886;border-radius:6px}
+#results a::before{display:none!important}#results .t{display:block}#results small{display:block;opacity:.7;font-size:13px;line-height:1.5}
+#results small.un{opacity:.5}#results mark{background:#2f7f7944;color:inherit;border-radius:2px}#results .none{opacity:.7;font-size:14px;padding:0 8px}
+#all .r{margin:0 0 18px}#all .r a.t{font-size:1.1em}#all .r small{display:block;opacity:.75;line-height:1.6}
+#all mark{background:#2f7f7955;color:inherit;border-radius:2px}#all small.un{opacity:.55}
+#results a.all{text-align:center;font-size:14px;opacity:.85;margin-top:6px;border-top:1px solid #8884;border-radius:0;padding-top:8px}
+.embed{border-left:3px solid #8886;padding-left:16px;margin:1em 0}.embed>:first-child{margin-top:0}
+.site nav .outline{margin-top:14px;padding-top:10px;border-top:1px solid #8884;font-size:15px}
+.site nav .outline a{display:block;padding:2px 8px;border-radius:0 5px 5px 0;color:inherit;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:1px solid transparent}
+.site nav .outline a:hover{background:#8882}.site nav .outline a.cur{background:#8883}
+.site nav .outline a::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%209h16%22%2F%3E%3Cpath%20d%3D%22M4%2015h16%22%2F%3E%3Cpath%20d%3D%22M10%203%208%2021%22%2F%3E%3Cpath%20d%3D%22M16%203l-2%2018%22%2F%3E%3C%2Fsvg%3E")}.site nav .outline a.l2::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%23000%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%223.5%22%2F%3E%3C%2Fsvg%3E")}
+.site nav .outline a.l1{margin-left:12px;border-left-color:#8886}.site nav .outline a.l2{margin-left:26px;border-left-color:#8886}
+.pn{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;margin-top:40px;padding-top:16px;border-top:1px solid #8884;font-size:15px}.pn a:last-child{text-align:right}
+@media (max-width:600px){.pn{grid-template-columns:1fr}.pn a:last-child{text-align:left}}
+.site nav .brand{text-align:center;margin-bottom:28px}
+.brand h1,.brand h2,.brand h3,.brand h4{font-weight:500;line-height:1.25;letter-spacing:.02em;margin:0;border:0;padding:0}
+.brand h1{font-size:36px;font-weight:700;line-height:1.2}.brand h2{font-size:28px;font-weight:700}.brand h3{font-size:22px}.brand h4{font-size:18px}
+.brand p{margin:4px 0 0;font-size:13px;opacity:.7;letter-spacing:.04em;font-weight:400;line-height:1.5}
+.brand.nohead p{font-size:28px;font-weight:700;opacity:1;margin:0;letter-spacing:.02em;line-height:1.2}
+@media (prefers-color-scheme:dark){a{color:#5fb3ac}.site nav{background:#262626}}
+@media (min-width:901px){
+.site nav{display:flex;flex-direction:column;overflow:hidden;padding:var(--top) 12px 18px}
+.site nav>*{flex:none}
+.site nav #navbody{display:flex;flex-direction:column;flex:1;min-height:0}
+.site nav .pages{flex:none;max-height:45vh;overflow:auto}
+.site nav .outline{flex:1;min-height:0;overflow:auto;position:relative}
+.site nav #results{flex:1;min-height:0;overflow:hidden}
+}
+@media (max-width:900px){body.site{flex-wrap:wrap}.site main{order:3;flex:none;width:100%;box-sizing:border-box;padding:16px}
+label[for=menu]{display:inline-block;margin:12px 0 0 16px;padding:4px 12px;border:1px solid #8886;border-radius:6px}
+.site nav{display:none;position:static;width:100%;height:auto;order:1}
+#menu:checked~nav{display:block}}
+</style></head><body class="site">
+<input type="checkbox" id="menu"><label for="menu">☰ 目录</label><nav><div class="brand"><h1 data-heading="S." dir="auto">S.</h1></div><input type="search" id="q" placeholder="搜索" autocomplete="off"><div id="navbody"><div class="pages"><a href="../index.html" title="Archive - Fic Drafts -">Archive - Fic Drafts -</a><a href="../notes/%E7%B4%A2%E5%BC%95__bethayyim-index.html" title="Bet Hayyim - EnSof wiki -">Bet Hayyim - EnSof wiki -</a></div></div><div id="results" hidden></div></nav><main><p><a href="javascript:history.back()">← 返回</a></p>
+
+<h1>伸手可及的幸福</h1>
+<blockquote dir="auto">
+<p>Fandoms: Dir en grey<br>
+Relationships: 京中心<br>
+Additional Tags: 完结,T,Canon<br>
+Updated: 2003<br>
+Summary: 我本无心，又怎能抓得住？<br>
+Notes: Dir en grey同人，单恋、习惯与舍弃。</p>
+</blockquote>
+<br>
+<p dir="auto">京第一次见到他，是在联建公寓的第四食堂。</p>
+<p dir="auto">那天清冷的大厅中，京懒懒地啃着油油地南瓜饼。之后，他出现在视线可及的地方。</p>
+<p dir="auto">他是十分美丽的人，健康的肤色，柔顺的蓝发，秀气的脸庞，明丽的笑容，骨感的身架。</p>
+<p dir="auto">只是很简单的一见钟情。</p>
+<p dir="auto">于是，每天尽可能地去第四食堂解决早餐午餐，只为了能坐在可以看到他的地方；晚自修结束后刻意向教室的方向走过，只为了一天一次的擦肩而过；留心他的出没规律，只为了适时出现在他的视线之中。</p>
+<p dir="auto">只是很单纯的追随身影。</p>
+<p dir="auto">然后，知道了他在国贸3班，</p>
+<p dir="auto">然后，知道了他叫，Toshiya 。</p>
+<br>
+<p dir="auto">京第一次见到他，是在主教学楼附近的第二食堂。</p>
+<p dir="auto">无秩序的拥挤中他懒懒地等待着不知何年何月才轮到自己的早餐。之后，他轻轻地戳京地背。</p>
+<p dir="auto">“你是否掉过一本书？”眼前的人一本正经地问。</p>
+<p dir="auto">头脑迟钝地运转着。的确是曾经在图书馆借过可有可无的书，因为丢失了还被迫赔偿双倍的价格。不过这样不重要的事不经过提醒事怎样也想不起来的。所以京疑惑地点头。</p>
+<p dir="auto">“我见到了，”那人还是很一本正经，“就是没告诉你罢了。”</p>
+<p dir="auto">京的第一反应是呆了N秒钟，但他没有生气，只是觉得眼前紫发的人很无聊，既然已经是无法挽回的事，又何必再提起。</p>
+<p dir="auto">更讽刺的是那人离开食堂时居然遗忘了自己的的饭卡。</p>
+<p dir="auto">于是，知道了他叫，薰。</p>
+<br>
+<p dir="auto">京知道，Toshiya 很有女孩缘。他热情开朗，对任何人都关怀倍至。</p>
+<p dir="auto">京知道，薰也很有女孩缘。他冷静沉默，对任何人都拒之千里。</p>
+<br>
+<p dir="auto">10月末的时候，京终于有了Toshiya 的QQ号码。迫不及待地加他为好友后，兴奋得几乎不知道应该怎么打字。在完全想不起当天到底谈了些什么的日后，京仍肯定他们聊得很投契。事实上无论聊什么也没关系，只要能感觉到好象就这样可以了解他的灵魂就可以。</p>
+<p dir="auto">京笑，真是自欺欺人的想法，但仍要沉迷。</p>
+<p dir="auto">11月初的时候有人申请成为京的好友。通过验证的对方有一点沉默，京知道电脑的那边是薰。</p>
+<br>
+<p dir="auto">Toshiya 说和京聊的很投契，想约他见面。</p>
+<p dir="auto">京没有答应。</p>
+<p dir="auto">薰说京是自己QQ上唯一的好友，想约他见面。</p>
+<p dir="auto">京也没有答应。</p>
+<br>
+<p dir="auto">校运动会的时候，京在等待漫长的5000米结束，希望Toshiya 第一个冲过自己站立着的终点线。</p>
+<p dir="auto">只是安静地，注视着，从第一眼起惊艳至今的身影。</p>
+<p dir="auto">但第一个冲过身边的却是薰。</p>
+<p dir="auto">京与薰的目光在瞬间相遇，浅金色的视线急切追随蓝色的身影，紫色的目光沉默离开。</p>
+<p dir="auto">京与Toshiya 的目光只有瞬间相遇，冰蓝色的视线从容扫过，浅金色的目光慌张逃避。</p>
+<p dir="auto">无声走过被女孩们包围的两个人，京转身，离开。</p>
+<br>
+<p dir="auto">冬天的时候，京患上了冬季的抑郁症。因为是冬天，抑郁地不愿相信任何温暖地承诺。</p>
+<p dir="auto">Toshiya 在QQ上说想遇京交往。</p>
+<p dir="auto">京露出对方无法看到的寂静微笑，笑着拒绝，“你所见的我，所了解的我，所欣赏的我，难道是真的我吗？”</p>
+<p dir="auto">薰在QQ上说想更了解京。</p>
+<p dir="auto">京露出对方无法理解的寂静微笑，笑着拒绝，“已经是无法挽回的东西，又何必去在意？”</p>
+<p dir="auto">--因为是生活在这样的世代，所以对于过去曾经深信不疑的理念，对于不会被背叛的爱情，不会被疏离的友情，不会被反噬的付出，不会被抛弃的共存……对于长久甚至永远，早已不保有任何幻想了。--</p>
+<br>
+<p dir="auto">不久，天际有了下雪的迹象。</p>
+<p dir="auto">晚自修结束，京走回寝室，与拥着女友的Toshiya 擦身而过。没有多余的表情，没有多余的心绪，没有多余的疼痛，平静地像那时注视着Toshiya 第二个冲过终点一样注视他对女友地明丽笑容。</p>
+<p dir="auto">擦肩，决断，取舍。</p>
+<p dir="auto">却在寝室门口找钥匙的刹那感到了，痛…</p>
+<p dir="auto">碎心之痛。</p>
+<p dir="auto">然后后悔。</p>
+<p dir="auto">总是有一些东西，无法心平气和地失去。</p>
+<p dir="auto">冬天的黑夜，洋洋洒洒的雪细碎而白得醒目，覆在柔软金发上的雪屑，被因为奔跑而急升的体温融开，沿着一缕缕的金色流下，滴落，陨灭。</p>
+<p dir="auto">Toshiya 的寝室阳台下，京抬头，Toshiya 低头，四目相接，凝望。</p>
+<p dir="auto">……</p>
+<p dir="auto">沸沸扬扬的冬夜离殇，象千万舞倦的蝶临死前要一醉归尘。所有落在两人身上的雪花都消融成绚美的银色火焰，在空气中无声无息的燃烧。</p>
+<p dir="auto">久久地疑惑着的冰蓝色眼眸，与</p>
+<p dir="auto">久久地专注着的浅金色眼眸。</p>
+<p dir="auto">随后，有急速跑近的脚步声传入京的耳朵；有急速跑近的身影进入Toshiya 的视野。有一双手夹着蓬松而温暖的大衣环绕过来。京冰冷的身体却在这一瞬间颤抖起来。</p>
+<p dir="auto">“已经是无法挽回的东西，又何必再去追寻？”是薰的声音。京垂下眼睑，以前用来教训薰的话，反而被薰用来教训自己。</p>
+<p dir="auto">于是，落在脸颊上的雪融成了泪。</p>
+<p dir="auto">冰蓝色的视线依然疑惑着注视。</p>
+<p dir="auto">京却随着薰的双臂，转身离开。</p>
+<p dir="auto">痉挛着犹豫地，Toshiya 收回想要输出挽留的手指。明明是没有羁绊的东西，为什么不能心平气和地松手？</p>
+<br>
+<p dir="auto">因为向来是不习惯依靠他人的人，所以室友在拖着京起床的时候发出了一声低呼。</p>
+<p dir="auto">接下去是连续两个月的高烧不退，几乎引发肺炎。所以每一次混乱的清醒中，京都觉得也许总有一些东西，是努力亦得不到却放手又会牵痛的。所以每一次清醒的混乱中，感觉到覆在自己额头的冰凉的手，京都在心中感谢着薰，虽然从来没有一次真正见到他紫红色的头发……</p>
+<p dir="auto">……所以在薰提出交往时，京微笑着答应了。</p>
+<br>
+<p dir="auto">京知道薰很有女人缘，却不知道他原来这样受欢迎。</p>
+<p dir="auto">与Toshiya 全然不同的帅气，学校首席的成绩，待人冷若冰霜的酷，任何一点都是足以令女孩迷恋到发狂的资质。</p>
+<p dir="auto">“就算是怎么样独立，也不需要那样冷酷啊。”</p>
+<p dir="auto">那时的京看到薰面对他时才有的微笑，“只要对你一个人温柔就可以了。”如此的宣告令京的心迅速沉溺下去。也许与薰交往只是不想受伤罢了。可是能这样被包容，实在是足够了……</p>
+<p dir="auto">与薰结伴而行的日时候，偶尔也会见到Toshiya 。京的浅金色视线回先注意到对方身边不停更换的女友，然后Toshiya 的冰蓝色目光回停留到对方身边长久守护的薰。京会刻意错过与他视线相交的机会。</p>
+<p dir="auto">Toshiya 应该已经是过去式了。</p>
+<br>
+<p dir="auto">但是总有一些事，要做到远比要知道困难。</p>
+<p dir="auto">所以，才会在Toshiya 第二次提出交往时，如此忐忑不安。</p>
+<p dir="auto">“但是，你也知道了吧，我已经有交往的对象了。”以最平静的语调说出最理所当然的托词。</p>
+<p dir="auto">冰蓝色的眼眸没有露出丝毫放弃的沮丧神情，Toshiya 笑，很严肃很认真地笑，“说什么我也不会再放弃。”</p>
+<p dir="auto">一个“再”字，无心一颤。</p>
+<p dir="auto">京不禁想起第四食堂处遇时他逆光中的微笑，想起QQ上聊天时亲切可爱的^o^微笑，想起不久以前的冬夜擦肩而过时他陌路的微笑，京也笑了，很有少年感觉地笑了。</p>
+<p dir="auto">笑着摇头拒绝，</p>
+<p dir="auto">笑着宣告终结。</p>
+<br>
+<p dir="auto">京提出分手的时候，早以猜出薰的反应。他沉默，再沉默，不置可否，也没有问为什么。</p>
+<p dir="auto">但京知道，必须给他理由。</p>
+<p dir="auto">“也没有什么特别的理由……可是，只是无法习惯已经成为习惯的东西……只是，恋爱已已经成为习惯，交往已经成为习惯……我无法安逸地生活在习惯中。所以，必须有所舍弃……”痛苦地舍弃，痛苦地剥离，痛苦地将现实变成回忆，痛苦地自虐着决定。</p>
+<p dir="auto">京看到薰眼中的无法理解。他没打算继续解释，只是淡淡地失望，有淡淡地庆幸。薰毕竟不懂自己，然而Toshiya 也不懂。</p>
+<p dir="auto">忽然想起，在QQ上，曾有这样地话语通过网络传递过来：“你是与众不同的人，但是谁也无法抓住你的心。”甚至不记得打这话的是Toshiya 还是薰，又或者是其他什么人。只记得当时心中对这种自以为了解的口吻很是不屑一顾。认认真真地告诉对方：“我本无心，又怎能抓得住？”</p>
+<p dir="auto">其实伸手可及的幸福，并非是从指缝中溜走，而是，它原本就是海市蜃楼……</p>
+<br>
+<p dir="auto">紧紧裹在大衣中，穿过欢聚着读秒等待新世纪到来的人群。京凝视呼出的二氧化碳在寒冷的空气中凝结成白色的水汽，忽然意义不明地微笑起来。</p>
+<p dir="auto">原来爱情，也可以这么容易地，结束。</p>
+<div class="pn"><a href="../notes/%E5%88%9B%E4%BD%9C__%E8%8A%B1%E7%81%AB%E3%81%8C%E7%B5%82%E3%82%8F%E3%82%8B%E9%A0%83.html">← 上一篇：花火が終わる頃</a><a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">↑ 回到顶部</a><a href="../notes/%E5%88%9B%E4%BD%9C__37.4%E2%84%83%E5%BE%AE%E7%83%AD%E6%88%98%E8%AE%B0.html">下一篇：37.4℃微热战记 →</a></div>
+</main>
+<script>
+document.querySelectorAll('[data-rand]').forEach(box => {
+  const items = [...box.querySelectorAll('.cards > .card, ul > li, tr.item')];
+  const draw = () => {
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    items.forEach((x, i) => { x.hidden = i >= Number(box.dataset.rand); x.parentNode.appendChild(x); });
+  };
+  box.querySelector('button').onclick = draw;
+  draw();
+});
+(function(){var links=[].slice.call(document.querySelectorAll('.outline a'));if(!links.length)return;
+var heads=links.map(function(a){return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));});
+function upd(){var cur=-1;for(var i=0;i<heads.length;i++){if(heads[i]&&heads[i].getBoundingClientRect().top<=120)cur=i;}
+links.forEach(function(a,i){a.classList.toggle('cur',i===cur);});
+if(cur>=0){var a=links[cur],c=a.parentNode;if(a.offsetTop<c.scrollTop)c.scrollTop=Math.max(0,a.offsetTop-8);else if(a.offsetTop+a.offsetHeight>c.scrollTop+c.clientHeight)c.scrollTop=a.offsetTop+a.offsetHeight-c.clientHeight+8;}}
+window.addEventListener('scroll',upd,{passive:true});upd();})();
+document.querySelectorAll('.outline a').forEach(a => a.addEventListener('click', () => { const m = document.getElementById('menu'); if (m) m.checked = false; }));
+</script>
+<script>const P = "../";
+(function(){
+var q=document.getElementById('q');if(!q)return;
+var body=document.getElementById('navbody'),box=document.getElementById('results'),loading=false;
+function load(){if(loading)return;loading=true;var s=document.createElement('script');s.src=P+'search-data.js';
+s.onload=function(){run();};s.onerror=function(){loading=false;box.textContent='搜索数据加载失败';};document.head.appendChild(s);}
+function mk(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function hl(parent,text,term){var i=text.toLowerCase().indexOf(term);
+if(i<0){parent.appendChild(document.createTextNode(text));return;}
+parent.appendChild(document.createTextNode(text.slice(0,i)));parent.appendChild(mk('mark',null,text.slice(i,i+term.length)));
+parent.appendChild(document.createTextNode(text.slice(i+term.length)));}
+function cut(text,term){var i=text.toLowerCase().indexOf(term);if(text.length<=44||i<0)return text.slice(0,60);
+var s=Math.max(0,i-12);return (s?'…':'')+text.slice(s,s+44)+(s+44<text.length?'…':'');}
+function find(e,t){var i;
+if(e.t.toLowerCase().indexOf(t)>=0)return['标题',e.t,0,t];
+for(i=0;i<e.a.length;i++)if(e.a[i].toLowerCase().indexOf(t)>=0)return['别名',e.a[i],1,t];
+for(i=0;i<e.p.length;i++)if(e.p[i][1].toLowerCase().indexOf(t)>=0)return['属性 '+e.p[i][0],e.p[i][1],2,t];
+for(i=0;i<e.o.length;i++)if(e.o[i][0].toLowerCase().indexOf(t)>=0)return['链接到',e.o[i][0],3,t,e.o[i][1]];
+for(i=0;i<e.b.length;i++)if(e.b[i][0].toLowerCase().indexOf(t)>=0)return['被链接',e.b[i][0],4,t,e.b[i][1]];
+return null;}
+function run(){
+var raw=q.value.trim().toLowerCase();
+if(!raw){box.hidden=true;body.hidden=false;return;}
+body.hidden=true;box.hidden=false;
+if(!window.__SEARCH){box.textContent='正在加载…';load();return;}
+var terms=raw.split(/\s+/),out=[];
+window.__SEARCH.forEach(function(e){var hits=[];
+for(var k=0;k<terms.length;k++){var h=find(e,terms[k]);if(!h)return;hits.push(h);}
+out.push({e:e,hit:hits[0],rank:Math.min.apply(null,hits.map(function(h){return h[2];}))});});
+out.sort(function(a,b){return a.rank-b.rank||a.e.t.localeCompare(b.e.t,'zh-CN');});
+box.textContent='';
+if(!out.length){box.appendChild(mk('p','none','没有找到结果'));return;}
+var nav=q.parentNode,mobile=window.matchMedia&&window.matchMedia('(max-width:900px)').matches;
+var items=out.slice(0,50).map(function(r){var a=mk('a');a.href=P+r.e.u;a.appendChild(mk('span','t'));
+if(r.hit[0]==='标题')hl(a.firstChild,r.e.t,r.hit[3]);else a.firstChild.textContent=r.e.t;
+if(r.hit[0]!=='标题'){var s=mk('small'),un=r.hit.length>4&&r.hit[4]===0;
+s.appendChild(document.createTextNode(r.hit[0]+'：'));hl(s,cut(r.hit[1],r.hit[3]),r.hit[3]);
+if(un){s.appendChild(document.createTextNode('（未导出）'));s.className='un';}a.appendChild(s);}
+return a;});
+var more=mk('a','all');more.href=P+'search.html?q='+encodeURIComponent(q.value.trim());
+items.forEach(function(a){box.appendChild(a);});
+function foot(){var n=out.length-items.length;if(n>0){more.textContent='还有 '+n+' 条，查看全部 →';if(!more.parentNode)box.appendChild(more);}else if(more.parentNode)box.removeChild(more);}
+foot();
+if(mobile){while(items.length>6){box.removeChild(items.pop());}foot();}
+else{while(items.length>1&&box.scrollHeight>box.clientHeight+1){box.removeChild(items.pop());foot();}}}
+q.addEventListener('keydown',function(e){if(e.key==='Enter'&&q.value.trim())location.href=P+'search.html?q='+encodeURIComponent(q.value.trim());});
+q.addEventListener('input',run);
+q.addEventListener('focus',function(){if(!window.__SEARCH)load();});
+q.addEventListener('keydown',function(e){if(e.key==='Escape'){q.value='';run();}});
+box.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a')){var m=document.getElementById('menu');if(m)m.checked=false;}});
+})();</script>
+</body></html>

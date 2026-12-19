@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>表•共同体 - S.</title>
+<style>
+:root{color-scheme:light dark}
+body{max-width:70em;margin:0 auto;padding:24px;font:16px/1.8 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.rand{border:1px solid #8884;border-radius:12px;padding:16px 20px;margin:16px 0}
+.rand-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.rand-head small{font-weight:400;font-size:13px;opacity:.6;margin-left:6px}
+.rand-head button{flex:none;font:inherit;font-size:13px;color:inherit;background:transparent;border:1px solid #8886;border-radius:999px;padding:3px 14px;cursor:pointer}
+.rand-head button:hover{background:#8882}
+.chips ul{list-style:none;margin:0;padding:0;line-height:2}
+.chips li{display:inline;padding:0}.chips li+li::before{content:"·";margin:0 10px;opacity:.5}
+.chips li a{white-space:nowrap;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:4px}
+.chips li a:hover{text-decoration-color:currentColor}
+a{color:#2f7f79;text-underline-offset:3px}img{max-width:100%;height:auto}
+pre{overflow:auto;padding:12px;border:1px solid #8886}
+table{display:block;overflow:auto;border-collapse:collapse}td,th{border:0;border-bottom:1px solid #8883;padding:6px 12px;text-align:left}
+th{border-bottom:1px solid #8886;font-weight:600}tr:nth-child(even) td{background:#8881}
+table.bhx{display:table;min-width:100%;overflow-wrap:normal}.scroll{overflow:auto}
+blockquote{margin-left:0;padding-left:16px;border-left:3px solid #8886}
+.cards{display:grid;gap:16px}.card{color:inherit;text-decoration:none}
+.box{display:block;height:100%;box-sizing:border-box;border:1px solid #8886;border-radius:8px;padding:16px}
+.card{position:relative}.cover{position:absolute;inset:0}.card a.prop{position:relative;z-index:1}.card:has(.cover:hover) .box{border-color:currentColor}.box b,.box small,.box span{display:block}.box small{opacity:.65;margin-top:8px}
+.callout{--c:rgb(0,110,220);margin:16px 0;padding:12px 16px;border-radius:6px;background:color-mix(in srgb,var(--c) 10%,transparent)}
+.callout[data-callout="note"],.callout[data-callout="info"],.callout[data-callout="todo"]{--c:rgb(0,110,220)}
+.callout[data-callout="abstract"],.callout[data-callout="summary"],.callout[data-callout="tldr"],.callout[data-callout="tip"],.callout[data-callout="hint"],.callout[data-callout="important"]{--c:rgb(0,170,170)}
+.callout[data-callout="success"],.callout[data-callout="check"],.callout[data-callout="done"]{--c:rgb(20,150,70)}
+.callout[data-callout="question"],.callout[data-callout="help"],.callout[data-callout="faq"],.callout[data-callout="warning"],.callout[data-callout="caution"],.callout[data-callout="attention"]{--c:rgb(220,120,0)}
+.callout[data-callout="failure"],.callout[data-callout="fail"],.callout[data-callout="missing"],.callout[data-callout="danger"],.callout[data-callout="error"],.callout[data-callout="bug"]{--c:rgb(220,50,60)}
+.callout[data-callout="example"]{--c:rgb(125,80,220)}
+.callout[data-callout="quote"],.callout[data-callout="cite"]{--c:rgb(130,130,130)}
+.callout-title{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--c)}
+summary.callout-title{cursor:pointer;list-style:none}summary.callout-title::-webkit-details-marker{display:none}
+summary.callout-title::after{content:"›";font-size:22px;line-height:1}details[open]>summary.callout-title::after{transform:rotate(90deg)}
+.callout-icon{display:flex}.callout-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#menu,label[for=menu]{display:none}
+body.site{max-width:none;padding:0;display:flex;align-items:flex-start}
+.site nav{width:300px;flex:none;box-sizing:border-box;position:sticky;top:0;height:100vh;overflow:auto;padding:18px 12px;background:#f3f3f3;font-size:16px;line-height:1.9}
+.site nav b{display:block;font-size:17px;margin-bottom:12px}.site nav summary{cursor:pointer;padding:2px 6px;border-radius:5px}.site nav summary:hover,.site nav a:hover{background:#8882}.site nav details>div{padding-left:16px}
+.site nav summary::before,.site nav a::before{content:"";display:inline-block;width:1em;height:1em;margin-right:7px;vertical-align:-2px;background:currentColor;opacity:.55;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.site nav summary::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2020a2%202%200%200%200%202-2V8a2%202%200%200%200-2-2h-7.9a2%202%200%200%201-1.69-.9L9.6%203.9A2%202%200%200%200%207.93%203H4a2%202%200%200%200-2%202v13a2%202%200%200%200%202%202Z%22%2F%3E%3C%2Fsvg%3E")}.site nav a::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%202H6a2%202%200%200%200-2%202v16a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V7Z%22%2F%3E%3Cpath%20d%3D%22M14%202v4a2%202%200%200%200%202%202h4%22%2F%3E%3Cpath%20d%3D%22M10%209H8%22%2F%3E%3Cpath%20d%3D%22M16%2013H8%22%2F%3E%3Cpath%20d%3D%22M16%2017H8%22%2F%3E%3C%2Fsvg%3E")}
+.site nav a{display:block;padding:2px 8px;border-radius:5px;color:inherit;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.site nav a.on{background:#8883}
+.site{--top:52px}
+.site main{flex:1;min-width:0;max-width:40em;margin:0 auto;padding:var(--top) clamp(16px,6vw,120px) 40px;line-height:1.95}
+.site main h1{border-bottom:1px solid #8884;padding-bottom:.3em;margin:0 0 .6em;line-height:1.3}
+.site nav input[type=search]{width:100%;box-sizing:border-box;margin-bottom:10px;padding:6px 10px;font:inherit;font-size:15px;color:inherit;background:transparent;border:1px solid #8886;border-radius:6px}
+#results a::before{display:none!important}#results .t{display:block}#results small{display:block;opacity:.7;font-size:13px;line-height:1.5}
+#results small.un{opacity:.5}#results mark{background:#2f7f7944;color:inherit;border-radius:2px}#results .none{opacity:.7;font-size:14px;padding:0 8px}
+#all .r{margin:0 0 18px}#all .r a.t{font-size:1.1em}#all .r small{display:block;opacity:.75;line-height:1.6}
+#all mark{background:#2f7f7955;color:inherit;border-radius:2px}#all small.un{opacity:.55}
+#results a.all{text-align:center;font-size:14px;opacity:.85;margin-top:6px;border-top:1px solid #8884;border-radius:0;padding-top:8px}
+.embed{border-left:3px solid #8886;padding-left:16px;margin:1em 0}.embed>:first-child{margin-top:0}
+.site nav .outline{margin-top:14px;padding-top:10px;border-top:1px solid #8884;font-size:15px}
+.site nav .outline a{display:block;padding:2px 8px;border-radius:0 5px 5px 0;color:inherit;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:1px solid transparent}
+.site nav .outline a:hover{background:#8882}.site nav .outline a.cur{background:#8883}
+.site nav .outline a::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%209h16%22%2F%3E%3Cpath%20d%3D%22M4%2015h16%22%2F%3E%3Cpath%20d%3D%22M10%203%208%2021%22%2F%3E%3Cpath%20d%3D%22M16%203l-2%2018%22%2F%3E%3C%2Fsvg%3E")}.site nav .outline a.l2::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%23000%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%223.5%22%2F%3E%3C%2Fsvg%3E")}
+.site nav .outline a.l1{margin-left:12px;border-left-color:#8886}.site nav .outline a.l2{margin-left:26px;border-left-color:#8886}
+.pn{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;margin-top:40px;padding-top:16px;border-top:1px solid #8884;font-size:15px}.pn a:last-child{text-align:right}
+@media (max-width:600px){.pn{grid-template-columns:1fr}.pn a:last-child{text-align:left}}
+.site nav .brand{text-align:center;margin-bottom:28px}
+.brand h1,.brand h2,.brand h3,.brand h4{font-weight:500;line-height:1.25;letter-spacing:.02em;margin:0;border:0;padding:0}
+.brand h1{font-size:36px;font-weight:700;line-height:1.2}.brand h2{font-size:28px;font-weight:700}.brand h3{font-size:22px}.brand h4{font-size:18px}
+.brand p{margin:4px 0 0;font-size:13px;opacity:.7;letter-spacing:.04em;font-weight:400;line-height:1.5}
+.brand.nohead p{font-size:28px;font-weight:700;opacity:1;margin:0;letter-spacing:.02em;line-height:1.2}
+@media (prefers-color-scheme:dark){a{color:#5fb3ac}.site nav{background:#262626}}
+@media (min-width:901px){
+.site nav{display:flex;flex-direction:column;overflow:hidden;padding:var(--top) 12px 18px}
+.site nav>*{flex:none}
+.site nav #navbody{display:flex;flex-direction:column;flex:1;min-height:0}
+.site nav .pages{flex:none;max-height:45vh;overflow:auto}
+.site nav .outline{flex:1;min-height:0;overflow:auto;position:relative}
+.site nav #results{flex:1;min-height:0;overflow:hidden}
+}
+@media (max-width:900px){body.site{flex-wrap:wrap}.site main{order:3;flex:none;width:100%;box-sizing:border-box;padding:16px}
+label[for=menu]{display:inline-block;margin:12px 0 0 16px;padding:4px 12px;border:1px solid #8886;border-radius:6px}
+.site nav{display:none;position:static;width:100%;height:auto;order:1}
+#menu:checked~nav{display:block}}
+</style></head><body class="site">
+<input type="checkbox" id="menu"><label for="menu">☰ 目录</label><nav><div class="brand"><h1 data-heading="S." dir="auto">S.</h1></div><input type="search" id="q" placeholder="搜索" autocomplete="off"><div id="navbody"><div class="pages"><a href="../index.html" title="Archive - Fic Drafts -">Archive - Fic Drafts -</a><a href="../notes/%E7%B4%A2%E5%BC%95__bethayyim-index.html" title="Bet Hayyim - EnSof wiki -">Bet Hayyim - EnSof wiki -</a></div><div class="outline"><a class="l0" href="#h-%E5%A7%8B%E7%AB%A0%E7%8E%8B%E8%80%85" title="始章 王者">始章 王者</a><a class="l0" href="#h-%E7%BB%AD%E7%AB%A0%E7%88%B1%E6%86%8E" title="续章 爱憎">续章 爱憎</a><a class="l0" href="#h-%E7%BB%88%E7%AB%A0%E8%83%8C%E5%90%8E" title="终章 背后">终章 背后</a><a class="l0" href="#h-%E4%BD%99%E7%AB%A0%E5%85%B1%E5%90%8C%E4%BD%93" title="余章 共同体">余章 共同体</a></div></div><div id="results" hidden></div></nav><main><p><a href="javascript:history.back()">← 返回</a></p>
+
+<h1>表•共同体</h1>
+<blockquote dir="auto">
+<p>Fandoms: 霹雳布袋戏<br>
+Relationships: 西蒙/禔摩<br>
+Additional Tags: 完结,T,Canon<br>
+Updated: 2005<br>
+Summary: 西蒙的背后只有禔摩，从以前到现在。<br>
+Notes: 原本还有个开车的里篇，不出意料的坑掉了。</p>
+</blockquote>
+<br>
+<h1 data-heading="始章 王者" dir="auto" id="h-始章王者">始章 王者</h1>
+<p dir="auto">吾皇西蒙……<br>
+——阇城血印第13集</p>
+<br>
+<p dir="auto">禔摩低下眼睑这样恭敬的喊他，终于意识到他们真的被封印了太长的时间。长到阇城宴上，彼此之间，婷婷而立着一个阇皇夫人，柔弱可怜，秀色可餐，被西蒙牵引着一旋身，裙角的蕾丝便飞舞出一地的流光溢彩。</p>
+<p dir="auto">禔摩以自己的方式做出倔犟地抗争，缺席盛宴，夜宿不归，将不相干的女子带回阇城，然后以“上行下效”为由替自己的行为做着辩解。西蒙的脸上没有怒容，只是加强了音调“吾创造阇皇一脉，你们追随乃是天经地义，你有不满吗。”</p>
+<p dir="auto">对于西蒙，也许有，但对于暗皇，却不敢有。</p>
+<p dir="auto">于是禔摩叹息着看到了行于他前的那个人于一夕变成了真正的王者。明明只是闭眼与睁眼的间隙，一丝一缕的变化却已经累积得那么清晰可见。就好像那个隐现于阇城外迷雾之森的孤独幼子只是一个幻像，被西蒙大人嗤鼻一笑便消失了踪迹。</p>
+<br>
+<p dir="auto">那时候的自己啊，是个策马踏入阇城领地也毫无畏惧，甩下一堆侍卫在身后吼叫着“皇子”，面对前方蠢动的空气选择无谋出击的任性孩子。但是挥杖的右手落了空，电光火石的身影借着禔摩动作的走势绕到他后方，跨上马，在他尚来得及出第二招时，攻击者双手绕住禔摩，厉齿已然抵上他的侧颈。</p>
+<p dir="auto">“原来是灭绝了的阇城一脉遗子呀。”</p>
+<p dir="auto">“只要有我，阇城一脉便不会灭绝。”面对禔摩的挑衅，西蒙恶狠狠地起誓。牺牲了阇城全员所创造的不畏日光的皇子，在愤怒时爆发的气势像是只要皱起眉尖便能立刻吸干禔摩的血。</p>
+<p dir="auto">但是他等了许久，真正落在脖子上的却是一滴眼泪。</p>
+<p dir="auto">这是比利牙更难以承受的东西。小小的冰墓皇子勒停了马，听身后的同样小小的敌人轻声呜咽，恍惚还念着“父皇，母后”。似乎所有由坚强，骄傲，使命撑起的壳在双手触摸到禔摩的一瞬分崩离析，露出内里幼弱的心。</p>
+<p dir="auto">以失去所有换得到所有，是否值得，这样的衡量永远不会有结果。但是在迷雾之森外的那场相遇，禔摩看见的是伏在自己背上寂寞的西蒙，那仅有一次的哭泣，让人怜惜得无以复加。</p>
+<br>
+<p dir="auto">但是在阇皇大人的脸上，禔摩什么也看不见。说着“你是我的人，整个阇皇一脉皆是吾西蒙的人，吾赐你第二之位，更该记得忠诚之心。”的西蒙改变了姿态与语气，冷冷静静。但是禔摩站在西蒙身后的理由并非忠诚，即使背叛家族也要跟随西蒙的理由……</p>
+<p dir="auto">“理由？”少年禔摩站在冰墓正殿上，咯咯咯地笑，决然抬头望着皇座上的父亲，“没有那种东西。”</p>
+<p dir="auto">因为本身的体质残缺所遭受的非议并不是理由，被父亲放弃得不到皇位继承权并不是理由，犹利取消婚约选择皇弟也不是理由。在冰墓遇到的一切，承受的一切，压抑的一切统统不是理由。</p>
+<p dir="auto">“我给你第二之位，从今以后，禔摩只属于阇城的西蒙。”</p>
+<p dir="auto">西蒙的邪之刀压在肩头。只有两个人的阇城，一丝不苟的仪式。禔摩没有按常理低头行礼，而是仰起苍白的脸与西蒙相视浅笑，这一刻便是他不成为理由的理由。</p>
+<br>
+<p dir="auto">所以禔摩没有忠诚之心，即使西蒙用“你是禔摩，一人之下，万人之上。”来安抚。他所得与所求不过是几百年的美景，从迷雾之森外失去家人与形同失去家人的两个皇子相识开始：他用安慰的气息将手覆住西蒙从后环绕而来的双手，天国于焉临近。</p>
+<p dir="auto">“我从没想过背叛你。” 禔摩恭敬地行礼，一字一顿地喊出“吾皇西蒙”。但只有他心里知道，自己喊的，是那个长久以来始终站在他前面的少年，而不是如今隐忍了表情深沉算计的王者。</p>
+<p dir="auto">西蒙似乎很满意听到这样的宣誓，之后陆续还说了点其他什么，禔摩只是低下眼睑，一切已是沧海桑田。</p>
+<br>
+<h1 data-heading="续章 爱憎" dir="auto" id="h-续章爱憎">续章 爱憎</h1>
+<p dir="auto">你懂嗜血族的爱憎之心吗？<br>
+——阇城血印第22集</p>
+<br>
+<p dir="auto">蜀道行没有再置疑。救女心切的他丧失了起码的判断能力，对禔摩的话深信不疑。但是禔摩并没有说谎，不认同柳湘音就是他为什么要帮助侠刀最直接的答案。</p>
+<p dir="auto">“你不怕西蒙？”</p>
+<p dir="auto">禔摩咯咯咯笑起来，提高声音强调，“这就是爱憎之心。”</p>
+<p dir="auto">可是爱憎之心是什么，是抬头时的冷嘲热讽，还是低头时的加倍任性，或是逼迫阇皇夫人喝下不洁之血时那一点点自虐的轻笑？</p>
+<p dir="auto">她的痛苦会导致什么样的后果，西蒙会生气么？会以自己的血救她么？会如飓风过境般来找他对质么？会，杀了他么？禔摩敬了自己一杯，那么想知道。</p>
+<p dir="auto">然后他悠闲地等了半天，回到阇城面对床上翻滚呻吟的柳湘音时，西蒙果然以雷霆万钧的气势气势兴师问罪，甚至有一瞬，露出了獠牙。禔摩不明白自己为什么在心里笑。但西蒙最终却平息了感情，明知故问着“吾实在不解你为何再三阻扰此事。难道你不希望黑暗国度的来临”。这些无关痛痒的语句久久萦绕在禔摩周围，像是放弃后的纵容，令他忽然感觉如立于盛宴中的阇城，被熙熙攘攘的人群围住了四周，却孤单得找不到出口。</p>
+<p dir="auto">是哪里出了错？何时出的错？谁的错？</p>
+<br>
+<p dir="auto">禔摩想说不定正是自己的错，因为西蒙曾不止一次地对他告诫：“你太任性了。”</p>
+<p dir="auto">可是一直一直以来宠溺着他的任性的那个人又是谁？</p>
+<p dir="auto">禔摩仰着脸想了很久，脑海中划闪而过的却是另一张脸，也是楚楚动人，睫毛一转，荡漾在眼角眼梢的流盼便飘散千里。她抛夫弃子，千里迢迢追着西蒙进入迷雾之森。禔摩站在窗前，望向地面玲珑的粉红身形，只微微“哼”了一声，胡蝶衣最终也没被允许踏入阇城一步。</p>
+<p dir="auto">西蒙常自诩“重视传承”，却何以放弃半分血统的半分之间？也许只是因为不完全的血统比不上可以解读宁暗血辩、带来永世黑暗的邪子，这样简单却合理的原因。可是那时的禔摩却相信一切源于那天窗前的自己比叹息略高1分贝的那声“哼”。西蒙站在他身后，他看不见他的目光投射向哪里，却从未如此确定自己是被重视着的。所以在长久的时间里，只要一旦回忆起那个晚上微弱的月光，心中就可以充满沉稳的安宁。</p>
+<p dir="auto">然而这天的禔摩，目睹了轻描淡写的冷酷西蒙，忽然忍不住浑身的每个细胞都动摇起来。冰墓里每一双忌讳闪避的眼睛像是经过了沉睡以后的刹那觉醒，充斥了禔摩的周围。在离开父亲的一刻，在被西蒙的邪刀承认的一刻，在胡蝶衣悲寂地转身离开的一刻，他以为只要待在西蒙身后，所有的回忆都会慢慢愉快明亮起来。</p>
+<p dir="auto">可是现在，有什么绝对的东西已经在隐隐之间隔开了他们，无论禔摩用什么方式皆追不上，触不及，十指虚空，</p>
+<p dir="auto">只能以一贯的作风做着毫无意义的口舌之争，“我的任性你是再清楚不过了。西蒙。”</p>
+<p dir="auto">阇城的王者“哼”地负手转身离开，禔摩在他身后咯咯咯地笑，这并不是任何人的错。只是嗜血族拥有着永恒的生命，而许多事却与他们截然不同。</p>
+<p dir="auto">禔摩远远看着蜀道行带着柳湘音离开阇城，以无声的嘴形送行，“永远不要回来。”</p>
+<br>
+<p dir="auto">之后西蒙为了解码的后遗而闭关三日。期间禔摩奉命带了阴阳师人形师伏击中原正道，却在任道少被重创的那刻失了兴致，抬手阻止了准备追击的属下。回阇城后不久遇上打算亲自迎回柳湘音的西蒙。望着他渐行渐远的背影，禔摩猛然间开始怀念几百年前的阇城。断亘残壁，风过苍凉，几乎空无一人，连丧尸也不愿意接近，只有乌鸦偶尔栖息。但是就在这样荒芜的地方，奔跑起来时走廊会充满他们脚步的回音。</p>
+<p dir="auto">还有笑声，层叠环绕，犹如禔摩的爱憎之心，每一步都如影随行。</p>
+<br>
+<h1 data-heading="终章 背后" dir="auto" id="h-终章背后">终章 背后</h1>
+<p dir="auto">西蒙的背后只有禔摩，从以前到现在<br>
+——末世录第02集</p>
+<br>
+<p dir="auto">那么未来呢？</p>
+<p dir="auto">尊贵的阇城夫人最终还是死去了，看着西蒙吩咐维特忙这忙那，保全邪子性命，禔摩以手指压低了帽沿，忍不住咯咯咯地笑，那么未来呢？那么未来呢？</p>
+<p dir="auto">那时候的禔摩从未想到，自己的未来是在远离西蒙的地方，看到清晨一瞬绮丽的光彩。失血造成的意识薄弱使他如同陷入了幻想过无数次的世界，迷雾之森里开满了黄白相间的花朵，散落在周间的光点氤氲如雾，而阳光耀眼得令人流下眼泪。</p>
+<br>
+<p dir="auto">禔摩追随西蒙攻入冰墓的时候不曾有过一丝犹豫。皇弟受了很重的伤，倒在王座前的台阶上，朴素的皇冠翻滚到西蒙脚下。母后紧紧抱他的身体，抬头的眼里是绝望的憎恨。禔摩没有退让，与她对视。曾经，那双血族闻名的冰蓝色眼眸注视他时，明明只有厌恶与不耐烦。直到现在，他终于可以令她刮目相看了么？</p>
+<p dir="auto">苍白的肤色因一点点兴奋而透出微红，禔摩偏过头笑得很神经质：“是你们先抛弃我的。”那是西蒙从没见过的执着表情，于是急忙伸手过去阻住禔摩也许会出现的进一步行动，而此时，盛装的冰墓太后自儿子腰间抽出护身细剑，直直刺向西蒙后背。</p>
+<p dir="auto">流出鲜血来的却是禔摩的右手。他握住剑刃向外拨开，同时左手疾速袭向母亲。当头骨粉碎的声音传来，曾经是血族最美丽曼妙的冰墓太后，看到了亲子的獠牙。关于他出生，他成长，他被漠视，被放弃，以及他最终离开冰墓的过往，在脑海中反复回放。她早就知道，终有一天会变成这样。</p>
+<p dir="auto">虽然冰后可以依靠嗜血族的力量复原，但禔摩的做法已是弑母。那是血族禁忌，会带来精神上的影响。西蒙从后侧抱住他，以强硬的方式阻止他的再度杀戮。他的四周刹那充满了迷恋的味道。然后他在他怀里慢慢平静下来，漠然面对血染后带着妖异气氛的冰墓，神情游移。</p>
+<p dir="auto">“西蒙，我们来拿下嗜血的世界怎么样？”</p>
+<p dir="auto">那个时候，到底守住了什么，失去了什么，禔摩不知道。</p>
+<br>
+<p dir="auto">西蒙说好，于是他也这样做了，十三家族最终只剩阇城一脉傲然屹立。最后的战役中两人仗剑冲出五大家族的包围，杀过千军万马，闯入联合军根据地。黑礼帽早已不知去向，墨色的头发覆上一层殷红，脚踝上的装饰物不再叮当作响。而邪之刀上结着厚厚的血渍，指向失败的王者们。禔摩站在他后方，以为只要一直保持这样，就永远不会失去方向。</p>
+<p dir="auto">但是如今，禔摩看着强调尊卑礼仪常常指派他完成任务的西蒙，看着死宁愿全军覆没也要救下濒死道少的任飞扬，看着与段忍剑君之战胜利后在夜风中飘散了长发寂寞而空旷的自己。那些一起出战，互相将后背交给对方的日子，竟是如此恍若隔世。</p>
+<p dir="auto">之后疏楼龙宿派了人来说想加入嗜血族，西蒙命令身后的禔摩“前往引导他进入阇城”。禔摩低头行礼回答乐意之至，离开他的身后，却没有再回来，</p>
+<p dir="auto">就此迷失在迷雾之森黄白相间的花丛里。</p>
+<p dir="auto">禔摩回忆起刚进入阇城不久，少年西蒙曾在窗边立了一整个白天，然后拉着刚醒来自己，绯红了脸说“阳光真美，如果你看到，不知会用什么词语来形容他”的情景。那缕被他用无数的词语描述了无数遍的阳光，现在他看到了，却不能告诉他那个最准确的描绘。因为灼烧的身体，流失的血液，以及强到无法抵抗的华丽龙首。</p>
+<p dir="auto">“西蒙”</p>
+<p dir="auto">就是这样，而已。</p>
+<br>
+<p dir="auto">禔摩曾经说，“西蒙的背后只有禔摩，从以前到现在”，他没有说未来，也没有说永远，只是以手指压低帽沿咯咯咯的笑。</p>
+<p dir="auto">而那笑声，西蒙再也无法从背后听到。</p>
+<br>
+<h1 data-heading="余章 共同体" dir="auto" id="h-余章共同体">余章 共同体</h1>
+<br>
+<p dir="auto">嗜血族不需要爱，需要的是生命共同体<br>
+——末世录第17集</p>
+<br>
+<p dir="auto">西蒙靠自己之力步上王座。如他自己所言，他是真正的王者。</p>
+<p dir="auto">但是此时此刻，于新生的天禁不落城中，所有扑面而来的思绪竟然都是有关那个禔摩。那个任性的禔摩，那个自卑的禔摩，那个骄傲的禔摩，那个心口不一的禔摩，那个很容易发脾气又很好哄的禔摩，那个随着清晨的阳光烟消云散的禔摩。</p>
+<p dir="auto">他转向身后对着那个西蒙的禔摩，“要不要成为我的生命共同体？”当时的他，还是一脸少年模样，仅仅一回头，都如此意气风发。</p>
+<p dir="auto">他走过去咬禔摩苍白的颈，那时他的体温，他的气息，他血液甘甜的味道至今缠绕他的四周。</p>
+<p dir="auto">他们以此定下誓言，分享性命，生死共同。</p>
+<p dir="auto">却最终也守不住它。纵使他们曾经亲密无间，纵使他们曾经站在嗜血世界的顶风，纵使他们曾经以为无人可阻……</p>
+<p dir="auto">是什么令他们产生裂隙，用上所有回忆也填不满？</p>
+<br>
+<p dir="auto">西蒙最后一次踏入冰墓是它覆灭的那天。禔摩在它面前动摇，激荡，弑母。他为他守住了后背，却几乎因此精神失常。禔摩冰蓝色的瞳孔焦点散乱，低声反复地问：“我们来拿下嗜血的世界怎么样？”</p>
+<p dir="auto">西蒙从后方紧紧抱住他，反复回答说“好”。时光像经过了穿梭回到多年以前的迷雾之森，他静静安慰他，“如果不想接受‘死’这个字的话，就用‘消逝’代替好了，一切只是过去了，并不是结束了。”禔摩就这样救了他，而这次，换他来救禔摩。</p>
+<p dir="auto">然后阇城一脉统一十三家族，然后他停下脚步对身后的人影笑，然后惨绿色悄无声息地踩在了他的弱点上。嗜血族被封印百余年，禔摩的银棺就在他身边，他却触不到。</p>
+<p dir="auto">西蒙用了长长的时间思考，决定以己之名得到天下。想要延续血族就必须击倒所有可能存在的敌人，如果嗜血族之王不足以生存，那么就成为世界之王。所以他抢夺柳湘音制造邪之子，所以他基因解码获得宁暗血辩，所以他觊觎邪兵卫与中原为敌。</p>
+<p dir="auto">他是王者，机关算尽。在阇城中微微一皱眉，所有的臣下皆低下头颅。而那个禔摩，仍然偶尔任性，常常轻笑。只是在离开他视线的时候，每一次都显得那么形影相吊。</p>
+<br>
+<p dir="auto">现在西蒙于王座上告诉邪子，情感于血族是空物，嗜血族不需要爱，漫长而不朽的光阴，需要的是生命共同体。</p>
+<p dir="auto">他这样说了，心里却不以为然。</p>
+<p dir="auto">交换了血液的生命共同体也不曾生死相随。永恒的光景，强化的种族，注定缺失的一环，是阇城之中无处不在的寂寞，是迷雾之森双手覆过来时微冷的温暖。</p>
+<p dir="auto">龙宿曾经说，褆摩是他的弱点。牺牲褆摩，是将他会爆发的爱憎之心消除，换言之，就是消除他的弱点。西蒙没有愤怒。他只是于瞬间觉得悲哀。他从什么时候开始，竟颠倒了本末，忘记了最初单纯的理由。</p>
+<p dir="auto">是谁想守护禔摩，又是谁杀了禔摩？</p>
+<br>
+<p dir="auto">阇城最后的孩子专心聆听他的教诲，“我的生命共同体已消逝，寻找你的生命共同体。” 西蒙以为邪子的羁绊该是西佛国那个慈悲的小活佛梵刹伽蓝，但高傲的儿子也许并不在意嗜血族这个传说。只是在说“消逝”时，西蒙的眼前忽然一片迷梦。</p>
+<p dir="auto">隐现的孤独幼子立于阇城废墟的中心，一遍一遍吟颂“一切只是过去了，并不是结束了”，所有的孤单，痛苦，温柔，悲伤，坚持与放弃将王者的胸腔堵得满满。</p>
+<p dir="auto">在认识禔摩的几百年后，西蒙终于想起他们成为生命共同体的真正理由。</p>
+<div class="pn"><a href="../notes/%E5%88%9B%E4%BD%9C__%E5%8C%97%E3%81%B8%20-to%20the%20north-.html">← 上一篇：北へ -to the north-</a><a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">↑ 回到顶部</a><a href="../notes/%E5%88%9B%E4%BD%9C__%E7%9A%93%E6%9C%88%E5%BD%93%E7%A9%BA.html">下一篇：皓月当空 →</a></div>
+</main>
+<script>
+document.querySelectorAll('[data-rand]').forEach(box => {
+  const items = [...box.querySelectorAll('.cards > .card, ul > li, tr.item')];
+  const draw = () => {
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    items.forEach((x, i) => { x.hidden = i >= Number(box.dataset.rand); x.parentNode.appendChild(x); });
+  };
+  box.querySelector('button').onclick = draw;
+  draw();
+});
+(function(){var links=[].slice.call(document.querySelectorAll('.outline a'));if(!links.length)return;
+var heads=links.map(function(a){return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));});
+function upd(){var cur=-1;for(var i=0;i<heads.length;i++){if(heads[i]&&heads[i].getBoundingClientRect().top<=120)cur=i;}
+links.forEach(function(a,i){a.classList.toggle('cur',i===cur);});
+if(cur>=0){var a=links[cur],c=a.parentNode;if(a.offsetTop<c.scrollTop)c.scrollTop=Math.max(0,a.offsetTop-8);else if(a.offsetTop+a.offsetHeight>c.scrollTop+c.clientHeight)c.scrollTop=a.offsetTop+a.offsetHeight-c.clientHeight+8;}}
+window.addEventListener('scroll',upd,{passive:true});upd();})();
+document.querySelectorAll('.outline a').forEach(a => a.addEventListener('click', () => { const m = document.getElementById('menu'); if (m) m.checked = false; }));
+</script>
+<script>const P = "../";
+(function(){
+var q=document.getElementById('q');if(!q)return;
+var body=document.getElementById('navbody'),box=document.getElementById('results'),loading=false;
+function load(){if(loading)return;loading=true;var s=document.createElement('script');s.src=P+'search-data.js';
+s.onload=function(){run();};s.onerror=function(){loading=false;box.textContent='搜索数据加载失败';};document.head.appendChild(s);}
+function mk(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function hl(parent,text,term){var i=text.toLowerCase().indexOf(term);
+if(i<0){parent.appendChild(document.createTextNode(text));return;}
+parent.appendChild(document.createTextNode(text.slice(0,i)));parent.appendChild(mk('mark',null,text.slice(i,i+term.length)));
+parent.appendChild(document.createTextNode(text.slice(i+term.length)));}
+function cut(text,term){var i=text.toLowerCase().indexOf(term);if(text.length<=44||i<0)return text.slice(0,60);
+var s=Math.max(0,i-12);return (s?'…':'')+text.slice(s,s+44)+(s+44<text.length?'…':'');}
+function find(e,t){var i;
+if(e.t.toLowerCase().indexOf(t)>=0)return['标题',e.t,0,t];
+for(i=0;i<e.a.length;i++)if(e.a[i].toLowerCase().indexOf(t)>=0)return['别名',e.a[i],1,t];
+for(i=0;i<e.p.length;i++)if(e.p[i][1].toLowerCase().indexOf(t)>=0)return['属性 '+e.p[i][0],e.p[i][1],2,t];
+for(i=0;i<e.o.length;i++)if(e.o[i][0].toLowerCase().indexOf(t)>=0)return['链接到',e.o[i][0],3,t,e.o[i][1]];
+for(i=0;i<e.b.length;i++)if(e.b[i][0].toLowerCase().indexOf(t)>=0)return['被链接',e.b[i][0],4,t,e.b[i][1]];
+return null;}
+function run(){
+var raw=q.value.trim().toLowerCase();
+if(!raw){box.hidden=true;body.hidden=false;return;}
+body.hidden=true;box.hidden=false;
+if(!window.__SEARCH){box.textContent='正在加载…';load();return;}
+var terms=raw.split(/\s+/),out=[];
+window.__SEARCH.forEach(function(e){var hits=[];
+for(var k=0;k<terms.length;k++){var h=find(e,terms[k]);if(!h)return;hits.push(h);}
+out.push({e:e,hit:hits[0],rank:Math.min.apply(null,hits.map(function(h){return h[2];}))});});
+out.sort(function(a,b){return a.rank-b.rank||a.e.t.localeCompare(b.e.t,'zh-CN');});
+box.textContent='';
+if(!out.length){box.appendChild(mk('p','none','没有找到结果'));return;}
+var nav=q.parentNode,mobile=window.matchMedia&&window.matchMedia('(max-width:900px)').matches;
+var items=out.slice(0,50).map(function(r){var a=mk('a');a.href=P+r.e.u;a.appendChild(mk('span','t'));
+if(r.hit[0]==='标题')hl(a.firstChild,r.e.t,r.hit[3]);else a.firstChild.textContent=r.e.t;
+if(r.hit[0]!=='标题'){var s=mk('small'),un=r.hit.length>4&&r.hit[4]===0;
+s.appendChild(document.createTextNode(r.hit[0]+'：'));hl(s,cut(r.hit[1],r.hit[3]),r.hit[3]);
+if(un){s.appendChild(document.createTextNode('（未导出）'));s.className='un';}a.appendChild(s);}
+return a;});
+var more=mk('a','all');more.href=P+'search.html?q='+encodeURIComponent(q.value.trim());
+items.forEach(function(a){box.appendChild(a);});
+function foot(){var n=out.length-items.length;if(n>0){more.textContent='还有 '+n+' 条，查看全部 →';if(!more.parentNode)box.appendChild(more);}else if(more.parentNode)box.removeChild(more);}
+foot();
+if(mobile){while(items.length>6){box.removeChild(items.pop());}foot();}
+else{while(items.length>1&&box.scrollHeight>box.clientHeight+1){box.removeChild(items.pop());foot();}}}
+q.addEventListener('keydown',function(e){if(e.key==='Enter'&&q.value.trim())location.href=P+'search.html?q='+encodeURIComponent(q.value.trim());});
+q.addEventListener('input',run);
+q.addEventListener('focus',function(){if(!window.__SEARCH)load();});
+q.addEventListener('keydown',function(e){if(e.key==='Escape'){q.value='';run();}});
+box.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a')){var m=document.getElementById('menu');if(m)m.checked=false;}});
+})();</script>
+</body></html>

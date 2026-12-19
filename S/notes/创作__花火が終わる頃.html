@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>花火が終わる頃 - S.</title>
+<style>
+:root{color-scheme:light dark}
+body{max-width:70em;margin:0 auto;padding:24px;font:16px/1.8 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.rand{border:1px solid #8884;border-radius:12px;padding:16px 20px;margin:16px 0}
+.rand-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.rand-head small{font-weight:400;font-size:13px;opacity:.6;margin-left:6px}
+.rand-head button{flex:none;font:inherit;font-size:13px;color:inherit;background:transparent;border:1px solid #8886;border-radius:999px;padding:3px 14px;cursor:pointer}
+.rand-head button:hover{background:#8882}
+.chips ul{list-style:none;margin:0;padding:0;line-height:2}
+.chips li{display:inline;padding:0}.chips li+li::before{content:"·";margin:0 10px;opacity:.5}
+.chips li a{white-space:nowrap;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:4px}
+.chips li a:hover{text-decoration-color:currentColor}
+a{color:#2f7f79;text-underline-offset:3px}img{max-width:100%;height:auto}
+pre{overflow:auto;padding:12px;border:1px solid #8886}
+table{display:block;overflow:auto;border-collapse:collapse}td,th{border:0;border-bottom:1px solid #8883;padding:6px 12px;text-align:left}
+th{border-bottom:1px solid #8886;font-weight:600}tr:nth-child(even) td{background:#8881}
+table.bhx{display:table;min-width:100%;overflow-wrap:normal}.scroll{overflow:auto}
+blockquote{margin-left:0;padding-left:16px;border-left:3px solid #8886}
+.cards{display:grid;gap:16px}.card{color:inherit;text-decoration:none}
+.box{display:block;height:100%;box-sizing:border-box;border:1px solid #8886;border-radius:8px;padding:16px}
+.card{position:relative}.cover{position:absolute;inset:0}.card a.prop{position:relative;z-index:1}.card:has(.cover:hover) .box{border-color:currentColor}.box b,.box small,.box span{display:block}.box small{opacity:.65;margin-top:8px}
+.callout{--c:rgb(0,110,220);margin:16px 0;padding:12px 16px;border-radius:6px;background:color-mix(in srgb,var(--c) 10%,transparent)}
+.callout[data-callout="note"],.callout[data-callout="info"],.callout[data-callout="todo"]{--c:rgb(0,110,220)}
+.callout[data-callout="abstract"],.callout[data-callout="summary"],.callout[data-callout="tldr"],.callout[data-callout="tip"],.callout[data-callout="hint"],.callout[data-callout="important"]{--c:rgb(0,170,170)}
+.callout[data-callout="success"],.callout[data-callout="check"],.callout[data-callout="done"]{--c:rgb(20,150,70)}
+.callout[data-callout="question"],.callout[data-callout="help"],.callout[data-callout="faq"],.callout[data-callout="warning"],.callout[data-callout="caution"],.callout[data-callout="attention"]{--c:rgb(220,120,0)}
+.callout[data-callout="failure"],.callout[data-callout="fail"],.callout[data-callout="missing"],.callout[data-callout="danger"],.callout[data-callout="error"],.callout[data-callout="bug"]{--c:rgb(220,50,60)}
+.callout[data-callout="example"]{--c:rgb(125,80,220)}
+.callout[data-callout="quote"],.callout[data-callout="cite"]{--c:rgb(130,130,130)}
+.callout-title{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--c)}
+summary.callout-title{cursor:pointer;list-style:none}summary.callout-title::-webkit-details-marker{display:none}
+summary.callout-title::after{content:"›";font-size:22px;line-height:1}details[open]>summary.callout-title::after{transform:rotate(90deg)}
+.callout-icon{display:flex}.callout-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#menu,label[for=menu]{display:none}
+body.site{max-width:none;padding:0;display:flex;align-items:flex-start}
+.site nav{width:300px;flex:none;box-sizing:border-box;position:sticky;top:0;height:100vh;overflow:auto;padding:18px 12px;background:#f3f3f3;font-size:16px;line-height:1.9}
+.site nav b{display:block;font-size:17px;margin-bottom:12px}.site nav summary{cursor:pointer;padding:2px 6px;border-radius:5px}.site nav summary:hover,.site nav a:hover{background:#8882}.site nav details>div{padding-left:16px}
+.site nav summary::before,.site nav a::before{content:"";display:inline-block;width:1em;height:1em;margin-right:7px;vertical-align:-2px;background:currentColor;opacity:.55;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.site nav summary::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2020a2%202%200%200%200%202-2V8a2%202%200%200%200-2-2h-7.9a2%202%200%200%201-1.69-.9L9.6%203.9A2%202%200%200%200%207.93%203H4a2%202%200%200%200-2%202v13a2%202%200%200%200%202%202Z%22%2F%3E%3C%2Fsvg%3E")}.site nav a::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%202H6a2%202%200%200%200-2%202v16a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V7Z%22%2F%3E%3Cpath%20d%3D%22M14%202v4a2%202%200%200%200%202%202h4%22%2F%3E%3Cpath%20d%3D%22M10%209H8%22%2F%3E%3Cpath%20d%3D%22M16%2013H8%22%2F%3E%3Cpath%20d%3D%22M16%2017H8%22%2F%3E%3C%2Fsvg%3E")}
+.site nav a{display:block;padding:2px 8px;border-radius:5px;color:inherit;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.site nav a.on{background:#8883}
+.site{--top:52px}
+.site main{flex:1;min-width:0;max-width:40em;margin:0 auto;padding:var(--top) clamp(16px,6vw,120px) 40px;line-height:1.95}
+.site main h1{border-bottom:1px solid #8884;padding-bottom:.3em;margin:0 0 .6em;line-height:1.3}
+.site nav input[type=search]{width:100%;box-sizing:border-box;margin-bottom:10px;padding:6px 10px;font:inherit;font-size:15px;color:inherit;background:transparent;border:1px solid #8886;border-radius:6px}
+#results a::before{display:none!important}#results .t{display:block}#results small{display:block;opacity:.7;font-size:13px;line-height:1.5}
+#results small.un{opacity:.5}#results mark{background:#2f7f7944;color:inherit;border-radius:2px}#results .none{opacity:.7;font-size:14px;padding:0 8px}
+#all .r{margin:0 0 18px}#all .r a.t{font-size:1.1em}#all .r small{display:block;opacity:.75;line-height:1.6}
+#all mark{background:#2f7f7955;color:inherit;border-radius:2px}#all small.un{opacity:.55}
+#results a.all{text-align:center;font-size:14px;opacity:.85;margin-top:6px;border-top:1px solid #8884;border-radius:0;padding-top:8px}
+.embed{border-left:3px solid #8886;padding-left:16px;margin:1em 0}.embed>:first-child{margin-top:0}
+.site nav .outline{margin-top:14px;padding-top:10px;border-top:1px solid #8884;font-size:15px}
+.site nav .outline a{display:block;padding:2px 8px;border-radius:0 5px 5px 0;color:inherit;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:1px solid transparent}
+.site nav .outline a:hover{background:#8882}.site nav .outline a.cur{background:#8883}
+.site nav .outline a::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%209h16%22%2F%3E%3Cpath%20d%3D%22M4%2015h16%22%2F%3E%3Cpath%20d%3D%22M10%203%208%2021%22%2F%3E%3Cpath%20d%3D%22M16%203l-2%2018%22%2F%3E%3C%2Fsvg%3E")}.site nav .outline a.l2::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%23000%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%223.5%22%2F%3E%3C%2Fsvg%3E")}
+.site nav .outline a.l1{margin-left:12px;border-left-color:#8886}.site nav .outline a.l2{margin-left:26px;border-left-color:#8886}
+.pn{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;margin-top:40px;padding-top:16px;border-top:1px solid #8884;font-size:15px}.pn a:last-child{text-align:right}
+@media (max-width:600px){.pn{grid-template-columns:1fr}.pn a:last-child{text-align:left}}
+.site nav .brand{text-align:center;margin-bottom:28px}
+.brand h1,.brand h2,.brand h3,.brand h4{font-weight:500;line-height:1.25;letter-spacing:.02em;margin:0;border:0;padding:0}
+.brand h1{font-size:36px;font-weight:700;line-height:1.2}.brand h2{font-size:28px;font-weight:700}.brand h3{font-size:22px}.brand h4{font-size:18px}
+.brand p{margin:4px 0 0;font-size:13px;opacity:.7;letter-spacing:.04em;font-weight:400;line-height:1.5}
+.brand.nohead p{font-size:28px;font-weight:700;opacity:1;margin:0;letter-spacing:.02em;line-height:1.2}
+@media (prefers-color-scheme:dark){a{color:#5fb3ac}.site nav{background:#262626}}
+@media (min-width:901px){
+.site nav{display:flex;flex-direction:column;overflow:hidden;padding:var(--top) 12px 18px}
+.site nav>*{flex:none}
+.site nav #navbody{display:flex;flex-direction:column;flex:1;min-height:0}
+.site nav .pages{flex:none;max-height:45vh;overflow:auto}
+.site nav .outline{flex:1;min-height:0;overflow:auto;position:relative}
+.site nav #results{flex:1;min-height:0;overflow:hidden}
+}
+@media (max-width:900px){body.site{flex-wrap:wrap}.site main{order:3;flex:none;width:100%;box-sizing:border-box;padding:16px}
+label[for=menu]{display:inline-block;margin:12px 0 0 16px;padding:4px 12px;border:1px solid #8886;border-radius:6px}
+.site nav{display:none;position:static;width:100%;height:auto;order:1}
+#menu:checked~nav{display:block}}
+</style></head><body class="site">
+<input type="checkbox" id="menu"><label for="menu">☰ 目录</label><nav><div class="brand"><h1 data-heading="S." dir="auto">S.</h1></div><input type="search" id="q" placeholder="搜索" autocomplete="off"><div id="navbody"><div class="pages"><a href="../index.html" title="Archive - Fic Drafts -">Archive - Fic Drafts -</a><a href="../notes/%E7%B4%A2%E5%BC%95__bethayyim-index.html" title="Bet Hayyim - EnSof wiki -">Bet Hayyim - EnSof wiki -</a></div><div class="outline"><a class="l0" href="#h-1" title="1">1</a><a class="l0" href="#h-2" title="2">2</a><a class="l0" href="#h-3" title="3">3</a><a class="l0" href="#h-4" title="4">4</a><a class="l0" href="#h-5" title="5">5</a></div></div><div id="results" hidden></div></nav><main><p><a href="javascript:history.back()">← 返回</a></p>
+
+<h1>花火が終わる頃</h1>
+<blockquote dir="auto">
+<p>Fandoms: 相川七濑<br>
+Relationships: 相川七濑中心<br>
+Additional Tags: 完结,T,Canon<br>
+Updated: 2003<br>
+Summary: 我们都并非永恒。<br>
+Notes: 相川七濑自传式同人。</p>
+</blockquote>
+<br>
+<p dir="auto"><em>我从来无法留住自己生命中的任何事、任何人，我以为，那就是我应该有的人生。</em></p>
+<br>
+<p dir="auto">花火が終わる頃</p>
+<h1 data-heading="1" dir="auto" id="h-1">1</h1>
+<p dir="auto">至今我都毫不怀疑自己进入艺能界绝对是一个偶然。</p>
+<br>
+<p dir="auto">“织田哲郎在么？”</p>
+<p dir="auto">连线那端的小姐小心翼翼地问我有没有预约，那种温柔又无主见的语调令我肝火窜升。于是抓着话筒用日后被形容为“可以撕裂一切”的嗓子叫嚷：“快把织田哲郎大叔叫出来！”</p>
+<p dir="auto">即使是现在，我仍然习惯称呼织田哲郎老师为大叔。其实他从年纪到长相都并不是这么老的，除了那脸极具辨识性的络腮胡。毕竟第一印象可以起决定性作用的。</p>
+<br>
+<p dir="auto">那是一次奖品是迷你音响的新秀试演会结束后。落选原本也是意料中的事，我本来就不是甜美到足以做明星的人。因此织田哲郎大叔叫住准备搭车回家的我时，被着实吓了一跳。在我还没来得及想起来他就是刚才面试的主考官之一的时候，他便硬把自己的名片塞了过来。</p>
+<p dir="auto">“想好好唱歌的话就给我打电话。”</p>
+<p dir="auto">公车缓缓停到身边，我把他的名片随手仍进背包。</p>
+<p dir="auto">那时的我几乎以为自己一辈子都不会拨打这个号码。</p>
+<br>
+<p dir="auto">而现在的日本国大阪府浪速区正下着大雨。水滴重复拍打水泥路面，嘈杂的声音重叠着包围住我，耳边经历了一阵寂静的沉默，终于有一个熟悉的声音传递过来。</p>
+<p dir="auto">“NANASE吗？”</p>
+<p dir="auto">“我要做歌手，等存够了钱就去东京找你。”</p>
+<p dir="auto">一副不容任何人推脱的口吻。</p>
+<p dir="auto">织田哲郎大叔却完全没被我霸道的气势镇住，似乎料到我一定会给他打电话一定会选择歌手作为职业一样，只是用平静的语调回答：“好啊，东京见吧。”</p>
+<p dir="auto">就这么简单……？</p>
+<p dir="auto">那么一愣神的工夫，我的未来就已经被这种几乎戏谑的方式决定。</p>
+<br>
+<p dir="auto">初到东京的我一边接受声乐训练一边继续打工，我毕竟不是愿意接受接济生活下去的人。</p>
+<p dir="auto">织田哲郎大叔建议我多听其他歌手的作品。那时我正为准备推出第一张细碟而忙得焦头烂额。他递过来一张唱片，封面上纤细的黝黑女孩做着夸张的动作笑得阳光灿烂。</p>
+<p dir="auto">我低头抬眼望望他。</p>
+<p dir="auto">“这是什么啊？”</p>
+<p dir="auto">“我所谓的其他歌手咯。”织田哲郎大叔也不知道哪里来这种理所应当的语气。</p>
+<p dir="auto">其他歌手？什么歌手？会跳劲舞就会唱歌了？</p>
+<p dir="auto">我并没有直接说出来，只再瞟了几眼，回答：“但是她完全还是一个未成年的小孩嘛。”</p>
+<p dir="auto">“你可别提醒我是哪个未成年的不良少女独自上京嚷着要做歌手的？”织田哲郎大叔的笑容非常温和，若非如此，大概他根本无法容忍我动不动就摔他门的坏脾气。</p>
+<p dir="auto">“拿回去听一下。”大叔不厌其烦的再度建议，“目前最流行的电子乐和目前最受关注的新人，说不定会是你未来最大的对手哦。”</p>
+<br>
+<p dir="auto">大叔说的没错，事实上她也的确成为我在艺能界最大的对手，</p>
+<p dir="auto">这个叫NAMIE的女孩。</p>
+<br>
+<p dir="auto">我们在同一年出道，同一年走红，那个时候，我们总是被拿来做比较。</p>
+<p dir="auto">我和她之间有那么多交集，可是我们甚至，不是朋友。</p>
+<br>
+<p dir="auto">她的“TYR ME”被织田哲郎大叔强行塞进了我的背包。</p>
+<p dir="auto">但是我一直也没听。总觉得这样流行的电子乐风格不会是我喜欢的类型。</p>
+<p dir="auto">直至今日，我仍然不喜欢。</p>
+<p dir="auto">原本计划在5月推出的细碟《夢見る少女じゃいられない 》一直延迟到11月才正式发售。一时之间所有电台电视台都充斥了我的打榜歌曲。路过广场的时候看到大屏幕上的细碟封面。那里的我，黑白的光影交错中，暧昧的冷漠。</p>
+<p dir="auto">这才忽然一楞，原来，我已经成为歌手了呀。</p>
+<p dir="auto">日本很少我这样唱着布鲁斯摇滚的女歌手，因此在我选择这种风格的时候也就注定了我永远不可能成为所谓的天后。</p>
+<p dir="auto">幸好我不在意。原本也不是为了什么江湖排名才选这一行的。</p>
+<br>
+<p dir="auto">人出了名，各种应酬活动于是增加。</p>
+<p dir="auto">织田哲郎大叔认为我应该适量参加一下娱乐节目提高知名度。我低头，只抬了抬眼睑望他，似乎也没什么损失的样子，于是就同意了。</p>
+<p dir="auto">在那里，我第一次看到NAMIE。</p>
+<p dir="auto">日后想起来，如果当初没听从织田哲郎大叔的建议，也许我对NAMIE的看法一辈子也会停留在“顺着流行而出名的未成年小女孩”这样的层面上吧。</p>
+<p dir="auto">由此可见大叔总是正确的。</p>
+<p dir="auto">她的皮肤是很健康的那种深棕色。应该还是很年幼的脸庞被化妆品塑造成我难以忍受的成熟模样。</p>
+<p dir="auto">她上台，现场的气氛异常热烈。我不喜欢的曲风，我不喜欢的热舞，我不喜欢的感觉。</p>
+<p dir="auto">但是我很惊讶，为什么舞台上的她却可以这么轻易的吸引我的视线。</p>
+<p dir="auto">那种光芒万丈的存在感，那么乐在其中的自信笑容，似乎，</p>
+<p dir="auto">似乎她是真的喜欢唱歌而乐在其中呢。</p>
+<br>
+<p dir="auto">跟我完全不一样。</p>
+<br>
+<p dir="auto">因为那时的日本国大阪府浪速区正下着大雨。水滴重复拍打水泥路面，嘈杂的声音重叠着包围住我，我这么凑巧躲进电话亭，手边这么凑巧正好带着织田哲郎大叔的名片，身上这么凑巧又有零钱。</p>
+<p dir="auto">……这么凑巧早上我又刚刚办了退学手续……</p>
+<p dir="auto">于是我拨通了电话。</p>
+<p dir="auto">狭小的电话亭，无处可去的我。</p>
+<p dir="auto">“我要做歌手，等存够了钱就去东京找你。”</p>
+<br>
+<p dir="auto">所以即使在东京一个人生活的日子，我也从未哭过。</p>
+<p dir="auto">因为即使在大阪我的故乡，我也始终是寂寞的。</p>
+<p dir="auto">东京，只是我自己给自己找到的，最出色的逃避的理由。</p>
+<br>
+<h1 data-heading="2" dir="auto" id="h-2">2</h1>
+<p dir="auto">那次娱乐节目后，回家翻出了被我不知塞到什么角落的《TYE ME》。</p>
+<p dir="auto">小心地放到CD机。</p>
+<p dir="auto">然后又厌恶地扔开。</p>
+<p dir="auto">我始终没办法喜欢那样的歌曲。</p>
+<p dir="auto">却也始终无法讨厌NAMIE在我印象中，永远鲜活的影象。</p>
+<br>
+<p dir="auto">随后，我的细碟《バイバイ》、《LIKE A HARD RAIN》、《BREAK OUT!》以2个月一张的速度密集发售。</p>
+<p dir="auto">新闻却因了我人气的提高而开始关注起我的私生活。</p>
+<p dir="auto">YUUSUKE是我在未出道时期就在东京遇到的大阪同乡。他是演员。比我更辛苦的在艺能界打拼。</p>
+<br>
+<p dir="auto">我们一起吃过饭，逛过游乐场，也去过冬季的东京海。</p>
+<p dir="auto">他比我高好多，看着他的时候，可以顺便看到海岸线上灰蒙蒙的天空。</p>
+<p dir="auto">我对他微笑。</p>
+<p dir="auto">我笑容很迷人。日后有歌迷这样告诉我。但那时，这样对我说的，只有他一人而已。</p>
+<p dir="auto">我对他微笑。</p>
+<p dir="auto">然后我的笑容出现在报纸上。那些记者们说，我在恋爱。</p>
+<p dir="auto">于是我指着报纸上自己的笑容，提议：“要不要交往试试看？”</p>
+<p dir="auto">我并非没有看见他眼中一瞬间的犹豫，于是没等他的回答就抢先说：“开玩笑的，别当真呀。”</p>
+<br>
+<p dir="auto">我望着冰淇淋店外耀眼的阳光，心不在焉地吃完最后一口冰火情缘。忽然很决断的站起来，等了很久的YUUSUKE被我的行为吓一跳，呆坐着抬头望我。</p>
+<p dir="auto">这是记忆里，我第一次动用俯视的目光面对他。</p>
+<p dir="auto">“回去吧。”我说</p>
+<p dir="auto">“恩”他点头。</p>
+<p dir="auto">出门的时候，他向往常一样要送我，被我拒绝。</p>
+<p dir="auto">我不知道他有没有意识到。他望我，想说什么，却最终只是沉默。</p>
+<p dir="auto">我们道别，约定电话联系。</p>
+<br>
+<p dir="auto">但是直到现在，我们也没有实践这个约定，彼此再未通过电话。</p>
+<br>
+<p dir="auto">独自回家，终于对凌乱的小房间忍无可忍。用报纸折成小帽子开始打扫。</p>
+<p dir="auto">从书桌悠悠掉到地面的小纸片，捡起来看，是“NAMIA AMURO with SUPER MONKEY'S TORU’95”演唱会门票。</p>
+<p dir="auto">不经意回想，那是我第一次看NAMIE的演唱会。</p>
+<p dir="auto">YUUSUKE说他喜欢NAMIE，找我陪他。</p>
+<p dir="auto">然而过于火暴的现场冲散了我们，黑暗里拥挤的人潮中，我一个人，凝视舞台上的那个人。</p>
+<p dir="auto">凝视那样热烈而灿烂的生命。</p>
+<br>
+<p dir="auto">从那天起，我养成了看NAMIE演唱会的习惯。</p>
+<p dir="auto">虽然我仍然不喜欢她的歌，虽然我日渐成为她独霸歌坛的障碍，虽然在所有人的眼里我们是宿命的敌人。</p>
+<br>
+<p dir="auto">小而薄的演唱会门票在手中被揉皱。我对着纸篓犹豫了20秒，最终也没有扔下去。</p>
+<br>
+<p dir="auto">第二天，织田哲郎大叔拿着八卦报纸小心地套问情况，一副不想踩到地雷又想弄清状况的表情。</p>
+<p dir="auto">我抬头笑：“胡说的呢。”</p>
+<p dir="auto">“是吗。”原本似乎还想教训几句“大碟推出在即希望你认真努力”的大叔一下子没有了说辞，点点头，反过来和我讨论大碟的制作问题。</p>
+<br>
+07.03，《RED》发售。
+<p dir="auto">而NAMIE的首张个人大碟《SWEET 19 BLUES》也在同月发售，并最终取得300万张的销量。</p>
+<p dir="auto">织田哲郎大叔也不为我那270万这样比上不足比下有余的销量烦恼，笑嘻嘻地很得意：“我说过她会是你未来最大的对手。”</p>
+<p dir="auto">大叔也从来不奢望我会成为天后。</p>
+<p dir="auto">我永远是他的眼中最心爱最有实力的学生，这大概就是他长久纵容我的原因。就算日后我因为闹情绪一声不吭地跑去德国，他也未曾责怪过我。</p>
+<br>
+<p dir="auto">《RED》持续热卖的同时，我的第五张细碟《恋心》来势凶猛。</p>
+<p dir="auto">这是我在大阪时候就拿到了的歌曲。</p>
+<p dir="auto">不同于我一贯的硬派感觉，带有流行的电子乐元素。两年中我尝试了无数中方法去演绎它，然后，它也终于成为人们谈论我时，必定会提到的，代表之作。</p>
+<br>
+<p dir="auto">紧随而来的是《恋心》的MTV拍摄工作。</p>
+<p dir="auto">我端着枪，被消防栓的水柱淋，抱着白色的小狗，坐在云梯上装死。</p>
+<p dir="auto">然后导演叫完工，我配合地大声拍手。</p>
+<p dir="auto">镜头里，是一个自己。</p>
+<p dir="auto">强悍的自己，温柔的自己，不知所措的自己，拥有着小小幸福的自己，疲惫的自己，背叛的自己，渴望飞翔的自己……</p>
+<p dir="auto">这样的自己。</p>
+<br>
+<p dir="auto">看过《恋心》的人大都得出一个结论，都说我的眼神可以很凶恶，微笑可以很迷人。</p>
+<p dir="auto">但是只有我知道，真正的我，是那个雨中安静地啃着面包的女孩。无边的黑暗隐去了青梅竹马的恋人，拥有孤独而寂寞的表情。</p>
+<p dir="auto">永远一个人的自己。</p>
+<br>
+<h1 data-heading="3" dir="auto" id="h-3">3</h1>
+<p dir="auto">大卖。</p>
+<p dir="auto">大赚。</p>
+<p dir="auto">然后是新一轮的窥视高峰。</p>
+<p dir="auto">任何人都开始想知道关于我的一切，娱乐记者更是POWER全开。</p>
+<p dir="auto">首先是传出我与西川贵教相恋的离谱谣言，接着又在“HEY HEY HEY”这种光听名字就知道不怀好意的节目里被套出一些私事。成为年度最劲暴访谈第一名。</p>
+<p dir="auto">织田哲郎大叔也不紧张，拍拍我焦头烂额的脑袋，笑眯眯地说：“你的社会经验还不够啊。”</p>
+<p dir="auto">真正大声嘲笑我的，却是一个叫TAKURO的男人。</p>
+<br>
+<p dir="auto">认识他是因为那时我正努力学吉他。</p>
+<p dir="auto">在好友介绍我去的知名琴行，正为选购而伤透脑筋的我得到了他的帮助。</p>
+<p dir="auto">明明觉得眼熟却完全想不起来他来历的时候，眼前高个子的乱发男子体贴地自报家门。</p>
+<p dir="auto">GLAY的……TAKURO……？</p>
+<p dir="auto">我点点头，知道。</p>
+<p dir="auto">那时的GLAY已经具有了相当的知名度，但是离日后国民乐队的地位多少还是差了那么一点点。身为队长、词曲作者和节奏吉的他出现在我面前还亲切的帮我购买调试，简直令我简单的脑袋有点转不过来。</p>
+<br>
+<p dir="auto">我们就这样慢慢熟稔起来，不知不觉之间，已经成为可以互相开玩笑的好朋友了。</p>
+<p dir="auto">他活泼、热情、富有浪漫气质与想象力，知识广博，口齿伶俐，善于思维和表达，具有幽默感。但是有时候我却觉得他比那些八卦记者更可恶。</p>
+<p dir="auto">没有任何事可以满足他的好奇心。</p>
+<p dir="auto">因此他对着自己做的访谈笔记逐一询问：包括我吸烟的事，包括我喝酒的事，包括我加入暴走族的事，</p>
+<p dir="auto">包括我初恋的事。</p>
+<br>
+<p dir="auto">那个时候我还是国中生。</p>
+<p dir="auto">因为父母离异的关系我的个性变得很阴郁，常一个人不理会别人异样的目光，带着午餐到校园找个阳光的地方，席地而坐，独自享受着午餐或看漫画知道打盹，不管做什么事，总是莫名其妙地变的很醒目。</p>
+<p dir="auto">认识他也是在那个时候。</p>
+<p dir="auto">他是附近高中的学长，笑起来的时候可以让人觉得如沐春风。</p>
+<p dir="auto">然后我终于意识到，现实的恋爱与漫画还是有些许距离的。</p>
+<p dir="auto">但是那时，每天能接到他的电话，便是我渺小的，平和的幸福。</p>
+<br>
+<p dir="auto">“后来呢？”</p>
+<p dir="auto">“没有后来了。”</p>
+<p dir="auto">“是吗。”</p>
+<br>
+<p dir="auto">TAKURO居然没象平常一样不停追问下去。</p>
+<p dir="auto">他知道我骗他。</p>
+<p dir="auto">因为后来我转学了，再转回来时他执着令一个女孩的手，从离我5米远的街对面走过去。</p>
+<p dir="auto">那天有阳光，路上的车辆来来往往，纷扰的人群熙熙攘攘鱼贯而过。</p>
+<br>
+<p dir="auto">现在想起来，我才忽然意识到，曾经，我与TAKURO到达了距离这么近的地方。</p>
+<br>
+<p dir="auto">难怪传言会如此纷纷扰扰，令人促不及防。</p>
+<p dir="auto">为此决定我借口出国拍外景放弃参加那年的红白歌合战，以避开与GLAY当众碰面的机会，省得落人口舌。</p>
+<p dir="auto">娱乐节目中遇到NAMIE，完全不熟悉的2人拘束地问着好。</p>
+<p dir="auto">“听说你不会参加红白歌合战？”</p>
+<p dir="auto">“恩”我点头。</p>
+<p dir="auto">“好可惜，我很期待与你同台演出呢。”</p>
+<p dir="auto">“恩”我再点头。</p>
+<p dir="auto">无话可说的沉默。</p>
+<p dir="auto">场记叫她的名字，于是我们道别。</p>
+<p dir="auto">终于，我们也只是站在遥远的地方形式上问着好的陌生人而已。</p>
+<br>
+<p dir="auto">在同一个星期，我得到了她奉子成婚的消息。</p>
+<br>
+<p dir="auto">TAKURO来看我时我正呆坐在电视机前。</p>
+<p dir="auto">他顺手开了灯。</p>
+<p dir="auto">我忽然抬头，</p>
+<p dir="auto">面对眼前有才华，有钱，有责任感的宇宙无敌诗人，</p>
+<p dir="auto">任性的话语脱口而出。</p>
+<p dir="auto">“你会不会也离开我？”</p>
+<br>
+<p dir="auto">织田哲郎大叔又拿着八卦报纸一副不想踩到地雷又想弄清状况的表情小心地套问情况。</p>
+<p dir="auto">我抬头笑：“这次是真的呢。”</p>
+<p dir="auto">“是吗。”大叔点点头，“决定的话就好好加油。”</p>
+<p dir="auto">我虚心听他的教导。</p>
+<p dir="auto">“我希望你不只是出色的歌手，更是幸福的人。”</p>
+<br>
+<p dir="auto">TAKURO终于成为我在艺能界唯一公开承认的恋人。</p>
+<br>
+<h1 data-heading="4" dir="auto" id="h-4">4</h1>
+<p dir="auto">从前回想起来的时候我常常怀疑，我是否真的爱过TAKURO。</p>
+<p dir="auto">但至少，他是少数可以令我区别对待的人吧。</p>
+<p dir="auto">就算是习惯了冷落他人也冷落自己的我，在他面前也会忍不住露出跟自己个性不符的明朗笑容。“告诉你一个秘密哦。”</p>
+<p dir="auto">我趴在餐桌上故作神秘撩拨他的好奇心。</p>
+<p dir="auto">“不可以说出去哦。”</p>
+<p dir="auto">他脸上的表情却是99%的责任感和1%的兴趣。</p>
+<p dir="auto">“我一直很喜欢NAMIE哦。”</p>
+<p dir="auto">我没忘记，那时用的动词是“SUKI”，而不是“AI”。</p>
+<p dir="auto">它们两者在很多人眼中并没有差异，可是我却固执地觉得它们有本质的区别。只是至今，我也没有对任何人说过“AI”这个简单却包含了太过复杂感情的发音。</p>
+<br>
+<p dir="auto">欣赏着TAKURO吃惊到连下巴都差点掉下来的表情，我笑得前俯后仰</p>
+<p dir="auto">“我还以为你对她的风格相当不以为然呢。”</p>
+<p dir="auto">“是不以为然啊，我喜欢的又不是唱电子乐的NAMIE！”</p>
+<p dir="auto">我很郑重地宣告。</p>
+<p dir="auto">我喜欢的是舞台上唱着歌的绚烂的NAMIE。</p>
+<br>
+<p dir="auto">然而，就算TAKURO对我而言是特别的，就算如此，我们却仍然分开了。</p>
+<br>
+<p dir="auto">我们走过冬季降雪的东京海。</p>
+<p dir="auto">跟他讲话的时候，我必须仰起头。</p>
+<p dir="auto">越过他1.82M的个子，可以顺便看到海岸线上灰蒙蒙的天空尽头，飘落灰白的雪屑。</p>
+<p dir="auto">竟然就这样产生了一瞬间轮回的错觉。</p>
+<br>
+<p dir="auto">“从前的我可不会这么屈就抬头跟你说话。我的眼睛入选过最凶恶眼神大赏哦~！”</p>
+<p dir="auto">“哦？你从前是怎么跟我这么高个子的人说话的呢？”</p>
+<p dir="auto">“这样啊。”</p>
+<p dir="auto">我低下头，仅仅抬起眼睑，摆出了日后被视觉系乐队竞相模仿的凛冽眼神。</p>
+<br>
+<p dir="auto">“啊啊，果然改变了好多啊。”</p>
+<p dir="auto">TAKURO嬉笑的表情下，我却安静下来。</p>
+<p dir="auto">其实我什么都没有改变啊。</p>
+<br>
+<p dir="auto">我还是和从前一样是个莫名其妙的阴郁别扭的小孩。</p>
+<p dir="auto">就算我现在可以用正常的眼神去申视别人，就算我可以在他面前展现无敌可爱的笑容，就算我终于意识到他是特别，就算我以为我是幸福的。</p>
+<p dir="auto">我仍会不断回想起很久以前，人行道上无言的告别。</p>
+<p dir="auto">我仍会在抬起头时看到东京海灰色的天空。</p>
+<p dir="auto">我仍会在微笑的时候忽然安静下来，不知不觉地陷回原来的世界，在最喧嚣的地方，感觉到最落寞的孤寂。</p>
+<br>
+<p dir="auto">因此对于最后分离的事实，我一直在心中隐隐觉得亏欠了TAKURO。</p>
+<p dir="auto">他毕竟什么也没有做错过。</p>
+<p dir="auto">直到最近看到他的新书《胸怀》。</p>
+<p dir="auto">细腻而怀念的笔调娓娓到出10年的爱恋，我才长长松了一口气。</p>
+<p dir="auto">原来我们都不够爱对方啊。</p>
+<p dir="auto">不过这样也好，</p>
+<p dir="auto">这样也好。</p>
+<br>
+<p dir="auto">我忘记了最后我们是怎样逐渐远离，最后退回到不会彼此思念的地步。</p>
+<p dir="auto">期间我出了很多细碟和一张大碟。《彼女と私の事情》也在其间。</p>
+<p dir="auto">有人觉得这张细碟中讲述了2个女孩之间纯洁的爱情，其实不过是他们过于敏感而已。</p>
+<p dir="auto">我填词的时候并不觉得她们之间存在什么会引起卫道夫不满的感情，我只是试着叙述一种友达以上，恋人未满的始终暧昧的状态。</p>
+<br>
+<p dir="auto">只要不试着去拥有，就什么都不会失去。</p>
+<br>
+<p dir="auto">之后我也再没有机会参加红白歌合战。</p>
+<p dir="auto">再见到TAKURO是TBS的新年庆祝会。</p>
+<p dir="auto">后台拥挤的过道中我们擦肩而过。</p>
+<p dir="auto">我听到自己平静的呼吸。然后忽然抬头对他微笑。</p>
+<br>
+<p dir="auto">这是我从与他交往的过程中保留下来的最后两样东西，现在，在这里，还给他。</p>
+<br>
+<h1 data-heading="5" dir="auto" id="h-5">5</h1>
+<p dir="auto">《COSMIC LOVE》发售的时候我忽然意识到自己已不是初出道时众人眼中那个新奇叛逆的都市边缘少女。</p>
+<p dir="auto">我的身边形成了固定的歌迷群，每张发售的歌曲也拥有了稳定的销量。</p>
+<p dir="auto">虽然不会再出现第一第二这样令人兴奋的成绩，织田哲郎大叔却十分高兴。</p>
+<p dir="auto">“看哪NANASE，”</p>
+<p dir="auto">他说，</p>
+<p dir="auto">“这些就是终你一生伴随你的歌迷了，他们将是真正认同你的实力的人。今后的你，是无论做什么也不可以让他们失望的了。”</p>
+<br>
+<p dir="auto">我不知道结婚这样的事会不会令他们失望。</p>
+<p dir="auto">但是也没有在意的必要。</p>
+<p dir="auto">始终我都是个自私的人，怎样也希望自己可以幸福。</p>
+<br>
+<p dir="auto">我的丈夫是个低调细心而温柔的男人，被他握住手的时候可以感觉到一股让我温暖起来的体温。</p>
+<p dir="auto">是即使我怎么任性也会尽力包容的好好先生。</p>
+<br>
+<p dir="auto">但是我并不是爱他的，至多，也是喜欢而已。</p>
+<br>
+<p dir="auto">发觉到这件事，是与他正式交往以后，无边夜色的中的2个人。</p>
+<p dir="auto">他第一次进入我，我忍不住哭出声。</p>
+<p dir="auto">这是我来到东京以后流下的第一滴眼泪。</p>
+<p dir="auto">他被吓到，问我是不是很痛。</p>
+<p dir="auto">我没有回答，只是摇头。</p>
+<p dir="auto">因为痛的地方，不是那里。</p>
+<br>
+<p dir="auto">结婚公证放在我生日的同天。</p>
+<p dir="auto">九月的时候，我的可爱宝宝出生。</p>
+<br>
+<p dir="auto">结婚与生子也没有延迟我不停出新曲的速度。</p>
+<p dir="auto">停下脚步回望，原来自己在不知不觉之间，也已经把唱歌当作了生命。</p>
+<p dir="auto">或许，当我站在台上的时候，大家也会觉得我的生命绚烂而光辉。</p>
+<br>
+<p dir="auto">意识到这个事实以后，我第一次没有观看NAMIE的演唱会。</p>
+<p dir="auto">而是乖乖呆在家里教养小孩。</p>
+<p dir="auto">我哼着茱里的歌哄他睡觉，丈夫在旁边轻声地笑。</p>
+<p dir="auto">“这样的歌不太合适做摇篮曲吧。”</p>
+<p dir="auto">我不服气，“这有什么。我妈妈也用这首歌做我的摇篮曲。”</p>
+<br>
+<p dir="auto">说完这话连自己也不禁镇了一下。</p>
+<p dir="auto">原来有那么多事，在那么早那么早甚至也许是我还没出生的时候就已经决定了的。</p>
+<br>
+<p dir="auto">有的时候会听到关于NAMIE的消息，却多半无关她的音乐而是她的绯闻。</p>
+<br>
+<p dir="auto">《六本木心中》是并非由我亲自写词的新曲。</p>
+<p dir="auto">“心中”的含义是刻骨铭心，却也有“自杀”的意义。</p>
+<p dir="auto">因此拿到歌词的时候，我冥冥觉得，这是命运的一种提示。</p>
+<p dir="auto">提示我该用自己的决断，杀死纠缠我们8年的羁绊。</p>
+<br>
+<p dir="auto">记得我一早就说过，我从来无法留住自己生命中的任何事、任何人。</p>
+<p dir="auto">出现在我身边的一切，无论我珍惜或是不在意，都将以我无法预料也无法控制的形形色色的方式，最终离我而去。</p>
+<br>
+<p dir="auto">“傻瓜，”</p>
+<p dir="auto">织田哲郎大叔的大手伸过来，用我最熟悉的方式摸摸我的脑袋。似乎我一直还是8年前那个单纯别扭没有社会经验的小女孩：</p>
+<p dir="auto">“没有任何一样东西是可以永垂不朽的，这一点，对任何人也是一样。我们都并非永恒。”</p>
+<br>
+<p dir="auto">我们都并非永恒。</p>
+<p dir="auto">　</p>
+<div class="pn"><a href="../notes/%E5%88%9B%E4%BD%9C__%E7%9A%93%E6%9C%88%E5%BD%93%E7%A9%BA.html">← 上一篇：皓月当空</a><a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">↑ 回到顶部</a><a href="../notes/%E5%88%9B%E4%BD%9C__%E4%BC%B8%E6%89%8B%E5%8F%AF%E5%8F%8A%E7%9A%84%E5%B9%B8%E7%A6%8F.html">下一篇：伸手可及的幸福 →</a></div>
+</main>
+<script>
+document.querySelectorAll('[data-rand]').forEach(box => {
+  const items = [...box.querySelectorAll('.cards > .card, ul > li, tr.item')];
+  const draw = () => {
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    items.forEach((x, i) => { x.hidden = i >= Number(box.dataset.rand); x.parentNode.appendChild(x); });
+  };
+  box.querySelector('button').onclick = draw;
+  draw();
+});
+(function(){var links=[].slice.call(document.querySelectorAll('.outline a'));if(!links.length)return;
+var heads=links.map(function(a){return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));});
+function upd(){var cur=-1;for(var i=0;i<heads.length;i++){if(heads[i]&&heads[i].getBoundingClientRect().top<=120)cur=i;}
+links.forEach(function(a,i){a.classList.toggle('cur',i===cur);});
+if(cur>=0){var a=links[cur],c=a.parentNode;if(a.offsetTop<c.scrollTop)c.scrollTop=Math.max(0,a.offsetTop-8);else if(a.offsetTop+a.offsetHeight>c.scrollTop+c.clientHeight)c.scrollTop=a.offsetTop+a.offsetHeight-c.clientHeight+8;}}
+window.addEventListener('scroll',upd,{passive:true});upd();})();
+document.querySelectorAll('.outline a').forEach(a => a.addEventListener('click', () => { const m = document.getElementById('menu'); if (m) m.checked = false; }));
+</script>
+<script>const P = "../";
+(function(){
+var q=document.getElementById('q');if(!q)return;
+var body=document.getElementById('navbody'),box=document.getElementById('results'),loading=false;
+function load(){if(loading)return;loading=true;var s=document.createElement('script');s.src=P+'search-data.js';
+s.onload=function(){run();};s.onerror=function(){loading=false;box.textContent='搜索数据加载失败';};document.head.appendChild(s);}
+function mk(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function hl(parent,text,term){var i=text.toLowerCase().indexOf(term);
+if(i<0){parent.appendChild(document.createTextNode(text));return;}
+parent.appendChild(document.createTextNode(text.slice(0,i)));parent.appendChild(mk('mark',null,text.slice(i,i+term.length)));
+parent.appendChild(document.createTextNode(text.slice(i+term.length)));}
+function cut(text,term){var i=text.toLowerCase().indexOf(term);if(text.length<=44||i<0)return text.slice(0,60);
+var s=Math.max(0,i-12);return (s?'…':'')+text.slice(s,s+44)+(s+44<text.length?'…':'');}
+function find(e,t){var i;
+if(e.t.toLowerCase().indexOf(t)>=0)return['标题',e.t,0,t];
+for(i=0;i<e.a.length;i++)if(e.a[i].toLowerCase().indexOf(t)>=0)return['别名',e.a[i],1,t];
+for(i=0;i<e.p.length;i++)if(e.p[i][1].toLowerCase().indexOf(t)>=0)return['属性 '+e.p[i][0],e.p[i][1],2,t];
+for(i=0;i<e.o.length;i++)if(e.o[i][0].toLowerCase().indexOf(t)>=0)return['链接到',e.o[i][0],3,t,e.o[i][1]];
+for(i=0;i<e.b.length;i++)if(e.b[i][0].toLowerCase().indexOf(t)>=0)return['被链接',e.b[i][0],4,t,e.b[i][1]];
+return null;}
+function run(){
+var raw=q.value.trim().toLowerCase();
+if(!raw){box.hidden=true;body.hidden=false;return;}
+body.hidden=true;box.hidden=false;
+if(!window.__SEARCH){box.textContent='正在加载…';load();return;}
+var terms=raw.split(/\s+/),out=[];
+window.__SEARCH.forEach(function(e){var hits=[];
+for(var k=0;k<terms.length;k++){var h=find(e,terms[k]);if(!h)return;hits.push(h);}
+out.push({e:e,hit:hits[0],rank:Math.min.apply(null,hits.map(function(h){return h[2];}))});});
+out.sort(function(a,b){return a.rank-b.rank||a.e.t.localeCompare(b.e.t,'zh-CN');});
+box.textContent='';
+if(!out.length){box.appendChild(mk('p','none','没有找到结果'));return;}
+var nav=q.parentNode,mobile=window.matchMedia&&window.matchMedia('(max-width:900px)').matches;
+var items=out.slice(0,50).map(function(r){var a=mk('a');a.href=P+r.e.u;a.appendChild(mk('span','t'));
+if(r.hit[0]==='标题')hl(a.firstChild,r.e.t,r.hit[3]);else a.firstChild.textContent=r.e.t;
+if(r.hit[0]!=='标题'){var s=mk('small'),un=r.hit.length>4&&r.hit[4]===0;
+s.appendChild(document.createTextNode(r.hit[0]+'：'));hl(s,cut(r.hit[1],r.hit[3]),r.hit[3]);
+if(un){s.appendChild(document.createTextNode('（未导出）'));s.className='un';}a.appendChild(s);}
+return a;});
+var more=mk('a','all');more.href=P+'search.html?q='+encodeURIComponent(q.value.trim());
+items.forEach(function(a){box.appendChild(a);});
+function foot(){var n=out.length-items.length;if(n>0){more.textContent='还有 '+n+' 条，查看全部 →';if(!more.parentNode)box.appendChild(more);}else if(more.parentNode)box.removeChild(more);}
+foot();
+if(mobile){while(items.length>6){box.removeChild(items.pop());}foot();}
+else{while(items.length>1&&box.scrollHeight>box.clientHeight+1){box.removeChild(items.pop());foot();}}}
+q.addEventListener('keydown',function(e){if(e.key==='Enter'&&q.value.trim())location.href=P+'search.html?q='+encodeURIComponent(q.value.trim());});
+q.addEventListener('input',run);
+q.addEventListener('focus',function(){if(!window.__SEARCH)load();});
+q.addEventListener('keydown',function(e){if(e.key==='Escape'){q.value='';run();}});
+box.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a')){var m=document.getElementById('menu');if(m)m.checked=false;}});
+})();</script>
+</body></html>

@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>六季杂咏 - S.</title>
+<style>
+:root{color-scheme:light dark}
+body{max-width:70em;margin:0 auto;padding:24px;font:16px/1.8 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.rand{border:1px solid #8884;border-radius:12px;padding:16px 20px;margin:16px 0}
+.rand-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.rand-head small{font-weight:400;font-size:13px;opacity:.6;margin-left:6px}
+.rand-head button{flex:none;font:inherit;font-size:13px;color:inherit;background:transparent;border:1px solid #8886;border-radius:999px;padding:3px 14px;cursor:pointer}
+.rand-head button:hover{background:#8882}
+.chips ul{list-style:none;margin:0;padding:0;line-height:2}
+.chips li{display:inline;padding:0}.chips li+li::before{content:"·";margin:0 10px;opacity:.5}
+.chips li a{white-space:nowrap;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:4px}
+.chips li a:hover{text-decoration-color:currentColor}
+a{color:#2f7f79;text-underline-offset:3px}img{max-width:100%;height:auto}
+pre{overflow:auto;padding:12px;border:1px solid #8886}
+table{display:block;overflow:auto;border-collapse:collapse}td,th{border:0;border-bottom:1px solid #8883;padding:6px 12px;text-align:left}
+th{border-bottom:1px solid #8886;font-weight:600}tr:nth-child(even) td{background:#8881}
+table.bhx{display:table;min-width:100%;overflow-wrap:normal}.scroll{overflow:auto}
+blockquote{margin-left:0;padding-left:16px;border-left:3px solid #8886}
+.cards{display:grid;gap:16px}.card{color:inherit;text-decoration:none}
+.box{display:block;height:100%;box-sizing:border-box;border:1px solid #8886;border-radius:8px;padding:16px}
+.card{position:relative}.cover{position:absolute;inset:0}.card a.prop{position:relative;z-index:1}.card:has(.cover:hover) .box{border-color:currentColor}.box b,.box small,.box span{display:block}.box small{opacity:.65;margin-top:8px}
+.callout{--c:rgb(0,110,220);margin:16px 0;padding:12px 16px;border-radius:6px;background:color-mix(in srgb,var(--c) 10%,transparent)}
+.callout[data-callout="note"],.callout[data-callout="info"],.callout[data-callout="todo"]{--c:rgb(0,110,220)}
+.callout[data-callout="abstract"],.callout[data-callout="summary"],.callout[data-callout="tldr"],.callout[data-callout="tip"],.callout[data-callout="hint"],.callout[data-callout="important"]{--c:rgb(0,170,170)}
+.callout[data-callout="success"],.callout[data-callout="check"],.callout[data-callout="done"]{--c:rgb(20,150,70)}
+.callout[data-callout="question"],.callout[data-callout="help"],.callout[data-callout="faq"],.callout[data-callout="warning"],.callout[data-callout="caution"],.callout[data-callout="attention"]{--c:rgb(220,120,0)}
+.callout[data-callout="failure"],.callout[data-callout="fail"],.callout[data-callout="missing"],.callout[data-callout="danger"],.callout[data-callout="error"],.callout[data-callout="bug"]{--c:rgb(220,50,60)}
+.callout[data-callout="example"]{--c:rgb(125,80,220)}
+.callout[data-callout="quote"],.callout[data-callout="cite"]{--c:rgb(130,130,130)}
+.callout-title{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--c)}
+summary.callout-title{cursor:pointer;list-style:none}summary.callout-title::-webkit-details-marker{display:none}
+summary.callout-title::after{content:"›";font-size:22px;line-height:1}details[open]>summary.callout-title::after{transform:rotate(90deg)}
+.callout-icon{display:flex}.callout-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#menu,label[for=menu]{display:none}
+body.site{max-width:none;padding:0;display:flex;align-items:flex-start}
+.site nav{width:300px;flex:none;box-sizing:border-box;position:sticky;top:0;height:100vh;overflow:auto;padding:18px 12px;background:#f3f3f3;font-size:16px;line-height:1.9}
+.site nav b{display:block;font-size:17px;margin-bottom:12px}.site nav summary{cursor:pointer;padding:2px 6px;border-radius:5px}.site nav summary:hover,.site nav a:hover{background:#8882}.site nav details>div{padding-left:16px}
+.site nav summary::before,.site nav a::before{content:"";display:inline-block;width:1em;height:1em;margin-right:7px;vertical-align:-2px;background:currentColor;opacity:.55;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.site nav summary::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2020a2%202%200%200%200%202-2V8a2%202%200%200%200-2-2h-7.9a2%202%200%200%201-1.69-.9L9.6%203.9A2%202%200%200%200%207.93%203H4a2%202%200%200%200-2%202v13a2%202%200%200%200%202%202Z%22%2F%3E%3C%2Fsvg%3E")}.site nav a::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%202H6a2%202%200%200%200-2%202v16a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V7Z%22%2F%3E%3Cpath%20d%3D%22M14%202v4a2%202%200%200%200%202%202h4%22%2F%3E%3Cpath%20d%3D%22M10%209H8%22%2F%3E%3Cpath%20d%3D%22M16%2013H8%22%2F%3E%3Cpath%20d%3D%22M16%2017H8%22%2F%3E%3C%2Fsvg%3E")}
+.site nav a{display:block;padding:2px 8px;border-radius:5px;color:inherit;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.site nav a.on{background:#8883}
+.site{--top:52px}
+.site main{flex:1;min-width:0;max-width:40em;margin:0 auto;padding:var(--top) clamp(16px,6vw,120px) 40px;line-height:1.95}
+.site main h1{border-bottom:1px solid #8884;padding-bottom:.3em;margin:0 0 .6em;line-height:1.3}
+.site nav input[type=search]{width:100%;box-sizing:border-box;margin-bottom:10px;padding:6px 10px;font:inherit;font-size:15px;color:inherit;background:transparent;border:1px solid #8886;border-radius:6px}
+#results a::before{display:none!important}#results .t{display:block}#results small{display:block;opacity:.7;font-size:13px;line-height:1.5}
+#results small.un{opacity:.5}#results mark{background:#2f7f7944;color:inherit;border-radius:2px}#results .none{opacity:.7;font-size:14px;padding:0 8px}
+#all .r{margin:0 0 18px}#all .r a.t{font-size:1.1em}#all .r small{display:block;opacity:.75;line-height:1.6}
+#all mark{background:#2f7f7955;color:inherit;border-radius:2px}#all small.un{opacity:.55}
+#results a.all{text-align:center;font-size:14px;opacity:.85;margin-top:6px;border-top:1px solid #8884;border-radius:0;padding-top:8px}
+.embed{border-left:3px solid #8886;padding-left:16px;margin:1em 0}.embed>:first-child{margin-top:0}
+.site nav .outline{margin-top:14px;padding-top:10px;border-top:1px solid #8884;font-size:15px}
+.site nav .outline a{display:block;padding:2px 8px;border-radius:0 5px 5px 0;color:inherit;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:1px solid transparent}
+.site nav .outline a:hover{background:#8882}.site nav .outline a.cur{background:#8883}
+.site nav .outline a::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%209h16%22%2F%3E%3Cpath%20d%3D%22M4%2015h16%22%2F%3E%3Cpath%20d%3D%22M10%203%208%2021%22%2F%3E%3Cpath%20d%3D%22M16%203l-2%2018%22%2F%3E%3C%2Fsvg%3E")}.site nav .outline a.l2::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%23000%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%223.5%22%2F%3E%3C%2Fsvg%3E")}
+.site nav .outline a.l1{margin-left:12px;border-left-color:#8886}.site nav .outline a.l2{margin-left:26px;border-left-color:#8886}
+.pn{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;margin-top:40px;padding-top:16px;border-top:1px solid #8884;font-size:15px}.pn a:last-child{text-align:right}
+@media (max-width:600px){.pn{grid-template-columns:1fr}.pn a:last-child{text-align:left}}
+.site nav .brand{text-align:center;margin-bottom:28px}
+.brand h1,.brand h2,.brand h3,.brand h4{font-weight:500;line-height:1.25;letter-spacing:.02em;margin:0;border:0;padding:0}
+.brand h1{font-size:36px;font-weight:700;line-height:1.2}.brand h2{font-size:28px;font-weight:700}.brand h3{font-size:22px}.brand h4{font-size:18px}
+.brand p{margin:4px 0 0;font-size:13px;opacity:.7;letter-spacing:.04em;font-weight:400;line-height:1.5}
+.brand.nohead p{font-size:28px;font-weight:700;opacity:1;margin:0;letter-spacing:.02em;line-height:1.2}
+@media (prefers-color-scheme:dark){a{color:#5fb3ac}.site nav{background:#262626}}
+@media (min-width:901px){
+.site nav{display:flex;flex-direction:column;overflow:hidden;padding:var(--top) 12px 18px}
+.site nav>*{flex:none}
+.site nav #navbody{display:flex;flex-direction:column;flex:1;min-height:0}
+.site nav .pages{flex:none;max-height:45vh;overflow:auto}
+.site nav .outline{flex:1;min-height:0;overflow:auto;position:relative}
+.site nav #results{flex:1;min-height:0;overflow:hidden}
+}
+@media (max-width:900px){body.site{flex-wrap:wrap}.site main{order:3;flex:none;width:100%;box-sizing:border-box;padding:16px}
+label[for=menu]{display:inline-block;margin:12px 0 0 16px;padding:4px 12px;border:1px solid #8886;border-radius:6px}
+.site nav{display:none;position:static;width:100%;height:auto;order:1}
+#menu:checked~nav{display:block}}
+</style></head><body class="site">
+<input type="checkbox" id="menu"><label for="menu">☰ 目录</label><nav><div class="brand"><h1 data-heading="S." dir="auto">S.</h1></div><input type="search" id="q" placeholder="搜索" autocomplete="off"><div id="navbody"><div class="pages"><a href="../index.html" title="Archive - Fic Drafts -">Archive - Fic Drafts -</a><a href="../notes/%E7%B4%A2%E5%BC%95__bethayyim-index.html" title="Bet Hayyim - EnSof wiki -">Bet Hayyim - EnSof wiki -</a></div><div class="outline"><a class="l0" href="#h-%E5%A6%93" title="妓">妓</a><a class="l0" href="#h-%E8%BF%B9" title="迹">迹</a><a class="l0" href="#h-%E8%AE%A1" title="计">计</a><a class="l0" href="#h-%E9%A5%A5" title="饥">饥</a><a class="l0" href="#h-%E5%BF%8C" title="忌">忌</a><a class="l0" href="#h-%E7%A5%AD" title="祭">祭</a></div></div><div id="results" hidden></div></nav><main><p><a href="javascript:history.back()">← 返回</a></p>
+
+<h1>六季杂咏</h1>
+<blockquote dir="auto">
+<p>Fandoms: 长安二十四计<br>
+Relationships: 谢淮安中心<br>
+Additional Tags: 完结，E，Canon，主要角色死亡<br>
+Updated: 2016-04-05<br>
+Summary: 很快，他们就要埋骨在一处了。<br>
+Notes: 想对淮安做点酱酱酿酿的事，用显微镜能看出点言淮的5+1。</p>
+</blockquote>
+<p dir="auto">长安二十四计剧本 </p>
+<h1 data-heading="妓" dir="auto" id="h-妓">妓</h1>
+<blockquote dir="auto">
+<p> 《廣韻》《集韻》妓姿，女容。</p>
+</blockquote>
+<p dir="auto">苏长林领着人进了屋，把装了热水的黄铜面盆搁到架上。相比屋引翀，主上并不是个耽于享乐的人，在长安城里只占用了一间富商的小院，连洒扫仆从也没安排几个，端茶倒水伺候人的活计还要让苏长林去办。并不是主上看低他，而是因为他伺候人周全，也因为他伺候的那个人不简单。</p>
+<p dir="auto">“淮安大人，该起了。”他边催促边接过一套干净衣物往床边走，语气不甚恭敬，“糕点已经备好，早些用完早些出发。”身后的铁秣武士们放下了杯盘碗碟，识相地退出去带上门。</p>
+<p dir="auto">“都安排好了？你们手脚倒是快。”随着慵懒的声音响起，有个瘦削的身影自被褥间起身，在床帘之后影影绰绰。</p>
+<p dir="auto">“烛之龙大人早有准备，不需要多少安排。”</p>
+<p dir="auto">“不提我都忘记了，龙叔是藏水川的掌事人。”说话间一只玉白的手拨开帘子。</p>
+<p dir="auto">床上的人容色殊丽，神情冷倦，像是刚经历一场大梦，长发凌乱地散在身后，肩头脖间红痕遍布，见苏长林怔愣地望着自己，随手一拢散开的亵衣，却更显风情万种。难怪一夜之间士卒们都传遍了，说有狐妖化形，一来就与主上折腾了大半夜，叫了好几次水。</p>
+<p dir="auto">谢淮安慢悠悠地走过来，从各色点心里随手拣了块金乳酥，边咬边往窗前案边落座，拾起桌上的书翻看起来。苏长林虽是铁秣出身，在杨储豪手下讨生活时学了几年读书写字，认得书名叫《岑氏关山录》，不知有什么来历。</p>
+<p dir="auto">谢淮安细嚼慢咽，咬一口拂一下掉在书页上的残渣，一块金乳酥吃了不下一炷香时间，看在苏长林眼里只觉得装模作样。主上真有趣，他在心中嗤笑一声，白天把人像贵人似的养着，读书饮茶，晚上却把人像个妓子似的玩着，吹箫承欢。“淮安大人。”他不禁提高了声音再度提醒。谢淮安也不答话，只不耐烦地斜了他一眼，睫毛一抬一落，在阳光下像只翩飞的蝴蝶，突然挠得他心痒难耐。</p>
+<p dir="auto">苏长林大胆走近谢淮安身前，捉住他拿过金乳酥的手。那手纤长有力，骨节分明，远远一看温润晶莹，是一双读书写字的手，实际上却长着不少薄茧，听说他少年时撑了七年的船，不知被这样一双有力的手攀住后背疼不疼？苏长林瞧着手指指腹上还沾着金乳酥的碎屑，忽地将它含进口中，它的主人错愕之下本能地挣扎起来。能让算无遗策的淮安大人大惊失色，苏长林备感兴奋，握着他的手腕不让他逃脱，舌头挑逗地在他的中指上打着圈，舔得湿漉漉的。</p>
+<p dir="auto">谢淮安蹙眉瑟缩。</p>
+<p dir="auto">他用的那点力气哪里会弄疼谢淮安，但瞧他脸色又不似作伪，苏长林满腹狐疑地松开嘴，推高谢淮安左手的衣袖，小臂上裹着白布，拆开一看赫然一道深可见骨的刀伤，已经止了血却还未结痂，透过创口能看到内里新鲜的血肉，被白净的皮肤衬得触目惊心。不知道他在什么时候受的伤，是不是主上进入长安城那个动荡的夜晚，那个顾玉殒命于长街的夜晚，计杀言凤山的夜晚？</p>
+<p dir="auto">谢淮安大约是也想到了那个夜晚，扭开头去。苏长林意味深长地在他的伤口边缘狠狠捏了一把，听到谢淮安疼得嘶了一声，让人既想怜惜又想欺侮。他开始有些理解主上了。这样的一个人不仅仅要供养在书房里研史论道，更应该豢养在卧室里，躺在床上、趴在案边，贴在窗前像个妓子一样挨操，求主上轻一些别叫守卫的阿茹听见了。北地的帐篷挨在一起，大家办事从不避讳，所以主上不但不理会只怕还嫌他不够大声，就更用力地凿他，而他只能咬着手臂忍耐。他咬的会不会就是这只受伤的手臂？</p>
+<p dir="auto">苏长林深深地望了他一眼，一只手揽着他的腰，另一只手向他下身探去，故意大声说给门外的铁秣武士听：“淮安大人，今天的任务不容有失，在你更衣前要先检查。”话音未落，他转动手指，径直插了两根进去。那里又热又紧，汁水淋漓，被他一搅就黏糊糊地往外流，连性器也颤巍巍抬起头，颇为色情。谢淮安却不发一语，挺直脊背沉默地忍受他的操弄，苏长林促狭一笑，又加了两根手指，一齐往他身体里捅，低声问：“这么湿，里面还留着昨晚主上射进去的东西？”</p>
+<p dir="auto">他这一下使了劲，几乎要把手掌也塞进去，谢淮安受不住，终于“啊”了一声，双臂环住苏长林的肩头，支撑住自己没有倒进苏长林怀里。他枕在自己的臂弯中，泥泞不堪的后穴逐渐被操出粘腻的水声，让房间内的空气都变得炽热。苏长林满意地弯曲手指在里面翻搅扣挖 ，听着谢淮安的喘息逐渐升高，是了，就是这样，先叫一声再羞耻地咬住手腕呜咽，哭着求他轻一点。可谢淮安并没有这么做。他主动夹紧腿骑在苏长林的小臂上摆腰，像一尾溺水的鱼在拍打地面，呻吟自然地流泻出来，既无谄媚也未压抑，脸上更不见半点羞涩愤懑，反倒是一副习以为常的神情，似乎在告诉苏长林这具身体已经不知道跟多少人欢好过，而他不过是其中平平无奇的一个。</p>
+<p dir="auto">平平无奇……</p>
+<p dir="auto">苏长林不悦地抿起嘴，模仿性交的节奏更加粗暴地抽插，仿佛狠狠塞进去的、被魅肉紧紧裹住的不是他的手指，而是他已经胀大的阴茎。仿佛他正在真正地占有谢淮安。他才不是什么无名小卒。他是苏长林。他杀死过杨储豪，重创过叶峥，把沈小青骗得团团转，连言凤山都被他玩弄于股掌之间，当然也可以把谢淮安操得神志不清，叫得整个宅子都听见。在不断进出中他感到谢淮安打了一记哆嗦。他立刻找到了那个点，先用握刀十年的手反复揉搓，在甬道一浪紧过一浪的吮咬中又改用指甲戳挖，压在他的手臂上的性器开始无规则地跳动，贴着他的身体也阵阵痉挛，预示着谢淮安已经被欲望掌控，在那一线顶端摇摇欲坠。</p>
+<p dir="auto">苏长林终于畅快地笑了，偏过头在谢淮安耳边吹气：“淮安大人怎么比花街的妓子还淫贱，稍一检查就爽成这样？”</p>
+<p dir="auto">呻吟陡然拔高，甬道骤然收紧，谢淮安前后同时到了，前精射在苏常长林的外衣上，泄出的浊液则混着铁秣王的余精，顺着苏长林的虎口往外淌，把两人都弄得狼狈不堪。直到高潮的余韵过去紧绷的身体松懈下来，苏长林才搂着谢淮安盈盈一握的腰把他安置回椅子上。外面那几个铁秣武士肯定都听到了这场艳事，即便他们不向主上报告，不消三刻也会传遍整个宅子。谢淮安趴在案上喘息，受伤的那只手枕着《岑氏关山录》，还在微微颤抖。先前苏长林端进来的热水已经凉了，他一边思忖该如何向主上交代，一边细细揉搓着每根指缝，不紧不慢地用毛巾擦干。</p>
+<p dir="auto">幸好去藏水川的路很长，足够他仔细盘算。</p>
+<br>
+<h1 data-heading="迹" dir="auto" id="h-迹">迹</h1>
+<blockquote dir="auto">
+<p> 凡有所遵循亦曰迹。凡有形可見者皆曰迹。</p>
+</blockquote>
+<p dir="auto">从延平门到住所，谢淮安一句话也没说过。</p>
+<p dir="auto">他坐在车里时顾玉骑马随在左右。他抱着白菀进门时顾玉的轮椅跟在身后。现在白菀的尸身就停在屋里，顾玉守在门口，谁也不敢进去打扰。谢淮安的书童先给叶峥使眼色，又巴巴地朝他望，显然想有个人能去劝劝，怎么劝呢，顾玉想，这世上最后一个能劝得动淮安的人，正在里面躺着。</p>
+<p dir="auto">五媚在他的授意下把他推进中堂，他拉了两次才取过谢淮安手里的白绢布交给五媚。五媚会意，接过去跪到白菀身边细细为她擦去额头的污泥和嘴角的血迹。</p>
+<p dir="auto">“她流了很多眼泪。”谢淮安喃喃道，声音飘飘荡荡的。顾玉不知道该怎么回答，只能握住谢淮安的手。被冬日的雨淋了一回，他的手很冷，指尖微微颤动，像停不下来的沙漏。“言凤山没有死，那他一定已经进城了。这里不安全。”他又说，望了一眼门外的叶峥和书童，“你们先去找龙叔，他会想办法安置你们。”书童似乎想争辩什么，被叶峥摇摇头拦住，两人交代了几句，沉默地照办了。白菀的院落一下子安静下来。</p>
+<p dir="auto">“要走一起走，你都说了这里不安全。”顾玉抢在谢淮安将视线转向他之前说。</p>
+<p dir="auto">“没打算赶你走。一别经年，我还想与故人叙叙旧。”</p>
+<p dir="auto">可分别时他们才十岁年纪，顾玉也从未上过太学，两人实在算不得故人。那时候的刘知自信果敢，锋芒毕露，眼睛里一股子机灵劲儿。而如今的谢淮安……顾玉一怔，如今的谢淮安如何？他想起昨夜与谢淮安初相逢，白刎虎背着他闪进藏兵巷一间堆满垃圾的小院，谢淮安与韩子凌已经升起焚烧的炉火，听见动静一齐回过身来。火光映照出谢淮安凛凛的目，饱满的唇，灰白的发和纤细的腰，映照出他不同寻常的美，让靠近他的人忍不住生出些非分之想。顾玉望着他们并肩而立，唤道：“子凌。”顿了顿又说，“白头儿。”淮安报以微微一笑。</p>
+<p dir="auto">有什么东西就在他心里和腿间同时滋长。当时如此，此刻亦然。</p>
+<p dir="auto">五媚帮白菀整理完仪容，心领神会地退出中堂带上门。她甫一离开，谢淮安就弯下身子封住顾玉的唇。“淮安？！”顾玉大吃一惊，阻住的话语却被谢淮安吃进嘴里，唇舌交错间撑在他胸膛上的那只手逐渐下探。如果他不是经验丰富，那就一定是天赋异禀。隔着裤子，他先是蜻蜓点水地撩拨，在顾玉的阳具苏醒后沿着轮廓不轻不重地套弄，还时不时揉捏双球，不多时就将顾玉催动得坚如磐石。他离开顾玉，跪下去解顾玉的裤子。</p>
+<p dir="auto">“淮安……？”见谢淮安不为所动，甚至前探身体似是要为他吹箫，顾玉压低了声音喝道：“白头儿！”</p>
+<p dir="auto">谢淮安抬眸，那张嘴还没含过他就已经鲜红欲滴了：“你不是想要这个吗。”</p>
+<p dir="auto">顾玉怎么忘记了，谢淮安聪明绝顶，洞悉人心，他心里那点隐秘的欲望早已被看穿。他当然想要，但还是按住谢淮安的手，一字一顿，郑重地问：“那你想要吗？”</p>
+<p dir="auto">谢淮安一怔，直视他的眼睛，回答：“我需要你，顾玉。”</p>
+<p dir="auto">他看起来是如此无助，又如此渴望，顾玉甚至顾不得去分辨这句话究竟是谢淮安的本意还是他的手段。他只觉得大脑嗡嗡作响，一把将谢淮安从地上拉起，转了半圈坐到自己的腿上，把他环进怀里。他的衣裤湿漉漉的，其下的皮肤和他的手一样冰凉，顾玉忍不住将整个脸贴上他的胸膛轻轻摩挲，动情呼唤他的名字。谢淮安也枕着顾玉的头顶，伸手抚摸着他的脸颊，同时小幅扭腰刺激他早已挺立的勃起，潮意隔着裤子濡下去，也不知是未干的雨水还是淮安身子里的水。顾玉再也忍耐不住，往上挺动起来。他不良于行，无法用大腿发力，只能以双手撑住把手胡乱用力，身下的轮椅发出一连串干涩的咯吱声。“嘘，嘘。别急。”谢淮安啄了啄他的额侧安抚道，“让我来。”</p>
+<p dir="auto">他起身以跨跪的姿势重新坐回顾玉身上，在他们之间留出足够宽衣解带的空间，脱下两人的裤子，顾玉沉甸甸的阴茎立刻跳进他的掌心，与他的挤压在一起。他的手依然冷，却很灵巧，看似随意懒洋洋的动作，让顾玉的柱身不住跳动，在他即将喷薄而出的当口，谢淮安捏住底部，抬起身体，引导他缓缓进入自己。</p>
+<p dir="auto">顾玉虽未成婚，却也有过不少露水姻缘，亦不乏擅专房事，与其中的佼佼者相比谢淮安也毫不逊色。他的穴紧致热情，会绞会吮，还没开始动作就咬得顾玉神情恍惚，仰倒在靠背上低吼着射了一次。他在谢淮安力道适中的肩部按摩中回过神来，才发现对方甚至还没硬。</p>
+<p dir="auto">“没关系。”谢淮安温柔一笑，“我说了让我来。”话音未落，他一手抚慰自己的性器，另一只手按着顾玉的肩膀上下摆动身体，顾玉也迎上去啜吸他的耳垂，舔舐他的脖颈，上下三处刺激令他很快呼吸急促起来，甬道不规则地绞紧松开。这才不多时，顾玉的那处竟然又开始抬头，在谢淮安体内快速伸展，将他填得满满当当，甚至在一次下坐时顶到了他的销魂处。谢淮安“啊”地一声僵了一瞬，旋即加快速度。他不再像刚才那般游刃有余，动作变得又猛又烈，全力追求起直达天际的那次爆发。</p>
+<p dir="auto">在快感浪潮的阵阵冲刷下，他终于恢复了些人气，皮肤烧了起来，但湿冷的上衣还裹在他身上，被情热蒸腾成了水汽。顾玉一边亲吻他的身体，一边扯开他的腰带，褪下他的衣物，将他从延平门的雨中剥离出来，腰间的淤青在他苍白的皮肤上分外醒目。</p>
+<p dir="auto">就在顾玉搭在他腰际的双手之下。</p>
+<p dir="auto">顾玉将手指覆上去，瞬间就明白了。所以之前有另一个人也曾享用这具身体，也是这样握着淮安的腰，听着淮安的呻吟，把自己一次一次送进去，一次一次射进去，才会留下这么深的痕迹。顾玉揽住谢淮安薄窄的腰，重新埋进他的胸膛，以牙尖扯磨他的右乳。那个人是谁？顾玉好奇得发疯，还有谁拥抱过他，占有过他，是叶峥？韩子凌？还是藏兵巷里某个幸运的无名之辈？</p>
+<p dir="auto">还有谁吻过他？</p>
+<p dir="auto">直到舌尖尝到了血腥气，顾玉的思绪才清晰过来，他怕弄疼了谢淮安，连忙放开他。可白头儿似是浑然不觉，仰起头死死撑住轮椅扶手不断起伏，喉咙深处溢出断断续续的呻吟。他太投入太紧绷了，目不转睛地盯着前方，羽睫之下隐隐有泪光闪烁，叫顾玉不禁怀疑跟他此生遭遇的一切相比，伤口带给他的这点疼痛或许还没有欢愉来得多。“顾玉。”他蜷紧了身体，终于泄了。</p>
+<p dir="auto">顾玉死死圈住谢淮安，紧随其后也到了，眼前是红肿的乳尖，耳旁是狂乱的心跳，谢淮安又喊一声，他才有了反应。</p>
+<p dir="auto">“言凤山回来了，再加上藏兵巷里的虎贲，他们集结起来，最想对付谁？”</p>
+<p dir="auto">谢淮安倚着他，声音还在颤抖，说的话却像盆冰水，浇熄了顾玉所有炽热的念头。顾玉是白头儿的故人，更是萧舞阳的镇北侯，一把对付言凤山的剑。那么谢淮安说他需要顾玉，究竟是需要顾玉将他的神魂短暂地带离此处，还是需要顾玉为他的复仇大局冲锋陷阵？</p>
+<p dir="auto">“我该进宫了。”他说。</p>
+<p dir="auto">谢淮安推着顾玉的轮椅走出房门。五媚已侍立在侧，她没有表现出任何异常，只在接过轮椅扶手时看了谢淮安一眼，欲言又止。她将顾玉引到院外，在白刎虎的帮助下送他上马。顾玉一勒缰绳，恢复成那个威风凛凛的将军。</p>
+<p dir="auto">“淮安。”他遥遥道别，“保重。”</p>
+<p dir="auto">谢淮安牵动嘴角，算是朝他笑了笑。</p>
+<p dir="auto">短暂的送别后谢淮安回到中堂，一寸一寸丈量着白菀身上的伤口，寻找她的死因。魂从云边来，体随黄土归。天地会在人身上留下痕迹。顾玉朝着宫城走道纵马疾驰，他也留给谢淮安一个痕迹，就在右乳前、靠近心脏的地方有个渗血的牙印，一个独属于顾玉的印记。从此时此刻至地老天荒。而后。</p>
+<p dir="auto">直到死亡的那天他们才再相见。</p>
+<br>
+<h1 data-heading="计" dir="auto" id="h-计">计</h1>
+<blockquote dir="auto">
+<p> 《玉篇》謀也。《廣韻》籌策也。</p>
+</blockquote>
+<p dir="auto">“从哪里开始就从哪里结束。”</p>
+<p dir="auto">外面火光摇曳、脚步声杂沓。韩子凌闩上门，跟随谢淮安的视线环视一圈，发觉慌乱之中他们躲进的竟是狄路的院子。在这个院子里他们曾经合谋杀害了狄路。也是在这个院子里他们曾经幕天席地地欢好。恐惧与刺激令他们激情澎湃，顾不得还有一具尸体等着他们处理，抵着粗糙的土墙就做起来，把谢淮安的背磨得通红。藏兵巷的街道杂乱，房屋密布，一点风吹草动就会有街坊邻里开窗查看。他们不敢闹出太大动静，却又忍不住更用力地追求欢愉，在一次次毫无章法的冲撞中谢淮安咬着他的肩膀泄了身。</p>
+<p dir="auto">故地重游，两人的处境倒比此前更差了些。</p>
+<p dir="auto">屋里还飘着酒香。为了遮掩尸体腐坏的气味，他们曾在狄路的屋子里打碎了几坛酒，让杀人藏尸变成了一场祭奠。可这香气却不是那时候留的。事后韩子凌寻机会又潜回这里，将狄路的骨灰收敛进酒坛子里。谢淮安甫一进屋就察觉了，韩子凌毫不意外，毕竟自长安城外凉亭初见，他便知道眼前之人无所不能。</p>
+<p dir="auto">那日隆冬，风雪稍停，他与谢淮安在亭中对弈一局，又听他说了一番话。一个只会写锦绣文章的酸书生，竟然莫名其妙就允了他的要求，心甘情愿为他改头换面，深入虎穴当暗桩，用做学问的手去收垃圾。韩子凌既感到不可思议，又觉得理所当然。只因说话之人是谢淮安。他在舌尖默默又念了一遍这个名字，谢淮安。能驱使任何人为他卖命、算无遗策的谢淮安。在这草木皆兵的藏兵巷里，他不但救出了被软禁的顾玉，还亲手给言凤山画下了一张绝命的过所。“只要拿着这张过所进城，他就会被跟踪、被埋伏。”谢淮安的笑容在黑暗中宛如鬼魅索命，“最后被杀死。”</p>
+<p dir="auto">虎贲还没搜到这里来，外面安静得可怕，韩子凌却听得心不在焉。他情不自禁地盯住谢淮安艳红的嘴唇，一开始他是为了给废帝谋条生路才趟进这趟浑水，此时此刻心里想的却是绝不能让谢淮安死在这里。这样可不行啊韩子凌，如此朝秦暮楚，如此……</p>
+<p dir="auto">见异思迁。</p>
+<p dir="auto">他一个箭步迈上前去衔住谢淮安的唇。谢淮安吃了一惊，本能地按着他的胸膛往后推，手上却不甚用力，好像对这种事早已习以为常。最初的错愕过后，谢淮安很快张开嘴热情地回应着，他一定是敏锐地感觉到了什么，才会欣然接受韩子凌的逾矩之举，以韩子凌前所未见的方式与他唇舌交缠，引他把自己推向床沿。狄路的床是张土炕，上头铺着木板，硌得人皮肉生疼，但那也不会比泥墙更不舒服了。谢淮安躺在上面，清凛凛地望着韩子凌，等待他做出决定。还有什么可决定的，牡丹花下死，做鬼也风流。</p>
+<p dir="auto">韩子凌褪下两人的亵裤，草草扩张几下就迫不及待地往里闯。谢淮安尚未准备好，他的阳具也不甚坚挺，因此进去得很是艰难，被穴口一缴就几乎要软下去。谢淮安手肘支床，半撑起身子找到韩子凌的性器，熟练地抚慰，道：“慢点，没关系。”韩子凌却慢不下来，他们没多少时间了，他只顾一遍又一遍往里送，直到终于全部硬起来，完全埋进去，被温软的甬道层层包裹。他长长舒了口气，抬眼来看谢淮安，只见凤凰儿正扭过头，蹙眉闭眼，隐约还咬紧牙，一望便知他还没从这场情事中尝得多少滋味。韩子凌怕他疼了，抚摸他的脸颊等了少顷，等到他的身体不那么紧绷，这才开始小幅挺进，研磨内壁。谢淮安被他带得前后摇动，咬着下唇轻轻嗯了一声。这声闷哼听在韩子凌耳中便是鼓励，顿时抖擞精神使上加倍力气，在谢淮安体内纵横驰骋。</p>
+<p dir="auto">“西南角的出口离此处只余一百步。可只要我们一动起来，就会被发现。”韩子凌突然说。他摸索片刻找到谢淮安的敏感处，全力攻伐，竟惹得谢淮安断断续续哭起来，豆大的泪珠自眼角滚出落入鬓间。可这眼泪当真是由于情欲汹涌难以自抑，还是因为他想到了走完那一百步要付出的代价？韩子凌心知肚明。“我们两个没办法一起走。我从前门出去，引走虎贲。”他抬手拍了拍身侧的窗栏，“这扇窗户可以通向后面那条街，你就从这里走。”</p>
+<p dir="auto">谢淮安抓住韩子凌的手臂，摇摇头：“我去引开虎贲，他们不会杀我。”</p>
+<p dir="auto">“那你刚才为什么让那个白刎虎去骗顾玉？”他抬起谢淮安的腿，以快感封住了他的异议，“你心里清楚有些事只能顾玉去做。同样道理，言凤山只能你去杀，虎贲只能你去覆灭，你不能折在这条乱巷里。你若觉得对不起我就活着出去，替我报仇，你若日后成了拨乱反正的大功臣，还可以把我写进史书里……”</p>
+<p dir="auto">他将全身的重量反复压下去，痴痴地望着谢淮安在自己身下面颊绯红，以臂掩面，削瘦的身体扭转颤抖，似在躲避什么又似在寻求什么，让韩子凌忘记了接下去要说的话，只想把最后的自己都留给他。而后谢淮安就会含着他的精液，沿着他搭好的路爬上坊墙，离开藏兵巷。韩子凌没来由地笑了。他会快步走过西南面人迹罕至的小巷，他没法跑动，否则就会有浊液自内流出，濡湿亵裤，黏腻地缠在腿上。他会觉得羞耻吗？抑或不耐烦？韩子凌紧握谢淮安的腰，力道足以在那里留下青紫的淤青，他重重地、不停歇地捅进去，身体的欢愉几乎让他停止思考，又让他忍不住思考。不住思考。</p>
+<p dir="auto">今夜之后他还会想起我吗？</p>
+<p dir="auto">心念至此，他把自己所有一切都射进谢淮安的身体深处。</p>
+<p dir="auto">“再等等，子凌，再等一等。”谢淮安一边喘息一边祈求，灰白的头发凌乱地半散着，有几缕贴在他汗津津的脸上，眼眸里的水汽被月光映照得格外透亮。他弓起背脊多次痉挛，尽头涌出好几股热液，却仍执拗地拉扯韩子凌的臀部不允许他离开，收紧软绵绵的身体挽留他，想他帮他重整旗鼓，再做一次、许多次，做到顾玉的援兵抵达。</p>
+<p dir="auto">顷刻之间，怜惜之情如潮水般漫过韩子凌的心间。他意识到即便身处高潮，谢淮安所思所想依然是怎么把这局谋下去，怎么以最小的筹码博最大的利益，怎么守住韩子凌的命；意识到他的身体、他的情欲、他泫然欲泣楚楚可怜的模样，无一不是他达成目的的武器。</p>
+<p dir="auto">虎贲的火把来了又去，韩子凌倾身吻去他脸上的泪。</p>
+<p dir="auto">“别哭了淮安兄。”他柔声安慰，“等你大功告成之日，为我奠一杯庆功酒，足矣。”</p>
+<br>
+<h1 data-heading="饥" dir="auto" id="h-饥">饥</h1>
+<blockquote dir="auto">
+<p> 《玉篇》餓也。</p>
+</blockquote>
+<p dir="auto">萧文敬跪在墙边，细细舔过谢淮安的性器，心中祈祷他的哥哥千万别在这时候醒过来。</p>
+<p dir="auto">刚坐上龙椅那会儿萧文敬曾纳过一位美人，是言凤山送来的解语花，温柔小意，很得他欢心。没几日消息传到了萧武阳的耳朵里，竟厚颜无耻地把人索去，腻了又扔在一边，并不珍惜。萧文敬如今想通了，大哥是不希望自己由此被言凤山拿捏。其实言凤山拿捏他何须通过一位美人，但他一度为此事惶惶不安，夜不能寐。他从小敬畏这位兄长，后又因得位不正，总害怕萧武阳会寻机抢夺他拥有的一切。而此刻，他没来由地害怕萧武阳也会来抢夺谢淮安。</p>
+<p dir="auto">他一口气将那物吞到底，收紧喉咙，强忍干呕，讨好地按摩冠部，立刻有一只微凉的手插进他的发髻，扣住他的后脑下按。萧文敬知道这代表谢淮安很满意他的侍奉，顿时心花怒放，像只被夸奖的小犬，神情虔诚地将主人那处吮得啧啧作响。但主人的注意力并不在他身上。谢淮安扭身朝后，另一只手捧着叶峥的脸颊向他索吻，腰肢前后摆动，在萧文敬嘴里抽插的同时隔着衣物磨蹭叶峥的勃起，喘息着催促道：“进来。”</p>
+<p dir="auto">“你会受伤的。”叶峥坚持先帮他准备。</p>
+<p dir="auto">谢淮安在他手上急切地扭动：“已经湿了，快点进来吧。”此话不假，他被萧文敬吸得情欲翻涌，甬道已经泥泞不堪，只是未经扩张，依旧紧致非常。因此叶峥不依不饶，硬要照往例先一指后两指，贯穿张合。如此前后夹击，待他的后穴足够松弛容纳另一个男人时，前面也不住跳动，堪堪就要到了。</p>
+<p dir="auto">谢淮安屏住呼吸，按住萧文敬的额头将他推远了些，叶峥的东西却恰在此时楔进来，一口气闯进他身体深处，将他重新顶回萧文敬的嘴里。“啊……”他弯下腰，哑着嗓子先射了一回，被萧文敬全数咽下。废帝没给他喘息的机会，配合蠕动的喉舌，双手套弄吃不进去的柱身，揉搓肿胀的睾丸，持续刺激他那副犹在颤栗的躯壳。与前面不断累积的快乐相比，叶峥却只安静地埋在他里面，贴着他后背，揽住他的腰，教他不至于因为腿软而跪下去。</p>
+<p dir="auto">“叶峥，叶峥。”谢淮安毫不掩饰自己的欲求，“你动一下。”叶峥的耐心等待并没有让谢淮安放松下来，因高潮收紧的蜜穴反而令他的器物更加勃发，每一次退出与挤入都格外艰难，也格外满足。不用打圈、不用碾磨、不用特意做什么，他就能全部照顾到谢淮安内壁的敏感处，把谢淮安操得摇摇晃晃，扶着墙都几乎站不稳身子，只能弯下腰去撑在萧文敬的肩膀上。</p>
+<p dir="auto">但他尤嫌不足，摇着腰一边往前送一边向后吃，频频让叶峥再深些。萧文敬觉得谢淮安不一样了，他肯定叶峥也有同感。从前在汤水巷隐居时谢淮安偶尔也会找他们纾解欲望，叶峥的动作向来温柔，萧文敬则对谢淮安又敬又怕，从不造次，只敢学着从前宫女宫妃伺候自己的样子，用手或嘴帮他泄出来。他喜欢被郑重对待。可今天的谢淮安却急不可耐，他像是正在被梦魇追赶着，迫切而淫荡地晃动腰身，需要男人的精液填满他饥饿的身心。他被操得又酥又软，叶峥仍然紧紧搂着他，像是要把他揉进骨头里，只有臀部会短暂离开他，随即用力撞回去，再度勃起的阴茎配合肉体拍打的节奏，戳得萧文敬无法呼吸，止不住发出呜呜嗯嗯的声响。</p>
+<p dir="auto">从前萧文敬在言凤山手下讨生活时惯会察言观色，后来把这套手段用在谢淮安身上还一度引得叶峥不痛快，没少挨白眼黑手。天地良心，他只是被迫来加入这个家的。现在他敏锐地察觉到谢淮安小腹绷紧抽搐，腿根也一并哆嗦，交合处断断续续有淫水往下流，眼看又要被叶峥操射了。要是他表现得再好一些，是不是也能得到主人的允许，埋进主人温暖多汁的身体里，被主人榨出龙子龙孙？他吐出主人的灼热捏住根部，阳物在他手掌间不自然地抽动，现在主人能不能高潮就是他萧文敬说了算了。</p>
+<p dir="auto">萧文敬站起身，他不敢去吻谢淮安，也不敢咬他嘬他，只敢用嘴唇轻轻拉扯他的耳垂，劝慰道：“再忍一会。”他用空余的那只手拉开谢淮安的衣袴露出漂亮的蝴蝶骨，叶峥立刻扯下另一边，两人配合默契地把谢淮安剥得一丝不挂。他原本就清减，月余不见更是瘦得厉害，脊骨嶙峋，像一条苏醒的蜈蚣在皮肤底下爬行，被叶峥一舔便阵阵战栗。萧文敬从前面贴上去，隔着裤子将自己胀痛的阴茎与谢淮安的按压在一处用掌心撸动，粗糙的麻布料把谢淮安摩擦得又疼又爽，仰起头准备迎接天堂。但萧文敬再次握紧他的性器，抵住铃口，甚至稍稍后撤臀部，引诱谢淮安不由自主地挺腰向前追逐。</p>
+<p dir="auto">“张墨……”谢淮安喉咙干涩，终于咬牙切齿地喊了他的名字，不是这个名字。萧文敬把脸埋进谢淮安的肩窝安抚地轻蹭，等他从极限的边缘稍微退回来一些，立刻再度刺激他不堪重负的性器，令他在高潮的边缘起起伏伏。欢愉的海潮反复将他吞没，后穴不止歇地痉挛收缩，把身后的叶峥夹得把持不住，进出的动作变得随心所欲，节奏也混乱不堪，握着他的胯部又急又重地使用他的身体，他不得不踮起脚尖才没有被顶离地面。他已经失了神智，胡乱叫喊两人的名字，又要他们用力点，再用力点。萧文敬真的希望他哥千万、千万不要在这个时候醒来。</p>
+<p dir="auto">阵阵呻吟忽地停了。高潮中的甬道猛烈抽动，微启的口唇却没有呼吸，谢淮安就这样僵了片刻，绞紧的下身猛然泄出一股热流。他再也支撑不住，神情恍惚地软进萧文敬胸口，喃喃说：“你总算来了。”</p>
+<p dir="auto">萧文敬大惊失色地朝萧武阳休养的里屋张望，里面毫无动静。他先松了口气，对上叶峥不解的目光，立刻又想，那是谁来了？藏水川里住的都是落难人，房子造得又小又简陋，有些甚至由沉船改造。他们这间木屋亦是如此，摆下一张桌子两条板凳后就只够转身的空隙，他前前后后巡视数回，屋里哪有第四个人的影子？叶峥忧心忡忡地拔出阳具，谢淮安在萧文敬的怀中抖了抖，声音发颤：“还不够……再做一次。”两人交换了一个眼神，半抱半架地将谢淮安安置到桌案上，萧文敬解开亵裤才刚站到他两腿之间，他立刻张开腿环住萧文敬，软绵绵地勾住他的腰背，同时侧过头去寻找叶峥，朝他张开艳红的嘴：“用这里。”</p>
+<p dir="auto">之后他们不知又做了多少次。藏水川不分昼夜，他们对时间的感知变得很模糊，只知道谢淮安里里外外都湿透了，灌满的精液被一次次空虚的翕张挤出穴口，在腿根下的桌面积了一洼水。可饥渴的身子还是不满足，前面明明什么都射不出来了，后面依然不知疲倦地绞缩。他颓然地摆着腰，神情怔愣，歪着头望着门口的方向，好像神魂已经去往远方。叶峥还在吻他，抚摸他的面孔想要将他唤醒。而萧文敬能做的，只是在他启程时递上一盏灯，帮他照亮无尽的前路。</p>
+<br>
+<h1 data-heading="忌" dir="auto" id="h-忌">忌</h1>
+<blockquote dir="auto">
+<p> 《說文》憎惡也。《註》怨也。</p>
+</blockquote>
+<p dir="auto">佚之狐此人，徒有虚名。不但治不好言凤山，答应了要帮他搭一架轮椅也没办到，言凤山只好枯坐在医馆的库房里数日子，第八天，他终于等来了谢淮安。</p>
+<p dir="auto">谢淮安看起来比春分那夜瘦了些，神情疲惫，想必这些时日的遭遇令他耗尽心血。他关了门，一边拉开系带一边快步走到言凤山面前，逆着光，居高临下地俯视他。言凤山也不客气，长臂一伸揽着他的腰埋进他温软的小腹，吸他身上皂角的香气。</p>
+<p dir="auto">“动作快些，小青还在等我。”</p>
+<p dir="auto">说话间他已经分开腿跪上长椅，裤子层层叠叠落在他膝头，等言凤山一解出性器就坐上去，两件器物贴在一起挤在他们中间摩擦数个来回。言凤山趁机摸到谢淮安的后穴，在穴口象征性地揉了几下，插了一根手指进去。里面还很干涩，却非常热情，蠕动着欢迎他的入侵。言凤山见过他耽于情欲的样子，他会哭，会失神，会痉挛，会不规则的绞紧，会胡乱喊叫，会向空中伸出手，抓住不存在的救命稻草。这些都不是他现在的样子。他摆腰的动作淫荡却一丝不苟，身体收缩的节奏有规律可循，他急不可耐地扶着言凤山的利刃坐下去，看似意乱情迷。不知有多少人被他这副模样欺骗过，可言凤山知道他很清醒，正因为清醒才需要去追逐身体的欢愉。</p>
+<p dir="auto">白头儿已经疯了，白莞死后他就疯了。言凤山理解那种感受。只有高潮的恍惚能让他短暂地忘记痛苦，那种铺天盖地、令人窒息的，痛苦。在东躲西藏的那一个月里，他需要的不仅仅是一片遮头瓦，还有一样足以充盈他空虚身心的东西。玄都观的庙祝正好两者兼备。谢淮安对言凤山说过的淫言浪语也对庙祝说过，与言凤山做过的床笫之事也与庙祝做过，但言凤山并不介意，谢淮安经验丰富，他言凤山也不遑多让，在房事上总有许多法子可以折磨他。何况这庙祝早已成了渭水里的一具浮尸。</p>
+<p dir="auto">言凤山握着谢淮安的胯有控制地往下放，故意进入得很慢，一点一点挤开内壁，一点一点填满后穴，所过之处不留丁点空隙。及至底部，他又猛地将人抬起，感受到内壁在他离开时迅速回复原位，又在他下一次缓慢进入时被顶开。不知不觉间谢淮安的长腿已经缠上言凤山的腰，微微摇着胯，帮助入体之物找到自己的销魂处。持续的戳弄令谢淮安的呼吸变得时断时续，下面也湿得厉害，但他闭着眼，蹙眉抿唇的样子又似是在遭受酷刑，甚是迷人。他容貌昳丽，身材纤颀，头脑聪慧，但是最令言凤山着迷的是他如此这般冷着脸主动索求的样子。</p>
+<p dir="auto">谢淮安自投罗网的那三日，只要言凤山回到住处，白头儿就会悄无声息地跟上去，窸窸窣窣脱了衣服，裸身赤脚走过去求欢。言凤山把他抱上桌案，操进高相送来的奏折里。他们如同发情的野兽，整日整夜翻云覆雨，谢淮安的肚腹被射得微微鼓起，轻轻一按浊液就源源不断从洞里流出来，将朝廷大事洇得字迹模糊。</p>
+<p dir="auto">“我鸠占鹊巢，住进刘理的院子，还操了她的哥哥。她若泉下有知，”言凤山摩挲他的小腹，微微一笑，“你说，她该有什么反应？”</p>
+<p dir="auto">谢淮安不说话，瘫在白菀曾经喝茶逗猫的地方，因高潮的余韵在夜风中不断痉挛，言凤山怕他受凉为他盖了件大氅，他却浑然不觉，越过言凤山的肩膀怔怔地凝视墙角那块草地，似乎那里藏了件无价之宝。短短三天里他多次识海混沌灵肉分离，甚至在极乐之际无来由地自言自语，连陈芝英见了都忍不住担忧。后来他说他能看到死去的白菀。他已经疯了。</p>
+<p dir="auto">谢淮安摇动身体有节奏地厮磨，双臂也攀上言凤山的肩头，勾起的脚跟不轻不重地踢了踢他的背算是催促，言凤山会意，从后面托住谢淮安的双臀攻势愈急。他的右腹隐隐作痛，大概是伤口又裂开了，佚之狐真是个庸医，这点伤都治不好。言凤山在心里怒骂一声，明知道华佗再世也没本事从谢淮安的诛心局里把他治好。此刻他顾不了这许多，凑近谢淮安的脖颈往他衣领里拱，在他红痕遍布的身体上留下新的吻痕。白头儿皮肤娇嫩，折子也能把他硌出道道淤痕，此前种种激情的痕迹更是触目惊心。</p>
+<p dir="auto">“这几日你去了何处？”言凤山的声音闷在他的胸膛中。</p>
+<p dir="auto">“向铁秣王投诚。”</p>
+<p dir="auto">言凤山反复吮吸他右肩一处已存在的咬痕：“所以这是铁秣王留下的？”</p>
+<p dir="auto">谢淮安两颊绯红，神情却冷冽：“无论是谁留下的，反正都要死。”</p>
+<p dir="auto">言凤山哈哈大笑，边笑边咳血。“所以我也要死。”</p>
+<p dir="auto">谢淮安睨他一眼并不说话，那张脸上明明白白写着：不然呢？人却主动靠上前吻他，粗暴地将他嘴里的腥气都吮了去。言凤山知道他恨不得喝他的血啖他的肉，实际却骑在他身上流着水吐纳他的阳具。怎么不算世事无常。</p>
+<p dir="auto">“你现在就可以杀我。”他朝身边的长刀努努嘴，谢淮安故意夹紧的后穴立刻令他一阵头晕目眩。</p>
+<p dir="auto">“这把刀还有别的用处。”白头儿不再甘心被他掌控节奏，一边说一边挣扎着主动起伏，不断缠裹挤压的内壁里渐渐泄出淫液，濡湿了交合处的衣裤，“刘家与你永不和解。但我要留着你的命，明日为长安血战一场。”他下面绞得厉害，愤恨地掰着言凤山的脸面对自己，指节泛白，“你不想走出二十五年前的谷仓吗？”</p>
+<p dir="auto">言凤山浑身战栗，说不清是因为白头儿的话，还是因为抽动的阴茎。他配合谢淮安下落的节奏骤然往上送胯，将谢淮安顶得阖目弓背，脚趾蜷缩，终于伸长了脖子含含糊糊地呻吟起来。</p>
+<p dir="auto">“那里。用力。”</p>
+<p dir="auto">言凤山自然知道是哪里。他对身上人的敏感点、喜欢的体位、习惯的节奏都了如指掌。他迎合着谢淮安的索取，用自己滚烫粗长的巨物疾风骤雨般撞进去，不容彼此喘息，最终在一次用尽全力的插入后释放在谢淮安身体深处。几乎在同时，谢淮安也被猛烈的高潮席卷。他牙关紧咬，眦目欲裂，梗直的脖颈间青筋毕露，从胸腔里发出嘶哑的低吟。任谁见了这副仿若杀人的模样都要胆战心惊。但言凤山不一样，反而就着这个姿势将他圈进怀里，谢淮安也不抗拒，由着他抚慰自己不住痉挛的身体，似是一对痴缠的情人。他们安静了片刻，彼此心知肚明。言凤山是不一样的。谢淮安是因为他才变成疯子的。言凤山静静地笑了。</p>
+<p dir="auto">日头逐渐西移，阳光从高窗射进屋里，目之所及均被镀上一层懒洋洋的金光。无人提起沈小青。谢淮安转头望着言凤山的刀：“磨好了？”</p>
+<p dir="auto">“明日何时动手。以何为号？”</p>
+<p dir="auto">“申时。”谢淮安撑着言凤山的前胸坐直身。他浑身酸软，尚不餍足，几乎没怎么停歇就摆臀催促言凤山再来一次，春情荡漾跨坐在他身上前后摇摆。“都安排妥当了。”</p>
+<p dir="auto">言凤山却不配合，反而伸手扶住他的头，用拇指拭去不知何时溢出他眼角的泪。</p>
+<p dir="auto">“怎么？不行了？”谢淮安被他突如其来的柔情蜜意惹恼了，打开他的手往他侧腹的伤口狠狠按下去，温热的液体立刻涌上来，将他的手染得鲜血淋漓。他旋即一愣，抬起手神色晦暗地看了半晌，才轻声骂道：“废物。”也不知他是在骂言凤山还是在骂佚之狐。以如此残躯，言凤山是断然杀不了铁秣王的，他还要再谋一局，确保明日万无一失。</p>
+<p dir="auto">思忖间言凤山忽然道：“白头儿，你真能看到刘理吗？”</p>
+<p dir="auto">谢淮安闻言一怔，听得言凤山又问，“还是为了杀我编的瞎话？”</p>
+<p dir="auto">“能。”谢淮安将头转往门口，神情渐渐柔软。“只要我想念她。”他目光从门旁移动到桌边，似乎白菀正绕过桌子向他们走来。“她说今天去了市集，吹笛老人不在。”他不再理睬言凤山，恍恍惚惚地对着妹妹笑了笑，“她说在街上看到铁秣人带着刀，让我这几天别出门。她说，”他突然顿住，脸色一变，刹那落下泪来。</p>
+<p dir="auto">“对不起，对不起，都是哥哥的错。”言凤山从未见过他哭得如此涕泪俱下，含糊不清地道歉，“是哥哥不好。是哥哥不好。”</p>
+<p dir="auto">他浑浑噩噩直起身离开言凤山的性器，衣衫不整跌跌撞撞往门外走去。</p>
+<p dir="auto">她说，哥哥，为什么你要跟仇人做这种事？</p>
+<br>
+<h1 data-heading="祭" dir="auto" id="h-祭">祭</h1>
+<blockquote dir="auto">
+<p> 《說文》祭祀也。</p>
+</blockquote>
+<p dir="auto">刘知天生过目不忘。</p>
+<p dir="auto">他记得四岁那年在院子里玩耍，捡了根树枝学着大人的样子挥舞，不小心伤了脸，右眼下至今还有个小小的伤疤。他记得三岁那年除夕，第一次握笔就写了个歪歪扭扭的福字，父母叔叔都不嫌弃，自豪地贴到门上。他甚至记得不到一岁前后奶妈喂他米糕，吹得不够凉烫伤了他的嘴，他还不怎么会说话，只知道哇哇哭。</p>
+<p dir="auto">但是那些开蒙之前的回忆里都没有父亲的首徒言凤山，仿佛这个人故意被他遗忘了。也许在他哭时言凤山哄过他，也许在他写字时言凤山帮他铺过纸，也许在他挥舞树枝时言凤山教过他架势。这个面目模糊的师兄也许以前也疼过他，可他能记得的，对言凤山说的第一句话是“孔子言「吾尝终日不食、终夜不寝以思，无益，不如学也」。”</p>
+<p dir="auto">言凤山曾是父亲手下最勇猛的武士，后来是帝国最擅权术之人。每每夜半惊梦，刘知也会想，如果当年没有学孙仲谋劝学，也许刘家不会遭此灭顶之祸。</p>
+<p dir="auto">谢淮安睁开眼，首先闻到的是陈年稻谷腐败的霉味。失血令他呼吸绵软，浑身冰凉，前尘往事纷至沓来。他拉上谷仓的门，定了定心神，模糊的视野里，地上的两具尸体其中之一动了动，艰难地站起身。铁秣王还活着，那想必言凤山已经死了。谢淮安素来擅长驱狼吞虎的计谋，曾经蒲逆川就被他拿来对付过刘子言，都是杀父仇人，谁生谁死都是他赢。今日亦是如此。言凤山死了，死了最好。</p>
+<p dir="auto">他所有的痛苦都拜言凤山所赐，今日的样子亦是被言凤山塑造，他们互相诛心也联手抗敌，给对方极乐，因对方赴死。恩怨两清。谢淮安遥遥地望着言凤山的尸体，没来由地想，真是好笑。</p>
+<p dir="auto">很快，他们就要埋骨在一处了。</p>
+<div class="pn"><a href="../notes/%E5%88%9B%E4%BD%9C__%E9%A1%BB%E8%87%BE%E8%B7%B3%E8%B7%83.html">← 上一篇：须臾跳跃</a><a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">↑ 回到顶部</a><a href="../notes/%E5%88%9B%E4%BD%9C__%E5%BD%92%E5%B1%B1.html">下一篇：归山 →</a></div>
+</main>
+<script>
+document.querySelectorAll('[data-rand]').forEach(box => {
+  const items = [...box.querySelectorAll('.cards > .card, ul > li, tr.item')];
+  const draw = () => {
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    items.forEach((x, i) => { x.hidden = i >= Number(box.dataset.rand); x.parentNode.appendChild(x); });
+  };
+  box.querySelector('button').onclick = draw;
+  draw();
+});
+(function(){var links=[].slice.call(document.querySelectorAll('.outline a'));if(!links.length)return;
+var heads=links.map(function(a){return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));});
+function upd(){var cur=-1;for(var i=0;i<heads.length;i++){if(heads[i]&&heads[i].getBoundingClientRect().top<=120)cur=i;}
+links.forEach(function(a,i){a.classList.toggle('cur',i===cur);});
+if(cur>=0){var a=links[cur],c=a.parentNode;if(a.offsetTop<c.scrollTop)c.scrollTop=Math.max(0,a.offsetTop-8);else if(a.offsetTop+a.offsetHeight>c.scrollTop+c.clientHeight)c.scrollTop=a.offsetTop+a.offsetHeight-c.clientHeight+8;}}
+window.addEventListener('scroll',upd,{passive:true});upd();})();
+document.querySelectorAll('.outline a').forEach(a => a.addEventListener('click', () => { const m = document.getElementById('menu'); if (m) m.checked = false; }));
+</script>
+<script>const P = "../";
+(function(){
+var q=document.getElementById('q');if(!q)return;
+var body=document.getElementById('navbody'),box=document.getElementById('results'),loading=false;
+function load(){if(loading)return;loading=true;var s=document.createElement('script');s.src=P+'search-data.js';
+s.onload=function(){run();};s.onerror=function(){loading=false;box.textContent='搜索数据加载失败';};document.head.appendChild(s);}
+function mk(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function hl(parent,text,term){var i=text.toLowerCase().indexOf(term);
+if(i<0){parent.appendChild(document.createTextNode(text));return;}
+parent.appendChild(document.createTextNode(text.slice(0,i)));parent.appendChild(mk('mark',null,text.slice(i,i+term.length)));
+parent.appendChild(document.createTextNode(text.slice(i+term.length)));}
+function cut(text,term){var i=text.toLowerCase().indexOf(term);if(text.length<=44||i<0)return text.slice(0,60);
+var s=Math.max(0,i-12);return (s?'…':'')+text.slice(s,s+44)+(s+44<text.length?'…':'');}
+function find(e,t){var i;
+if(e.t.toLowerCase().indexOf(t)>=0)return['标题',e.t,0,t];
+for(i=0;i<e.a.length;i++)if(e.a[i].toLowerCase().indexOf(t)>=0)return['别名',e.a[i],1,t];
+for(i=0;i<e.p.length;i++)if(e.p[i][1].toLowerCase().indexOf(t)>=0)return['属性 '+e.p[i][0],e.p[i][1],2,t];
+for(i=0;i<e.o.length;i++)if(e.o[i][0].toLowerCase().indexOf(t)>=0)return['链接到',e.o[i][0],3,t,e.o[i][1]];
+for(i=0;i<e.b.length;i++)if(e.b[i][0].toLowerCase().indexOf(t)>=0)return['被链接',e.b[i][0],4,t,e.b[i][1]];
+return null;}
+function run(){
+var raw=q.value.trim().toLowerCase();
+if(!raw){box.hidden=true;body.hidden=false;return;}
+body.hidden=true;box.hidden=false;
+if(!window.__SEARCH){box.textContent='正在加载…';load();return;}
+var terms=raw.split(/\s+/),out=[];
+window.__SEARCH.forEach(function(e){var hits=[];
+for(var k=0;k<terms.length;k++){var h=find(e,terms[k]);if(!h)return;hits.push(h);}
+out.push({e:e,hit:hits[0],rank:Math.min.apply(null,hits.map(function(h){return h[2];}))});});
+out.sort(function(a,b){return a.rank-b.rank||a.e.t.localeCompare(b.e.t,'zh-CN');});
+box.textContent='';
+if(!out.length){box.appendChild(mk('p','none','没有找到结果'));return;}
+var nav=q.parentNode,mobile=window.matchMedia&&window.matchMedia('(max-width:900px)').matches;
+var items=out.slice(0,50).map(function(r){var a=mk('a');a.href=P+r.e.u;a.appendChild(mk('span','t'));
+if(r.hit[0]==='标题')hl(a.firstChild,r.e.t,r.hit[3]);else a.firstChild.textContent=r.e.t;
+if(r.hit[0]!=='标题'){var s=mk('small'),un=r.hit.length>4&&r.hit[4]===0;
+s.appendChild(document.createTextNode(r.hit[0]+'：'));hl(s,cut(r.hit[1],r.hit[3]),r.hit[3]);
+if(un){s.appendChild(document.createTextNode('（未导出）'));s.className='un';}a.appendChild(s);}
+return a;});
+var more=mk('a','all');more.href=P+'search.html?q='+encodeURIComponent(q.value.trim());
+items.forEach(function(a){box.appendChild(a);});
+function foot(){var n=out.length-items.length;if(n>0){more.textContent='还有 '+n+' 条，查看全部 →';if(!more.parentNode)box.appendChild(more);}else if(more.parentNode)box.removeChild(more);}
+foot();
+if(mobile){while(items.length>6){box.removeChild(items.pop());}foot();}
+else{while(items.length>1&&box.scrollHeight>box.clientHeight+1){box.removeChild(items.pop());foot();}}}
+q.addEventListener('keydown',function(e){if(e.key==='Enter'&&q.value.trim())location.href=P+'search.html?q='+encodeURIComponent(q.value.trim());});
+q.addEventListener('input',run);
+q.addEventListener('focus',function(){if(!window.__SEARCH)load();});
+q.addEventListener('keydown',function(e){if(e.key==='Escape'){q.value='';run();}});
+box.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a')){var m=document.getElementById('menu');if(m)m.checked=false;}});
+})();</script>
+</body></html>

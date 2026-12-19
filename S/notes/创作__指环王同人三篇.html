@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>指环王同人三篇 - S.</title>
+<style>
+:root{color-scheme:light dark}
+body{max-width:70em;margin:0 auto;padding:24px;font:16px/1.8 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.rand{border:1px solid #8884;border-radius:12px;padding:16px 20px;margin:16px 0}
+.rand-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.rand-head small{font-weight:400;font-size:13px;opacity:.6;margin-left:6px}
+.rand-head button{flex:none;font:inherit;font-size:13px;color:inherit;background:transparent;border:1px solid #8886;border-radius:999px;padding:3px 14px;cursor:pointer}
+.rand-head button:hover{background:#8882}
+.chips ul{list-style:none;margin:0;padding:0;line-height:2}
+.chips li{display:inline;padding:0}.chips li+li::before{content:"·";margin:0 10px;opacity:.5}
+.chips li a{white-space:nowrap;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:4px}
+.chips li a:hover{text-decoration-color:currentColor}
+a{color:#2f7f79;text-underline-offset:3px}img{max-width:100%;height:auto}
+pre{overflow:auto;padding:12px;border:1px solid #8886}
+table{display:block;overflow:auto;border-collapse:collapse}td,th{border:0;border-bottom:1px solid #8883;padding:6px 12px;text-align:left}
+th{border-bottom:1px solid #8886;font-weight:600}tr:nth-child(even) td{background:#8881}
+table.bhx{display:table;min-width:100%;overflow-wrap:normal}.scroll{overflow:auto}
+blockquote{margin-left:0;padding-left:16px;border-left:3px solid #8886}
+.cards{display:grid;gap:16px}.card{color:inherit;text-decoration:none}
+.box{display:block;height:100%;box-sizing:border-box;border:1px solid #8886;border-radius:8px;padding:16px}
+.card{position:relative}.cover{position:absolute;inset:0}.card a.prop{position:relative;z-index:1}.card:has(.cover:hover) .box{border-color:currentColor}.box b,.box small,.box span{display:block}.box small{opacity:.65;margin-top:8px}
+.callout{--c:rgb(0,110,220);margin:16px 0;padding:12px 16px;border-radius:6px;background:color-mix(in srgb,var(--c) 10%,transparent)}
+.callout[data-callout="note"],.callout[data-callout="info"],.callout[data-callout="todo"]{--c:rgb(0,110,220)}
+.callout[data-callout="abstract"],.callout[data-callout="summary"],.callout[data-callout="tldr"],.callout[data-callout="tip"],.callout[data-callout="hint"],.callout[data-callout="important"]{--c:rgb(0,170,170)}
+.callout[data-callout="success"],.callout[data-callout="check"],.callout[data-callout="done"]{--c:rgb(20,150,70)}
+.callout[data-callout="question"],.callout[data-callout="help"],.callout[data-callout="faq"],.callout[data-callout="warning"],.callout[data-callout="caution"],.callout[data-callout="attention"]{--c:rgb(220,120,0)}
+.callout[data-callout="failure"],.callout[data-callout="fail"],.callout[data-callout="missing"],.callout[data-callout="danger"],.callout[data-callout="error"],.callout[data-callout="bug"]{--c:rgb(220,50,60)}
+.callout[data-callout="example"]{--c:rgb(125,80,220)}
+.callout[data-callout="quote"],.callout[data-callout="cite"]{--c:rgb(130,130,130)}
+.callout-title{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--c)}
+summary.callout-title{cursor:pointer;list-style:none}summary.callout-title::-webkit-details-marker{display:none}
+summary.callout-title::after{content:"›";font-size:22px;line-height:1}details[open]>summary.callout-title::after{transform:rotate(90deg)}
+.callout-icon{display:flex}.callout-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#menu,label[for=menu]{display:none}
+body.site{max-width:none;padding:0;display:flex;align-items:flex-start}
+.site nav{width:300px;flex:none;box-sizing:border-box;position:sticky;top:0;height:100vh;overflow:auto;padding:18px 12px;background:#f3f3f3;font-size:16px;line-height:1.9}
+.site nav b{display:block;font-size:17px;margin-bottom:12px}.site nav summary{cursor:pointer;padding:2px 6px;border-radius:5px}.site nav summary:hover,.site nav a:hover{background:#8882}.site nav details>div{padding-left:16px}
+.site nav summary::before,.site nav a::before{content:"";display:inline-block;width:1em;height:1em;margin-right:7px;vertical-align:-2px;background:currentColor;opacity:.55;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.site nav summary::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2020a2%202%200%200%200%202-2V8a2%202%200%200%200-2-2h-7.9a2%202%200%200%201-1.69-.9L9.6%203.9A2%202%200%200%200%207.93%203H4a2%202%200%200%200-2%202v13a2%202%200%200%200%202%202Z%22%2F%3E%3C%2Fsvg%3E")}.site nav a::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%202H6a2%202%200%200%200-2%202v16a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V7Z%22%2F%3E%3Cpath%20d%3D%22M14%202v4a2%202%200%200%200%202%202h4%22%2F%3E%3Cpath%20d%3D%22M10%209H8%22%2F%3E%3Cpath%20d%3D%22M16%2013H8%22%2F%3E%3Cpath%20d%3D%22M16%2017H8%22%2F%3E%3C%2Fsvg%3E")}
+.site nav a{display:block;padding:2px 8px;border-radius:5px;color:inherit;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.site nav a.on{background:#8883}
+.site{--top:52px}
+.site main{flex:1;min-width:0;max-width:40em;margin:0 auto;padding:var(--top) clamp(16px,6vw,120px) 40px;line-height:1.95}
+.site main h1{border-bottom:1px solid #8884;padding-bottom:.3em;margin:0 0 .6em;line-height:1.3}
+.site nav input[type=search]{width:100%;box-sizing:border-box;margin-bottom:10px;padding:6px 10px;font:inherit;font-size:15px;color:inherit;background:transparent;border:1px solid #8886;border-radius:6px}
+#results a::before{display:none!important}#results .t{display:block}#results small{display:block;opacity:.7;font-size:13px;line-height:1.5}
+#results small.un{opacity:.5}#results mark{background:#2f7f7944;color:inherit;border-radius:2px}#results .none{opacity:.7;font-size:14px;padding:0 8px}
+#all .r{margin:0 0 18px}#all .r a.t{font-size:1.1em}#all .r small{display:block;opacity:.75;line-height:1.6}
+#all mark{background:#2f7f7955;color:inherit;border-radius:2px}#all small.un{opacity:.55}
+#results a.all{text-align:center;font-size:14px;opacity:.85;margin-top:6px;border-top:1px solid #8884;border-radius:0;padding-top:8px}
+.embed{border-left:3px solid #8886;padding-left:16px;margin:1em 0}.embed>:first-child{margin-top:0}
+.site nav .outline{margin-top:14px;padding-top:10px;border-top:1px solid #8884;font-size:15px}
+.site nav .outline a{display:block;padding:2px 8px;border-radius:0 5px 5px 0;color:inherit;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:1px solid transparent}
+.site nav .outline a:hover{background:#8882}.site nav .outline a.cur{background:#8883}
+.site nav .outline a::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%209h16%22%2F%3E%3Cpath%20d%3D%22M4%2015h16%22%2F%3E%3Cpath%20d%3D%22M10%203%208%2021%22%2F%3E%3Cpath%20d%3D%22M16%203l-2%2018%22%2F%3E%3C%2Fsvg%3E")}.site nav .outline a.l2::before{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%23000%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%223.5%22%2F%3E%3C%2Fsvg%3E")}
+.site nav .outline a.l1{margin-left:12px;border-left-color:#8886}.site nav .outline a.l2{margin-left:26px;border-left-color:#8886}
+.pn{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;margin-top:40px;padding-top:16px;border-top:1px solid #8884;font-size:15px}.pn a:last-child{text-align:right}
+@media (max-width:600px){.pn{grid-template-columns:1fr}.pn a:last-child{text-align:left}}
+.site nav .brand{text-align:center;margin-bottom:28px}
+.brand h1,.brand h2,.brand h3,.brand h4{font-weight:500;line-height:1.25;letter-spacing:.02em;margin:0;border:0;padding:0}
+.brand h1{font-size:36px;font-weight:700;line-height:1.2}.brand h2{font-size:28px;font-weight:700}.brand h3{font-size:22px}.brand h4{font-size:18px}
+.brand p{margin:4px 0 0;font-size:13px;opacity:.7;letter-spacing:.04em;font-weight:400;line-height:1.5}
+.brand.nohead p{font-size:28px;font-weight:700;opacity:1;margin:0;letter-spacing:.02em;line-height:1.2}
+@media (prefers-color-scheme:dark){a{color:#5fb3ac}.site nav{background:#262626}}
+@media (min-width:901px){
+.site nav{display:flex;flex-direction:column;overflow:hidden;padding:var(--top) 12px 18px}
+.site nav>*{flex:none}
+.site nav #navbody{display:flex;flex-direction:column;flex:1;min-height:0}
+.site nav .pages{flex:none;max-height:45vh;overflow:auto}
+.site nav .outline{flex:1;min-height:0;overflow:auto;position:relative}
+.site nav #results{flex:1;min-height:0;overflow:hidden}
+}
+@media (max-width:900px){body.site{flex-wrap:wrap}.site main{order:3;flex:none;width:100%;box-sizing:border-box;padding:16px}
+label[for=menu]{display:inline-block;margin:12px 0 0 16px;padding:4px 12px;border:1px solid #8886;border-radius:6px}
+.site nav{display:none;position:static;width:100%;height:auto;order:1}
+#menu:checked~nav{display:block}}
+</style></head><body class="site">
+<input type="checkbox" id="menu"><label for="menu">☰ 目录</label><nav><div class="brand"><h1 data-heading="S." dir="auto">S.</h1></div><input type="search" id="q" placeholder="搜索" autocomplete="off"><div id="navbody"><div class="pages"><a href="../index.html" title="Archive - Fic Drafts -">Archive - Fic Drafts -</a><a href="../notes/%E7%B4%A2%E5%BC%95__bethayyim-index.html" title="Bet Hayyim - EnSof wiki -">Bet Hayyim - EnSof wiki -</a></div><div class="outline"><a class="l0" href="#h-%E6%8C%BD%E6%AD%8C%E9%98%BF%E5%B0%94%E6%B8%A9%E4%B9%8B%E7%AB%A0" title="挽歌：阿尔温之章">挽歌：阿尔温之章</a><a class="l0" href="#h-%E8%B7%9D%E7%A6%BB%E6%B3%95%E6%8B%89%E7%B1%B3%E5%B0%94%E4%B9%8B%E7%AB%A0" title="距离：法拉米尔之章">距离：法拉米尔之章</a><a class="l0" href="#h-%E7%90%86%E7%94%B1%E4%BC%8A%E5%A5%A5%E6%B8%A9%E4%B9%8B%E7%AB%A0" title="理由：伊奥温之章">理由：伊奥温之章</a></div></div><div id="results" hidden></div></nav><main><p><a href="javascript:history.back()">← 返回</a></p>
+
+<h1>指环王同人三篇</h1>
+<blockquote dir="auto">
+<p>Fandoms: 指环王<br>
+Relationships: 阿拉贡中心<br>
+Additional Tags: 完结,T,Canon<br>
+Updated: 2002<br>
+Summary: 他一直在等你，到最后都一直一直在等你……<br>
+Notes: 对不起，其实只有两篇。</p>
+</blockquote>
+<br>
+<h1 data-heading="挽歌：阿尔温之章" dir="auto" id="h-挽歌阿尔温之章">挽歌：阿尔温之章</h1>
+<p dir="auto">抬起头的时候，洛斯萝林阴沉得压抑的天空中隐约传来小精灵的挽歌。失去了盖拉得利尔魔戒守护的不落之林终于也无可避免地陷入严冬。其实没有任何生物可以比精灵族更看轻永恒。所以，当沧桑变化着的时间改变着一切可以和绝对不可以被忘记的东西的时候，精灵们总是痛苦地面对变迁。</p>
+<p dir="auto">蔓蓉树叶终于飘落，塞林安姆罗斯山头上也没有再盛开伊拉纳花与妮富蕾迪尔花。说来好笑，虽然拥有不灭的生命，但人生中最美丽的东西却都成为了回忆。以至于开始怀疑自己曾经珍视的东西到底是不是存在过。</p>
+<p dir="auto">“对于那些很久很久以前的事，其实早已记不清了。林谷的初遇，他冲着我喊‘蒂努薇尔’。我想不起来那时他棕色的发是怎样在晨风中飞扬；我想不起来那时他的声音表现出怎样的温柔与热烈；我想不起来那时他的微笑怎样与林谷的天空和谐融洽。我只记得他叫了我的名字，我转过身回了头，我的视野里是他俊美的样子，我的思维里想到了？，只一瞬间我知道了自己，在劫难逃。”</p>
+<p dir="auto">塞林安姆罗斯山头的微风带着冬天的瑟缩。</p>
+<p dir="auto">“他们总说我长得象露西恩一样美丽，是她的转世。我会爱上人类也许只是命中注定，走上了和她一样的路。然而我想，我爱上的并不是人类，只是一个在林谷喊着我名字的叫阿拉贡的年轻人。他拥有湖蓝色的漂亮眼睛，刚毅坚强的神情，隐而不宣的高贵气质，他温柔而热烈的声音在喊我的名字——虽然我知道他喊的其实并不是我的名字——然后我转过身回了头。深深陷落。”</p>
+<p dir="auto">感觉到凉意，才忽然意识到洛斯萝林再也不是以前得黄金森林了。现在，只剩下没有西渡的部分小精灵还生活在这片土地上。</p>
+<p dir="auto">“我告诉他我愿意 ？ ，那时他的眼里充满愧疚。很久很久以后我仍然记得他那眼神中轻声说出的对不起，仍记得他的目光转向其他人时给我带来的绝望。才意识到纵是倾国倾城纵有无边智慧纵得真神宠爱，仍无法改变一个‘爱’字。我让他带着我誓言出征，无论他对我抱持着怎样的感情，我只是想让他看到我的决心。就象这些不愿意西渡的小精灵，明明知道洛斯萝林再也无法恢复从前的神奇，仍然选择留在了这里。”</p>
+<p dir="auto">“这也许是个很傻的决定。时间总是很认真干脆地洗刷着记忆这种不可靠的东西。而相较于小精灵的生命，沧海桑田都只是弹指一挥间的变迁。小精灵的字典里永恒无法形容除生命外的任何东西。纵是刻骨铭心，仍逃不出被遗忘的命运。但是，即使是这样，我还是想用他一生的时间去爱他。然后用我一生的时间去想他。”</p>
+<p dir="auto">“阿拉贡迎娶的人最终还是我。他给我戴上皇冠的时候，我不知道该做出快乐或是悲伤的样子。我们都明白这是一场政治联姻。象征人类最高权利的埃勒萨王和象征精灵族珍宝的阿尔温.蒂努薇尔的结合，完美地令人嫉妒，连我自己都在嫉妒，嫉妒得不知所措。心中迷惘着的时候，他执起我的手，小心地拉着我走向王座，好象我不单单是精灵族的珍宝更是他的珍宝。于是忍不住居然掉下眼泪。”</p>
+<p dir="auto">“我愿意用一生陪伴他。无论他湖蓝色的漂亮眸子回转向哪里。”</p>
+<p dir="auto">“我默默数着他粟色头发中越来越多的银丝，感觉到他似乎离我越来越远。当年伊西尔得的白出苗在我房间的窗外健康地成长，我们的孩子拥有了足够管理国家的智慧魄力和勇气。那天默默走在他身边的时候，他忽然侧过头对我说，‘我的世界渐渐开始消逝了……’我听到了自己无力的呼吸声。”</p>
+<p dir="auto">“这才知道原来我的愿望竟如此平凡却难以实现：渴望和他一起慢慢变老。”</p>
+<p dir="auto">“因为一直是这样深刻地爱恋着，才能做的这样彻底而不顾一切。纵然知道他心中有一个永恒不变的名字，纵然知道他迎娶我并非因为爱我，纵然知道他那样温柔待我只是因为他感激我……还是没有后悔对他许下诺言，‘ ？ ’。”</p>
+<p dir="auto">“现在，我住在洛斯萝林。其实在哪里都一样，只要没有他的地方就像黑夜里找不到星光的苍穹。不好意思，叫你千里迢迢到这里只说了这些无聊的话。我大概会留在这里一直到死为止吧。那么你呢？”微微侧身的刹那，阿尔温的身后有一个影子。“你现在就要回绿林了吗？”</p>
+<p dir="auto">“是啊，绿林里还有很多事要处理，如果可以的话我到是想多住记天的，我们曾经重视的许多东西都不存在了。我想把洛斯萝林最后的光华刻印在脑海里。”</p>
+<p dir="auto">那人带有小精灵王的高贵文雅。</p>
+<p dir="auto">阿尔温抬了抬头，沉默了很久。</p>
+<p dir="auto">再开口时许久黯然的眼神不由自主，“他一直在等你，到最后都一直一直在等你……我可以忍受生离死别的痛苦，我可以忍受慢无止尽的思念，但是我不想看到他苦恼的样子。他在等你，等你见他最后一面。他一直在无声地叫你的名字。”</p>
+<p dir="auto">拼命着用不动声色的微笑想要掩饰的，究竟是悲哀还是自嘲。“是的，我听到了他心中的那个一个永恒不变的名字——莱戈拉斯。”</p>
+<p dir="auto">　<br>
+<br></p>
+<h1 data-heading="距离：法拉米尔之章" dir="auto" id="h-距离法拉米尔之章">距离：法拉米尔之章</h1>
+<p dir="auto"><em>最近的时候，我和她相距10米。她的剑指向他，而我只是一个旁观者</em></p>
+<p dir="auto">美丽、沉静、坚强、高贵。那是我出使罗翰期间，她留给我的印象，事后兄长博罗米尔向父王提出联姻的想法。父亲看着我的眼睛，<br>
+他没有同意。<br>
+我没有反对。</p>
+<p dir="auto">我喜欢站在要塞边缘眺望远方。直到有一天望到了载兄长尸体的木舟悠然停泊在安达因河岸。<br>
+我以冈多人的礼仪亲吻他的额头。<br>
+有一缕很醉人的味道。</p>
+<p dir="auto">圣盔谷战役的庆功会上，她的长剑指向他。<br>
+美丽沉静而又坚强高贵的罗翰公主，和<br>
+自我放逐而又气质不凡的冈多之主。<br>
+交错着那一缕醉人的味道。<br>
+而我只是个距离她10米之外的旁观者。默然，转身，离开。</p>
+<p dir="auto">我喜欢站在要塞上战斗。直到有一天致命的毒剑带给我致命的创痛。身体无声倒地的刹那变的不甘愿起来。<br>
+失去意识的漫长日子中。<br>
+我觉得她来过我的身边。<br>
+是那缕醉人的味道。</p>
+<p dir="auto">战争在我昏睡的日子里结束了。<br>
+睁开双眼的时候，阳光射倒我的眼睑。记忆中残留着一个模糊的影子，是梦中不停的追寻。<br>
+抬头望向窗外。<br>
+她。</p>
+<p dir="auto">“如果罗翰的白公主愿意，我向和她结婚。”</p>
+<p dir="auto">最近的时候，我和她相距0.1厘米。我可以亲吻她的额头，但我没有这么做。</p>
+<p dir="auto">所以，多年以后，当她坐在高高塔楼的边缘，当她以飞蛾扑火的姿势坠下去的时候，我没有阻止。<br>
+那时她仍然美丽、沉静、坚强、高贵。她的裙袂在风中毫无力量地摆动。她的微笑以蓝天为背景。<br>
+“我爱你吗？”　　 我没有否定。<br>
+“你爱我吗？”　　 我没有肯定。</p>
+<p dir="auto">她露出解脱的表情，身躯以极优美地姿势向后仰去。<br>
+我看着她金色地长发在视野消失，露出解脱的表情。</p>
+<p dir="auto">“我不知道我爱不爱你，但我知道我爱的人是我追随的人：我的兄弟，我的首领，我的国王，冈多的主人……”<br>
+我爱的仅仅是那一缕醉人的味道。</p>
+<br>
+<h1 data-heading="理由：伊奥温之章" dir="auto" id="h-理由伊奥温之章">理由：伊奥温之章</h1>
+<div class="pn"><a href="../notes/%E5%88%9B%E4%BD%9C__%E8%B1%86%E8%94%BB%E5%B9%B4%E5%8D%8E.html">← 上一篇：豆蔻年华</a><a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">↑ 回到顶部</a><a href="../notes/%E5%88%9B%E4%BD%9C__%E9%AD%94%E5%90%8D%E4%BC%A4.html">下一篇：魔名伤 →</a></div>
+</main>
+<script>
+document.querySelectorAll('[data-rand]').forEach(box => {
+  const items = [...box.querySelectorAll('.cards > .card, ul > li, tr.item')];
+  const draw = () => {
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    items.forEach((x, i) => { x.hidden = i >= Number(box.dataset.rand); x.parentNode.appendChild(x); });
+  };
+  box.querySelector('button').onclick = draw;
+  draw();
+});
+(function(){var links=[].slice.call(document.querySelectorAll('.outline a'));if(!links.length)return;
+var heads=links.map(function(a){return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));});
+function upd(){var cur=-1;for(var i=0;i<heads.length;i++){if(heads[i]&&heads[i].getBoundingClientRect().top<=120)cur=i;}
+links.forEach(function(a,i){a.classList.toggle('cur',i===cur);});
+if(cur>=0){var a=links[cur],c=a.parentNode;if(a.offsetTop<c.scrollTop)c.scrollTop=Math.max(0,a.offsetTop-8);else if(a.offsetTop+a.offsetHeight>c.scrollTop+c.clientHeight)c.scrollTop=a.offsetTop+a.offsetHeight-c.clientHeight+8;}}
+window.addEventListener('scroll',upd,{passive:true});upd();})();
+document.querySelectorAll('.outline a').forEach(a => a.addEventListener('click', () => { const m = document.getElementById('menu'); if (m) m.checked = false; }));
+</script>
+<script>const P = "../";
+(function(){
+var q=document.getElementById('q');if(!q)return;
+var body=document.getElementById('navbody'),box=document.getElementById('results'),loading=false;
+function load(){if(loading)return;loading=true;var s=document.createElement('script');s.src=P+'search-data.js';
+s.onload=function(){run();};s.onerror=function(){loading=false;box.textContent='搜索数据加载失败';};document.head.appendChild(s);}
+function mk(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function hl(parent,text,term){var i=text.toLowerCase().indexOf(term);
+if(i<0){parent.appendChild(document.createTextNode(text));return;}
+parent.appendChild(document.createTextNode(text.slice(0,i)));parent.appendChild(mk('mark',null,text.slice(i,i+term.length)));
+parent.appendChild(document.createTextNode(text.slice(i+term.length)));}
+function cut(text,term){var i=text.toLowerCase().indexOf(term);if(text.length<=44||i<0)return text.slice(0,60);
+var s=Math.max(0,i-12);return (s?'…':'')+text.slice(s,s+44)+(s+44<text.length?'…':'');}
+function find(e,t){var i;
+if(e.t.toLowerCase().indexOf(t)>=0)return['标题',e.t,0,t];
+for(i=0;i<e.a.length;i++)if(e.a[i].toLowerCase().indexOf(t)>=0)return['别名',e.a[i],1,t];
+for(i=0;i<e.p.length;i++)if(e.p[i][1].toLowerCase().indexOf(t)>=0)return['属性 '+e.p[i][0],e.p[i][1],2,t];
+for(i=0;i<e.o.length;i++)if(e.o[i][0].toLowerCase().indexOf(t)>=0)return['链接到',e.o[i][0],3,t,e.o[i][1]];
+for(i=0;i<e.b.length;i++)if(e.b[i][0].toLowerCase().indexOf(t)>=0)return['被链接',e.b[i][0],4,t,e.b[i][1]];
+return null;}
+function run(){
+var raw=q.value.trim().toLowerCase();
+if(!raw){box.hidden=true;body.hidden=false;return;}
+body.hidden=true;box.hidden=false;
+if(!window.__SEARCH){box.textContent='正在加载…';load();return;}
+var terms=raw.split(/\s+/),out=[];
+window.__SEARCH.forEach(function(e){var hits=[];
+for(var k=0;k<terms.length;k++){var h=find(e,terms[k]);if(!h)return;hits.push(h);}
+out.push({e:e,hit:hits[0],rank:Math.min.apply(null,hits.map(function(h){return h[2];}))});});
+out.sort(function(a,b){return a.rank-b.rank||a.e.t.localeCompare(b.e.t,'zh-CN');});
+box.textContent='';
+if(!out.length){box.appendChild(mk('p','none','没有找到结果'));return;}
+var nav=q.parentNode,mobile=window.matchMedia&&window.matchMedia('(max-width:900px)').matches;
+var items=out.slice(0,50).map(function(r){var a=mk('a');a.href=P+r.e.u;a.appendChild(mk('span','t'));
+if(r.hit[0]==='标题')hl(a.firstChild,r.e.t,r.hit[3]);else a.firstChild.textContent=r.e.t;
+if(r.hit[0]!=='标题'){var s=mk('small'),un=r.hit.length>4&&r.hit[4]===0;
+s.appendChild(document.createTextNode(r.hit[0]+'：'));hl(s,cut(r.hit[1],r.hit[3]),r.hit[3]);
+if(un){s.appendChild(document.createTextNode('（未导出）'));s.className='un';}a.appendChild(s);}
+return a;});
+var more=mk('a','all');more.href=P+'search.html?q='+encodeURIComponent(q.value.trim());
+items.forEach(function(a){box.appendChild(a);});
+function foot(){var n=out.length-items.length;if(n>0){more.textContent='还有 '+n+' 条，查看全部 →';if(!more.parentNode)box.appendChild(more);}else if(more.parentNode)box.removeChild(more);}
+foot();
+if(mobile){while(items.length>6){box.removeChild(items.pop());}foot();}
+else{while(items.length>1&&box.scrollHeight>box.clientHeight+1){box.removeChild(items.pop());foot();}}}
+q.addEventListener('keydown',function(e){if(e.key==='Enter'&&q.value.trim())location.href=P+'search.html?q='+encodeURIComponent(q.value.trim());});
+q.addEventListener('input',run);
+q.addEventListener('focus',function(){if(!window.__SEARCH)load();});
+q.addEventListener('keydown',function(e){if(e.key==='Escape'){q.value='';run();}});
+box.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a')){var m=document.getElementById('menu');if(m)m.checked=false;}});
+})();</script>
+</body></html>
