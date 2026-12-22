@@ -83,7 +83,7 @@ label[for=menu]{display:inline-block;margin:12px 0 0 16px;padding:4px 12px;borde
 .site nav{display:none;position:static;width:100%;height:auto;order:1}
 #menu:checked~nav{display:block}}
 </style></head><body class="site">
-<input type="checkbox" id="menu"><label for="menu">☰ 目录</label><nav><div class="brand"><h1 data-heading="[S.](https://shekelash.github.io/)" dir="auto"><a href="https://shekelash.github.io/" class="external-link" rel="noopener nofollow" aria-label="https://shekelash.github.io/" data-tooltip-position="top" target="_blank">S.</a></h1></div><input type="search" id="q" placeholder="搜索" autocomplete="off"><div id="navbody"><div class="pages"><a href="../index.html" title="Archive - Fic Drafts -">Archive - Fic Drafts -</a><a href="../notes/%E7%B4%A2%E5%BC%95__bethayyim-index.html" title="Bet Hayyim - EnSof wiki -">Bet Hayyim - EnSof wiki -</a></div></div><div id="results" hidden></div></nav><main><p><a href="javascript:history.back()">← 返回</a></p>
+<input type="checkbox" id="menu"><label for="menu">☰ 目录</label><nav><div class="brand"><h1 data-heading="[S.](https://shekelash.github.io/)" dir="auto"><a href="https://shekelash.github.io/" class="external-link" rel="noopener nofollow" aria-label="https://shekelash.github.io/" data-tooltip-position="top" target="_blank">S.</a></h1></div><input type="search" id="q" placeholder="搜索" autocomplete="off"><div id="navbody"><div class="pages"><a href="../index.html" title="Archive - Fic Drafts -">Archive - Fic Drafts -</a><a href="../notes/%E7%B4%A2%E5%BC%95__bethayyim-index.html" title="Bet Hayyim - EnSof wiki -">Bet Hayyim - EnSof wiki -</a></div></div><div id="results" hidden></div></nav><main>
 
 <h1>一生之水</h1>
 <blockquote dir="auto">
@@ -143,6 +143,17 @@ document.querySelectorAll('[data-rand]').forEach(box => {
   box.querySelector('button').onclick = draw;
   draw();
 });
+window.__smPick=function(list,me){
+var seen=[];try{seen=JSON.parse(sessionStorage.getItem('sm-seen')||'[]');}catch(x){}
+if(seen.indexOf(me)<0)seen.push(me);
+var pool=list.filter(function(h){return seen.indexOf(h)<0;});
+if(!pool.length){var k=seen.lastIndexOf(me),prev=k>0?seen[k-1]:null;seen=prev?[prev,me]:[me];pool=list.filter(function(h){return h!==prev;});if(!pool.length)pool=list;}
+var pick=pool[Math.floor(Math.random()*pool.length)];
+seen.push(pick);
+try{sessionStorage.setItem('sm-seen',JSON.stringify(seen));}catch(x){}
+return pick;};
+document.querySelectorAll('a[data-r]').forEach(function(a){a.addEventListener('click',function(e){
+e.preventDefault();location.href=a.dataset.p+window.__smPick(JSON.parse(a.dataset.r),a.dataset.me);});});
 (function(){var links=[].slice.call(document.querySelectorAll('.outline a'));if(!links.length)return;
 var heads=links.map(function(a){return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));});
 function upd(){var cur=-1;for(var i=0;i<heads.length;i++){if(heads[i]&&heads[i].getBoundingClientRect().top<=120)cur=i;}
